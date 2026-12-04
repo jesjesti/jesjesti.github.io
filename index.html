@@ -57,24 +57,46 @@
         margin-bottom: 0;
       }
 
-      /* Major Projects: keep only title + short description in card; rest shown in modal */
       .project-extra {
         display: none;
       }
-      .card .view-project {
-        background: none;
-        border: none;
+      .experience-project-card {
+        height: 100%;
+        padding: 26px;
+        border: 1px solid #e6ebf0;
+        border-radius: 12px;
+        background: #fff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .experience-project-card:hover {
+        border-color: #cbd9e5;
+        box-shadow: 0 8px 24px rgba(28, 48, 65, 0.06);
+      }
+      .experience-project-card .card-title {
+        margin-bottom: 12px;
+        font-size: 19px;
+        font-weight: 600;
+      }
+      .experience-project-card .card-text {
+        margin-bottom: 14px;
+        color: #536271;
+        line-height: 1.65;
+      }
+      .experience-project-card .view-project {
         padding: 0;
-        margin-left: 5px;
-        font-size: inherit;
+        border: 0;
+        background: transparent;
         color: var(--accent-color);
         font-weight: 600;
         cursor: pointer;
-        display: inline;
       }
-      .card .view-project:hover {
-        text-decoration: none;
+      .experience-project-card .view-project:hover {
         color: #0056b3;
+        text-decoration: underline;
+      }
+      .experience-project-card .view-project:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
       }
       /* Smooth modal transition (slide + fade) */
       .modal.fade .modal-dialog {
@@ -1248,24 +1270,19 @@
       <!-- Major Projects Section -->
       <section id="major-projects" class="projects section">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Major Projects</h2>
+          <h2>Enterprise Experience</h2>
           <p>
-            A selection of major projects I have contributed to, highlighting my
-            roles, the technologies used, and the impact delivered.
+            Selected enterprise and client engagements across analytics,
+            e-commerce, healthcare, and retail. For personal experiments and
+            independent work, see
+            <a href="#github-projects">GitHub projects</a>.
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row gy-4">
+          <div class="row g-3">
             <div class="col-lg-6">
-              <div class="card h-100 shadow-sm border-0">
-                <img
-                  src="assets/img/custom/project-thumbnail/telescope-thumbnail.jpg"
-                  style="max-height: 280px; min-height: 280px"
-                  class="card-img-top"
-                  alt="Pfizer Digital Project Thumbnail"
-                />
-                <div class="card-body">
-                  <h5 class="card-title">Telescope</h5>
+              <article class="experience-project-card">
+                <h3 class="card-title">Telescope</h3>
                   <p class="card-text">
                     A web portal designed to explore and analyze data through
                     multiple methods, combining structured databases, file-based
@@ -1273,13 +1290,16 @@
                     The platform provides seamless integration with third-party
                     services and ensures secure, scalable, and efficient
                     performance across the stack.
-                    <button
-                      class="btn btn-outline-primary view-project"
-                      type="button"
-                    >
-                      read more...
-                    </button>
                   </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
 
                   <!-- Hidden full details shown in modal -->
                   <div class="project-extra">
@@ -1353,32 +1373,28 @@
                       </li>
                     </ul>
                   </div>
-                </div>
-              </div>
+              </article>
             </div>
 
             <div class="col-lg-6">
-              <div class="card h-100 shadow-sm border-0">
-                <img
-                  src="assets/img/custom/project-thumbnail/ebay-thumbnail.png"
-                  style="max-height: 350px; min-height: 280px"
-                  class="card-img-top"
-                  alt="Pfizer Digital Project Thumbnail"
-                />
-                <div class="card-body">
-                  <h5 class="card-title">eBay buyer experience platform</h5>
+              <article class="experience-project-card">
+                <h3 class="card-title">eBay buyer experience platform</h3>
                   <p class="card-text">
                     Contributed to the development and support of the eBay buyer
                     experience platform, specifically the ViewItem module.
                     Focused on creating new features and enhancements to deliver
                     a seamless and engaging experience for buyers when exploring
-                    and purchasing items on eBay.<button
-                      class="btn btn-outline-primary view-project"
-                      type="button"
-                    >
-                      read more...
-                    </button>
+                    and purchasing items on eBay.
                   </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
 
                   <div class="project-extra">
                     <p>
@@ -1432,20 +1448,12 @@
                       </li>
                     </ul>
                   </div>
-                </div>
-              </div>
+              </article>
             </div>
 
             <div class="col-lg-6">
-              <div class="card h-100 shadow-sm border-0">
-                <img
-                  src="assets/img/custom/project-thumbnail/healthcare-thumbnail.jpg"
-                  style="max-height: 280px; min-height: 280px"
-                  class="card-img-top"
-                  alt="Pfizer Digital Project Thumbnail"
-                />
-                <div class="card-body">
-                  <h5 class="card-title">Integrated Health Care Solution</h5>
+              <article class="experience-project-card">
+                <h3 class="card-title">Integrated Health Care Solution</h3>
                   <p class="card-text">
                     Developed an integrated hospital management solution with a
                     focus on the Outpatient Management System (OMS). The
@@ -1453,13 +1461,17 @@
                     Health Records (EHR) in compliance with both International
                     and Indian standards. It provides a secure and efficient way
                     to store, retrieve, and manage patient medical records for
-                    future use.<button
-                      class="btn btn-outline-primary view-project"
-                      type="button"
-                    >
-                      read more...
-                    </button>
+                    future use.
                   </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
                   <div class="project-extra">
                     <p>
                       <strong>Domain:</strong> Healthcare, Hospital Management
@@ -1523,33 +1535,29 @@
                       </li>
                     </ul>
                   </div>
-                </div>
-              </div>
+              </article>
             </div>
 
             <div class="col-lg-6">
-              <div class="card h-100 shadow-sm border-0">
-                <img
-                  src="assets/img/custom/project-thumbnail/esale-pos-thumbnail.jpg"
-                  style="max-height: 280px; min-height: 280px"
-                  class="card-img-top"
-                  alt="eSale POS Project Thumbnail"
-                />
-                <div class="card-body">
-                  <h5 class="card-title">eSale POS</h5>
+              <article class="experience-project-card">
+                <h3 class="card-title">eSale POS</h3>
                   <p class="card-text">
                     Developed a robust, enterprise-level Point of Sale (POS)
                     platform tailored for diverse retail businesses. The
                     solution streamlines comprehensive billing operations,
                     inventory oversight, and accounting processes, ensuring ease
                     of use, rapid onboarding, and enhanced security for end
-                    users.<button
-                      class="btn btn-outline-primary view-project"
-                      type="button"
-                    >
-                      read more...
-                    </button>
+                    users.
                   </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
                   <div class="project-extra">
                     <p><strong>Domain:</strong> Retail, Point of Sale (POS)</p>
 
@@ -1599,9 +1607,8 @@
                       </li>
                     </ul>
                   </div>
+                  </article>
                 </div>
-              </div>
-            </div>
 
             <!-- Add more projects here-->
           </div>
@@ -1614,11 +1621,9 @@
         <div class="container section-title" data-aos="fade-up">
           <h2>GitHub Projects</h2>
           <p>
-            This section includes my public GitHub projects and contributions.
-            They cover areas like full-stack development, deployment with Docker
-            and Nginx, and database integration. Each project is a small step in
-            learning, experimenting, and improving my skills while sharing work
-            with the developer community.
+            Personal projects and experiments I build out of curiosity,
+            independent of my enterprise work. Explore ideas across full-stack
+            development, infrastructure, and emerging technologies.
           </p>
         </div>
         <!-- End Section Title -->
@@ -2209,13 +2214,14 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".view-project").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            const cardBody = btn.closest(".card-body");
-            const title = cardBody.querySelector("h5")?.innerText || "";
+          btn.addEventListener("click", () => {
+            const projectCard = btn.closest(".experience-project-card");
+            const title =
+              projectCard.querySelector(".card-title")?.innerText || "";
             const shortDesc =
-              cardBody.querySelector(".card-text")?.innerText || "";
+              projectCard.querySelector(".card-text")?.innerText || "";
             const extra =
-              cardBody.querySelector(".project-extra")?.innerHTML || "";
+              projectCard.querySelector(".project-extra")?.innerHTML || "";
 
             // assemble modal content
             const modalBody = `<p class="mb-2"><em>${shortDesc}</em></p>${extra}`;
