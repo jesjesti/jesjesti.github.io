@@ -133,8 +133,7 @@
         flex-wrap: wrap;
         margin-top: 24px;
       }
-      .featured-blog-card .blog-topics,
-      .featured-blog-card .blog-carousel-controls {
+      .featured-blog-card .blog-topics {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -151,22 +150,71 @@
         text-decoration: none;
       }
       .blog-carousel-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(10px, 2vw, 18px);
+        width: min(100%, 460px);
+        margin: 18px auto 0 !important;
+      }
+      .blog-carousel-control {
+        display: inline-flex;
+        min-height: 40px;
         align-items: center;
         justify-content: center;
-        margin-top: 18px !important;
-      }
-      .blog-carousel-control,
-      .blog-carousel-indicator {
+        gap: 8px;
+        padding: 8px 14px;
         border: 1px solid #d5e0e8;
-        border-radius: 20px;
+        border-radius: 999px;
         background: #fff;
         color: #34495a;
-        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .blog-carousel-control:first-child {
+        justify-self: start;
+      }
+      .blog-carousel-control:last-child {
+        justify-self: end;
+      }
+      .blog-carousel-control:hover {
+        border-color: var(--accent-color);
+        background: #f2faff;
+        color: var(--accent-color);
+      }
+      .blog-carousel-control:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
+      }
+      .blog-carousel-indicators {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
       }
       .blog-carousel-indicator {
+        flex: 0 0 10px;
         width: 10px;
         height: 10px;
         padding: 0;
+        border: 1px solid #d5e0e8;
+        border-radius: 50%;
+        background: #fff;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .blog-carousel-indicator:hover {
+        transform: scale(1.15);
+      }
+      .blog-carousel-indicator:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
       }
       .blog-carousel-indicator[aria-pressed="true"] {
         border-color: var(--accent-color);

@@ -3,6 +3,32 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Why \"Just Become a Plumber\" Is Not an Escape Plan from AI",
+      "description": "An economic analysis of why retraining into manual trades is not a systemic shelter from AI—covering labor supply shocks, second-order demand effects, and durable career moats.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "AI Economics",
+        "Labor Markets",
+        "Automation",
+        "Future of Work"
+      ],
+      "image": "posts/beyond-the-plumber-escape-hatch-ai-economics/title-card.jpg",
+      "imageAlt": "Illustration of an AI neural network connected to a market equilibrium scale balancing skilled trades and diverging labor demand curves",
+      "readingTime": 9,
+      "section": "AI Economics",
+      "featured": true,
+      "published": true,
+      "slug": "beyond-the-plumber-escape-hatch-ai-economics",
+      "url": "posts/beyond-the-plumber-escape-hatch-ai-economics/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Green Tokens: Turning Photons into Electrons, and Electrons into AI Inference",
       "description": "How solar-first, carbon-aware LLM inference transforms abundant sunlight into clean compute—lowering inference costs, relieving grid strain, and eliminating emissions.",
       "datePublished": "2026-12-04",
