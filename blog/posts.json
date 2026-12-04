@@ -81,6 +81,32 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Beyond Balance: The Engineering Challenges of Building a Self-Stabilizing Robot",
+      "description": "Why is it so hard to keep a tall structure standing upright? A technical exploration of inverted pendulum physics, sensor fusion, PID control, actuator dynamics, and real-world robotics trade-offs.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Robotics",
+        "Control Systems",
+        "Embedded Systems",
+        "PID"
+      ],
+      "image": "posts/beyond-balance-self-stabilizing-robot/title-card.jpg",
+      "imageAlt": "Illustration of a tall self-balancing robot chassis connected through an IMU and PID feedback loop to a damped stabilization telemetry curve",
+      "readingTime": 14,
+      "section": "Robotics & Control",
+      "featured": true,
+      "published": true,
+      "slug": "beyond-balance-self-stabilizing-robot",
+      "url": "posts/beyond-balance-self-stabilizing-robot/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Use ELK stack for detailed logging in Spring Boot",
       "description": "How to centralize, structure, and visualize Spring Boot logs using Elasticsearch, Logstash, and Kibana, with configuration examples and best practices.",
       "datePublished": "2025-09-29",
