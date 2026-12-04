@@ -29,6 +29,32 @@ window.BLOG_CATALOG = {
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Let AI Wash the Plates: Why Poetry and Story Belong to Human Hands",
+      "description": "A poetic exploration of economic and social well-being in the AI era: why we should hand repetitive chores and drudgery to machines, and keep art, stories, and meaning in human hands.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Human Creativity",
+        "AI Ethics",
+        "Social Well-Being",
+        "Future of Society"
+      ],
+      "image": "posts/laundry-for-ai-poetry-for-humans/title-card.jpg",
+      "imageAlt": "Illustration balancing automated domestic chores on the left with an hourglass of reclaimed time and an open book with a golden fountain pen nib on the right",
+      "readingTime": 7,
+      "section": "Humanity & AI",
+      "featured": true,
+      "published": true,
+      "slug": "laundry-for-ai-poetry-for-humans",
+      "url": "posts/laundry-for-ai-poetry-for-humans/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Green Tokens: Turning Photons into Electrons, and Electrons into AI Inference",
       "description": "How solar-first, carbon-aware LLM inference transforms abundant sunlight into clean compute—lowering inference costs, relieving grid strain, and eliminating emissions.",
       "datePublished": "2026-12-04",
