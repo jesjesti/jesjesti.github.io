@@ -3,6 +3,32 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Green Tokens: Turning Photons into Electrons, and Electrons into AI Inference",
+      "description": "How solar-first, carbon-aware LLM inference transforms abundant sunlight into clean compute—lowering inference costs, relieving grid strain, and eliminating emissions.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Green AI",
+        "LLM Inference",
+        "Sustainable Computing",
+        "Solar Energy"
+      ],
+      "image": "posts/green-tokens-solar-llm-inference/title-card.jpg",
+      "imageAlt": "Illustration showing sunlight captured by solar panels routed through clean energy storage into an AI inference cluster producing glowing green tokens",
+      "readingTime": 8,
+      "section": "Sustainable AI",
+      "featured": true,
+      "published": true,
+      "slug": "green-tokens-solar-llm-inference",
+      "url": "posts/green-tokens-solar-llm-inference/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Use ELK stack for detailed logging in Spring Boot",
       "description": "How to centralize, structure, and visualize Spring Boot logs using Elasticsearch, Logstash, and Kibana, with configuration examples and best practices.",
       "datePublished": "2025-09-29",
