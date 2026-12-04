@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse engineering articles, practical guides, and lessons by Jestin T Wilson."
+    />
+    <title>Engineering Articles &amp; Notes | Jestin T Wilson</title>
+    <link href="../assets/img/custom/favicon.png" rel="icon" />
+    <link
+      href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/blog.css" rel="stylesheet" />
+    <style>
+      body {
+        background: var(--blog-page);
+        color: var(--blog-ink);
+        font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      .blog-hero {
+        padding: 64px 0 42px;
+        background: linear-gradient(135deg, #eaf6fb, #f8fbfd 65%);
+        border-bottom: 1px solid var(--blog-line);
+      }
+
+      .blog-eyebrow {
+        color: #0c78a7;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .blog-hero h1 {
+        max-width: 760px;
+        margin: 10px 0;
+        color: var(--blog-ink);
+        font-size: clamp(36px, 5vw, 54px);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+      }
+
+      .blog-hero p {
+        max-width: 700px;
+        margin: 0;
+        color: var(--blog-muted);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .blog-content {
+        padding-top: 40px;
+        padding-bottom: 72px;
+      }
+
+      .blog-content-heading {
+        margin: 0 0 18px;
+      }
+
+      .blog-content-heading h2 {
+        margin-bottom: 4px;
+        color: var(--blog-ink);
+        font-size: 25px;
+        font-weight: 700;
+      }
+
+      .blog-content-heading p {
+        margin: 0;
+        color: var(--blog-muted);
+      }
+
+      .blog-archive-search {
+        position: relative;
+      }
+
+      .blog-archive-search i {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        color: var(--blog-muted);
+        transform: translateY(-50%);
+      }
+
+      .blog-archive-search input {
+        min-height: 48px;
+        padding-left: 42px;
+        border-color: var(--blog-line);
+        border-radius: 10px;
+      }
+
+      .blog-archive-search input:focus {
+        border-color: var(--blog-accent);
+        box-shadow: 0 0 0 0.2rem rgba(20, 157, 221, 0.14);
+      }
+
+      .blog-topic-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 18px;
+      }
+
+      .filter-button,
+      .topic-link {
+        padding: 7px 13px;
+        border: 1px solid var(--blog-line);
+        border-radius: 22px;
+        background: #fff;
+        color: #445565;
+        font-size: 14px;
+        transition: 0.2s ease;
+      }
+
+      .filter-button:hover,
+      .filter-button[aria-pressed="true"],
+      .topic-link:hover {
+        border-color: var(--blog-accent);
+        background: var(--blog-accent);
+        color: #fff;
+      }
+
+      .blog-article-grid {
+        align-items: stretch;
+      }
+
+      .article-entry[hidden] {
+        display: none !important;
+      }
+
+      .post-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--blog-line);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 26px rgba(28, 48, 65, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .post-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(28, 48, 65, 0.1);
+      }
+
+      .post-card-image-link {
+        display: block;
+      }
+
+      .post-card-image {
+        width: 100%;
+        height: 205px;
+        object-fit: cover;
+        background: #eef4f7;
+      }
+
+      .post-card .card-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 22px;
+      }
+
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        color: var(--blog-muted);
+        font-size: 13px;
+      }
+
+      .post-card-title {
+        display: block;
+        margin: 9px 0;
+        color: var(--blog-ink);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .post-card-summary {
+        color: var(--blog-muted);
+        line-height: 1.6;
+      }
+
+      .post-card-topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: auto 0 16px;
+      }
+
+      .post-card-topic {
+        padding: 4px 8px;
+        border-radius: 16px;
+        background: #eaf6fb;
+        color: #176786;
+        font-size: 12px;
+      }
+
+      .read-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .blog-sidebar-card {
+        padding: 23px;
+        border: 1px solid var(--blog-line);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 26px rgba(28, 48, 65, 0.05);
+      }
+
+      .blog-sidebar-card + .blog-sidebar-card {
+        margin-top: 18px;
+      }
+
+      .blog-sidebar-card h2 {
+        margin-bottom: 12px;
+        color: var(--blog-ink);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .blog-sidebar-card p {
+        color: var(--blog-muted);
+        line-height: 1.6;
+      }
+
+      .blog-sidebar-card ul {
+        padding-left: 18px;
+        margin-bottom: 0;
+      }
+
+      .blog-sidebar-card li + li {
+        margin-top: 10px;
+      }
+
+      .blog-sidebar-card li a {
+        color: #445565;
+        text-decoration: none;
+      }
+
+      .blog-sidebar-card li a:hover {
+        color: var(--blog-accent);
+      }
+
+      .topic-suggestions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .empty-state,
+      .blog-catalog-error {
+        padding: 28px;
+        border: 1px dashed #cbd8e2;
+        border-radius: 12px;
+        color: var(--blog-muted);
+        text-align: center;
+      }
+
+      .blog-catalog-error {
+        border-color: #f1c4c4;
+        background: #fff8f8;
+        color: #8a2525;
+      }
+
+      .blog-catalog-error[role="alert"] {
+        text-align: left;
+      }
+
+      #load-more[hidden],
+      .empty-state[hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 767.98px) {
+        .blog-hero {
+          padding: 46px 0 32px;
+        }
+
+        .blog-content {
+          padding-top: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="blog-site-nav">
+      <nav class="container blog-nav-inner" aria-label="Main navigation">
+        <a class="blog-brand" href="../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>Jestin T Wilson
+        </a>
+        <div class="blog-nav-links">
+          <a
+            class="blog-nav-link"
+            href="#articles"
+            aria-current="location"
+          >
+            <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+            <span>All articles</span>
+          </a>
+          <a class="blog-nav-link" href="../index.html">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <span>Portfolio</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="blog-hero">
+        <div class="container">
+          <span class="blog-eyebrow">Engineering library</span>
+          <h1>Articles, guides, and engineering notes.</h1>
+          <p>
+            Explore a growing collection of ideas, practical walkthroughs, and
+            lessons learned from building and operating software.
+          </p>
+        </div>
+      </section>
+
+      <div class="container blog-content">
+        <div class="row g-4">
+          <section
+            class="col-lg-8"
+            id="articles"
+            aria-labelledby="articles-title"
+          >
+            <div class="blog-content-heading">
+              <h2 id="articles-title">All articles</h2>
+              <p>Search the library or select a topic to narrow the results.</p>
+            </div>
+
+            <form
+              class="blog-archive-search"
+              role="search"
+              onsubmit="return false"
+            >
+              <label class="visually-hidden" for="article-search">
+                Search articles
+              </label>
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input
+                class="form-control"
+                id="article-search"
+                type="search"
+                placeholder="Search titles, summaries, or topics..."
+                autocomplete="off"
+                aria-describedby="results-count"
+              />
+            </form>
+
+            <div
+              class="blog-topic-filters"
+              id="topic-filters"
+              role="group"
+              aria-label="Filter by topic"
+            >
+              <button
+                class="filter-button"
+                type="button"
+                data-topic="all"
+                aria-pressed="true"
+              >
+                <i class="bi bi-funnel me-1" aria-hidden="true"></i>All topics
+              </button>
+            </div>
+
+            <p class="post-meta mb-3" id="results-count" aria-live="polite">
+              Loading articles...
+            </p>
+
+            <div
+              class="row g-4 blog-article-grid"
+              id="article-list"
+              data-blog-loading
+            >
+              <p>Loading articles...</p>
+            </div>
+
+            <div class="empty-state mt-3" id="empty-state" role="status" hidden>
+              <i class="bi bi-search fs-3 d-block mb-2" aria-hidden="true"></i>
+              No articles match those filters. Try another search or topic.
+            </div>
+            <div class="text-center mt-4">
+              <button
+                class="btn btn-outline-primary"
+                id="load-more"
+                type="button"
+                hidden
+              >
+                Load more articles
+                <i class="bi bi-arrow-down ms-2" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <aside class="col-lg-4" aria-label="Explore the blog">
+            <div class="blog-content-heading">
+              <h2>Explore</h2>
+              <p>Find your next read.</p>
+            </div>
+
+            <section class="blog-sidebar-card">
+              <h2>
+                <i class="bi bi-stars me-2 text-primary" aria-hidden="true"></i>
+                Recently published
+              </h2>
+              <ul id="latest-article-suggestions" data-blog-loading>
+                <li>Loading suggestions...</li>
+              </ul>
+            </section>
+
+            <section class="blog-sidebar-card">
+              <h2>
+                <i class="bi bi-tags me-2 text-primary" aria-hidden="true"></i>
+                Browse topics
+              </h2>
+              <p>Choose a topic to filter the articles without leaving this page.</p>
+              <div
+                class="topic-suggestions"
+                id="topic-suggestions"
+                data-blog-loading
+              ></div>
+            </section>
+
+            <section class="blog-sidebar-card">
+              <h2>
+                <i class="bi bi-lightbulb me-2 text-primary" aria-hidden="true"></i>
+                About this library
+              </h2>
+              <p class="mb-0">
+                A growing collection of practical engineering knowledge.
+                Browse by topic or search across every published article.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="blog-site-footer">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; Jestin T Wilson</span>
+        <a class="blog-footer-link" href="../index.html">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Back to portfolio</span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="posts.js"></script>
+    <script src="../assets/js/blog-catalog.js" data-blog-root="./"></script>
+  </body>
+</html>

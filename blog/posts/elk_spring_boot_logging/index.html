@@ -8,120 +8,74 @@
       name="description"
       content="A practical guide to using the ELK stack (Elasticsearch, Logstash, Kibana) for detailed logging in Spring Boot applications with examples and best practices."
     />
-    <style>
-      :root {
-        --max: 900px;
-        --accent: #0f6;
-        --muted: #6b7280;
+    <link href="../../../assets/img/custom/favicon.png" rel="icon" />
+    <link
+      href="../../../assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../../../assets/css/blog.css" rel="stylesheet" />
+    <script id="blog-metadata" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Use ELK stack for detailed logging in Spring Boot",
+        "description": "How to centralize, structure, and visualize Spring Boot logs using Elasticsearch, Logstash, and Kibana, with configuration examples and best practices.",
+        "datePublished": "2025-09-29",
+        "dateModified": "2025-09-29",
+        "author": {
+          "@type": "Person",
+          "name": "Jestin T Wilson"
+        },
+        "keywords": ["Spring Boot", "Observability", "Logging", "ELK"],
+        "image": "title-card.jpg",
+        "imageAlt": "Illustration of a Spring Boot service streaming structured JSON logs through a Logstash pipeline into an Elasticsearch cluster and Kibana dashboard",
+        "readingTime": 7,
+        "section": "Observability",
+        "featured": true,
+        "published": true
       }
-      body {
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial;
-        line-height: 1.6;
-        color: #111;
-        background: #f7fafc;
-        padding: 32px;
-      }
-      .container {
-        max-width: var(--max);
-        margin: 0 auto;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-        overflow: hidden;
-      }
-      .hero {
-        position: relative;
-      }
-      .hero img {
-        width: 100%;
-        height: 320px;
-        object-fit: cover;
-        display: block;
-      }
-      .inner {
-        padding: 28px;
-      }
-      h1 {
-        margin: 0 0 8px;
-        font-size: 28px;
-      }
-      .lede {
-        color: var(--muted);
-        margin-bottom: 20px;
-      }
-      .meta {
-        font-size: 13px;
-        color: var(--muted);
-        margin-bottom: 18px;
-      }
-      article h2 {
-        margin-top: 20px;
-      }
-      pre {
-        background: #0b1220;
-        color: #e6eef8;
-        padding: 14px;
-        border-radius: 8px;
-        overflow: auto;
-        font-size: 13px;
-      }
-      code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
-          monospace;
-      }
-      .note {
-        background: #fffbea;
-        border-left: 4px solid #f6c90e;
-        padding: 12px;
-        border-radius: 6px;
-        margin: 12px 0;
-      }
-      ul {
-        margin-left: 20px;
-      }
-      footer {
-        padding: 20px;
-        border-top: 1px solid #f1f5f9;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .btn {
-        display: inline-block;
-        padding: 8px 12px;
-        background: #0ea5a4;
-        color: #fff;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-    </style>
+    </script>
   </head>
-  <body>
-    <div class="container">
-      <div class="hero">
-        <img
-          src="resources/elk-stack.png"
-          alt="ELK stack illustration"
-          style="
-            width: 100%;
-            height: 320px;
-            object-fit: contain;
-            display: block;
-            background: #f7fafc;
-          "
-        />
-      </div>
-      <div class="inner">
-        <h1>Use ELK stack for detailed logging in Spring Boot</h1>
-        <p class="lede">
-          How to centralize, structure, and visualize Spring Boot logs using
-          Elasticsearch, Logstash, and Kibana — with configuration examples and
-          best practices.
-        </p>
-        <div class="meta">Updated: Sept 29, 2025</div>
+  <body class="blog-post-page">
+    <header class="blog-site-nav">
+      <nav class="container blog-nav-inner" aria-label="Main navigation">
+        <a class="blog-brand" href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>Blog &amp; Notes
+        </a>
+        <div class="blog-nav-links">
+          <a class="blog-nav-link" href="../../index.html">
+            <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+            <span>All articles</span>
+          </a>
+          <a class="blog-nav-link" href="../../../index.html">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <span>Portfolio</span>
+          </a>
+        </div>
+      </nav>
+    </header>
 
-        <article>
+    <main class="blog-post-layout">
+      <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span>Blog &amp; Notes</span>
+        </a>
+        <i
+          class="bi bi-chevron-right breadcrumb-separator"
+          aria-hidden="true"
+        ></i>
+        <span class="breadcrumb-current" aria-current="page">Article</span>
+      </nav>
+
+      <article>
+        <header class="blog-post-header" id="blog-post-header"></header>
+        <div class="blog-post-columns">
+          <div class="blog-post-content" id="blog-article-content">
           <h2>Overview</h2>
           <p>
             The ELK stack (Elasticsearch, Logstash, Kibana) is a common solution
@@ -356,45 +310,48 @@ public class MdcFilter extends OncePerRequestFilter {
             standardize on JSON logs, add contextual MDC fields, and iterate —
             tune index lifecycles and monitoring before scaling to production.
           </p>
-        </article>
-
-        <footer>
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            "
-          >
-            <div>
-              Want a downloadable Docker-ready repo for this setup? Please find
-              it <a href="#">here</a>.
-            </div>
-            <div>
-              <a class="btn" href="#" id="shareBtn">Share</a>
-              <span id="copyMsg" style="margin-left: 10px; display: none"
-                >Link copied!</span
-              >
-            </div>
-            <script>
-              document
-                .getElementById("shareBtn")
-                .addEventListener("click", function (e) {
-                  e.preventDefault();
-                  navigator.clipboard
-                    .writeText(window.location.href)
-                    .then(function () {
-                      var msg = document.getElementById("copyMsg");
-                      msg.style.display = "inline";
-                      setTimeout(function () {
-                        msg.style.display = "none";
-                      }, 1500);
-                    });
-                });
-            </script>
           </div>
-        </footer>
+          <aside class="blog-post-aside" aria-label="Article navigation">
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-list-nested me-2" aria-hidden="true"></i>
+                In this article
+              </h2>
+              <ul class="blog-toc" id="blog-table-of-contents"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-bookmarks me-2" aria-hidden="true"></i>
+                Suggested reading
+              </h2>
+              <ul class="blog-related-list" id="blog-related-list"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <button
+                class="blog-share-button"
+                id="blog-share-button"
+                type="button"
+              >
+                <i class="bi bi-share me-2" aria-hidden="true"></i>
+                <span id="blog-share-label">Share article</span>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </main>
+
+    <footer class="blog-site-footer">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; Jestin T Wilson</span>
+        <a class="blog-footer-link" href="../../index.html">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Back to all articles</span>
+        </a>
       </div>
-    </div>
+    </footer>
+
+    <script src="../../posts.js"></script>
+    <script src="../../../assets/js/blog-post.js"></script>
   </body>
 </html>

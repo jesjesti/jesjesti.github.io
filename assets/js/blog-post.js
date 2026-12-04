@@ -1,0 +1,235 @@
+(function () {
+  "use strict";
+
+  const metadataElement = document.getElementById("blog-metadata");
+  const articleElement = document.getElementById("blog-article-content");
+  const headerElement = document.getElementById("blog-post-header");
+  const tableOfContents = document.getElementById("blog-table-of-contents");
+  const relatedList = document.getElementById("blog-related-list");
+
+  function showError(element, message) {
+    const error = document.createElement("p");
+    error.className = "blog-related-empty";
+    error.setAttribute("role", "status");
+    error.textContent = message;
+    element.replaceChildren(error);
+  }
+
+  function formatDate(dateString) {
+    return new Intl.DateTimeFormat(undefined, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${dateString}T00:00:00Z`));
+  }
+
+  function displayHeadline(headline) {
+    const markdownLink = headline.match(/^\[([^\]]+)\]\([^)]+\)$/);
+    return markdownLink ? markdownLink[1] : headline;
+  }
+
+  function createLink(text, href, className) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = text;
+    if (className) link.className = className;
+    return link;
+  }
+
+  function createMetaItem(iconName, text) {
+    const item = document.createElement("span");
+    item.className = "blog-meta-item";
+    const icon = document.createElement("i");
+    icon.className = `bi ${iconName}`;
+    icon.setAttribute("aria-hidden", "true");
+    const value = document.createElement("span");
+    value.textContent = text;
+    item.append(icon, value);
+    return item;
+  }
+
+  function renderMetadata(metadata) {
+    const headline = displayHeadline(metadata.headline);
+    document.title = `${headline} | Jestin T Wilson`;
+    document
+      .querySelector('meta[name="description"]')
+      .setAttribute("content", metadata.description);
+    document.querySelector(
+      '.blog-breadcrumbs [aria-current="page"]'
+    ).textContent = metadata.headline;
+
+    const image = metadata.image
+      ? Object.assign(document.createElement("img"), {
+          className: "blog-post-cover",
+          src: metadata.image,
+          alt: metadata.imageAlt || "",
+        })
+      : null;
+
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "blog-post-eyebrow";
+    eyebrow.textContent = metadata.section || "Engineering article";
+
+    const title = document.createElement("h1");
+    title.textContent = headline;
+
+    const summary = document.createElement("p");
+    summary.className = "blog-post-summary";
+    summary.textContent = metadata.description;
+
+    const meta = document.createElement("div");
+    meta.className = "blog-post-meta";
+    meta.append(
+      createMetaItem(
+        "bi-calendar3",
+        `Published ${formatDate(metadata.datePublished)}`
+      )
+    );
+
+    if (metadata.dateModified && metadata.dateModified !== metadata.datePublished) {
+      meta.append(
+        createMetaItem(
+          "bi-pencil-square",
+          `Updated ${formatDate(metadata.dateModified)}`
+        )
+      );
+    }
+
+    meta.append(createMetaItem("bi-person", `By ${metadata.author.name}`));
+
+    if (metadata.readingTime) {
+      meta.append(
+        createMetaItem("bi-clock", `${metadata.readingTime} min read`)
+      );
+    }
+
+    const topics = document.createElement("ul");
+    topics.className = "blog-post-tags";
+    topics.setAttribute("aria-label", "Article topics");
+    metadata.keywords.forEach((keyword) => {
+      const item = document.createElement("li");
+      const topic = createLink(
+        keyword,
+        `../../index.html?topic=${encodeURIComponent(
+          keyword.toLowerCase().replace(/\s+/g, "-")
+        )}#articles`
+      );
+      item.append(topic);
+      topics.append(item);
+    });
+
+    headerElement.replaceChildren(
+      ...(image ? [image] : []),
+      Object.assign(document.createElement("div"), {
+        className: "blog-post-heading",
+      })
+    );
+    const heading = headerElement.lastElementChild;
+    heading.append(eyebrow, title, summary, meta, topics);
+  }
+
+  function renderTableOfContents() {
+    const headings = [...articleElement.querySelectorAll("h2, h3")];
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = `section-${index + 1}`;
+      const item = document.createElement("li");
+      if (heading.tagName === "H3") item.className = "toc-subheading";
+      item.append(createLink(heading.textContent.trim(), `#${heading.id}`));
+      tableOfContents.append(item);
+    });
+
+    if (!headings.length) {
+      tableOfContents.closest(".blog-post-aside-card").hidden = true;
+    }
+  }
+
+  function renderRelatedArticles(metadata) {
+    const catalog = window.BLOG_CATALOG;
+    if (!catalog) {
+      throw new Error("Blog catalog script is missing.");
+    }
+    const currentTags = new Set(metadata.keywords.map((tag) => tag.toLowerCase()));
+    const pathParts = window.location.pathname.split("/").filter(Boolean);
+    const currentSlug =
+      pathParts.at(-1) === "index.html"
+        ? pathParts.at(-2)
+        : pathParts.at(-1).replace(/\.html$/, "");
+    const related = catalog.posts
+      .filter((post) => post.slug !== currentSlug && post.published)
+      .map((post) => ({
+        post,
+        overlap: post.keywords.filter((tag) =>
+          currentTags.has(tag.toLowerCase())
+        ).length,
+      }))
+      .sort((a, b) => b.overlap - a.overlap || b.post.datePublished.localeCompare(a.post.datePublished))
+      .slice(0, 4);
+
+    if (!related.length) {
+      showError(
+        relatedList,
+        "More articles will appear here as the library grows."
+      );
+      return;
+    }
+
+    relatedList.replaceChildren();
+    related.forEach(({ post }) => {
+      const item = document.createElement("li");
+      item.append(createLink(post.headline, `../../${post.url}`));
+      relatedList.append(item);
+    });
+  }
+
+  function setupShareButton() {
+    const button = document.getElementById("blog-share-button");
+    const label = document.getElementById("blog-share-label");
+    button.addEventListener("click", async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: document.title,
+            url: window.location.href,
+          });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          label.textContent = "Link copied";
+          window.setTimeout(() => {
+            label.textContent = "Share article";
+          }, 1800);
+        } else {
+          throw new Error("Sharing is not supported in this browser.");
+        }
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        console.error("Unable to share this article.", error);
+        label.textContent = "Unable to share — copy the page URL";
+      }
+    });
+  }
+
+  async function initialize() {
+    if (!metadataElement || !articleElement || !headerElement) {
+      throw new Error("The blog post template is missing required elements.");
+    }
+
+    const metadata = JSON.parse(metadataElement.textContent);
+    renderMetadata(metadata);
+    renderTableOfContents();
+    setupShareButton();
+
+    try {
+      renderRelatedArticles(metadata);
+    } catch (error) {
+      console.error("Unable to load related articles.", error);
+      showError(relatedList, "Related articles are temporarily unavailable.");
+    }
+  }
+
+  initialize().catch((error) => {
+    console.error("Unable to initialize the blog article.", error);
+    const header = document.getElementById("blog-post-header");
+    showError(header, "Article details could not be loaded.");
+  });
+})();
