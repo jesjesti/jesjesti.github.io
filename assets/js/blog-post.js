@@ -239,6 +239,42 @@
     updateVisibility();
   }
 
+  function renderFooter() {
+    let footer = document.getElementById("blog-post-footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      document.querySelector("main").after(footer);
+    }
+
+    footer.className = "blog-site-footer";
+    const container = document.createElement("div");
+    container.className = "container";
+
+    const footerRow = document.createElement("div");
+    footerRow.className = "d-flex flex-wrap justify-content-between gap-2";
+    const copyright = document.createElement("span");
+    copyright.textContent = "© Jestin T Wilson";
+
+    const backLink = document.createElement("a");
+    backLink.className = "blog-footer-link";
+    backLink.href = "../../index.html";
+    const backIcon = document.createElement("i");
+    backIcon.className = "bi bi-arrow-left";
+    backIcon.setAttribute("aria-hidden", "true");
+    const backLabel = document.createElement("span");
+    backLabel.textContent = "Back to all articles";
+    backLink.append(backIcon, backLabel);
+    footerRow.append(copyright, backLink);
+
+    const disclaimer = document.createElement("p");
+    disclaimer.className = "blog-disclaimer";
+    disclaimer.textContent =
+      "The views expressed are my own and do not represent any employer or other organization. Content is shared for informational purposes, not professional or legal advice; some material may be AI-assisted and may contain errors. No harm or disparagement toward any person or organization is intended.";
+
+    container.append(footerRow, disclaimer);
+    footer.replaceChildren(container);
+  }
+
   async function initialize() {
     if (!metadataElement || !articleElement || !headerElement) {
       throw new Error("The blog post template is missing required elements.");
@@ -249,6 +285,7 @@
     renderTableOfContents();
     setupShareButton();
     setupBackToTopButton();
+    renderFooter();
 
     try {
       renderRelatedArticles(metadata);

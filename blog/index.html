@@ -108,6 +108,68 @@
         margin: 14px 0 18px;
       }
 
+      .blog-topic-filter-toggle {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border: 1px solid var(--blog-line);
+        border-radius: 10px;
+        background: #fff;
+        color: #34495a;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .blog-topic-filter-toggle > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .blog-topic-filter-toggle > span > i {
+        color: var(--blog-accent);
+      }
+
+      .topic-filter-count {
+        color: var(--blog-muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .topic-filter-chevron {
+        color: var(--blog-muted);
+        transition: transform 0.2s ease;
+      }
+
+      .blog-topic-filter-toggle[aria-expanded="true"] {
+        border-color: #c6dfed;
+        background: #f8fcfe;
+      }
+
+      .blog-topic-filter-toggle[aria-expanded="true"] .topic-filter-chevron {
+        transform: rotate(180deg);
+      }
+
+      .blog-topic-filter-toggle:hover {
+        border-color: #b7dced;
+        color: #0c78a7;
+      }
+
+      .blog-topic-filter-toggle:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.2);
+        outline-offset: 2px;
+      }
+
+      #topic-filters[hidden] {
+        display: none;
+      }
+
       .filter-button,
       .topic-link {
         padding: 7px 13px;
@@ -365,20 +427,37 @@
               />
             </form>
 
-            <div
-              class="blog-topic-filters"
-              id="topic-filters"
-              role="group"
-              aria-label="Filter by topic"
-            >
+            <div class="blog-topic-filter-disclosure">
               <button
-                class="filter-button"
+                class="blog-topic-filter-toggle"
+                id="topic-filter-toggle"
                 type="button"
-                data-topic="all"
-                aria-pressed="true"
+                aria-expanded="false"
+                aria-controls="topic-filters"
               >
-                <i class="bi bi-funnel me-1" aria-hidden="true"></i>All topics
+                <span>
+                  <i class="bi bi-funnel" aria-hidden="true"></i>
+                  <span>Browse topics</span>
+                  <span class="topic-filter-count" id="topic-filter-count"></span>
+                </span>
+                <i class="bi bi-chevron-down topic-filter-chevron" aria-hidden="true"></i>
               </button>
+              <div
+                class="blog-topic-filters"
+                id="topic-filters"
+                role="group"
+                aria-label="Filter by topic"
+                hidden
+              >
+                <button
+                  class="filter-button"
+                  type="button"
+                  data-topic="all"
+                  aria-pressed="true"
+                >
+                  <i class="bi bi-funnel me-1" aria-hidden="true"></i>All topics
+                </button>
+              </div>
             </div>
 
             <p class="post-meta mb-3" id="results-count" aria-live="polite">

@@ -18,8 +18,10 @@ runtime JSON fetch (including when opened from local files).
    content near the center to allow for cropping, and use WebP or JPEG to keep
    the file size manageable.
 3. Replace the sample content inside `#blog-article-content`. The shared post
-   layout automatically adds the title, dates, author, tags, table of contents,
-   related reading, share action, navigation, and footer.
+   script adds the title, dates, author, tags, table of contents, related
+   reading, share action, navigation, and standard footer with the legal
+   disclaimer. Keep the footer placeholder and shared script from the template;
+   do not copy an older post's footer.
 4. Set `"published": true` and run this command from the repository root:
 
    ```sh

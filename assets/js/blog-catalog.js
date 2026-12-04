@@ -221,6 +221,8 @@
 
     const searchInput = document.getElementById("article-search");
     const filters = document.getElementById("topic-filters");
+    const filterToggle = document.getElementById("topic-filter-toggle");
+    const filterCount = document.getElementById("topic-filter-count");
     const topicSuggestions = document.getElementById("topic-suggestions");
     const resultsCount = document.getElementById("results-count");
     const emptyState = document.getElementById("empty-state");
@@ -229,13 +231,22 @@
     let activeTopic =
       new URLSearchParams(window.location.search).get("topic") || "all";
     let visibleLimit = pageSize;
+    filters.hidden = activeTopic === "all";
+    filterToggle.setAttribute("aria-expanded", String(!filters.hidden));
+    filterToggle.addEventListener("click", () => {
+      filters.hidden = !filters.hidden;
+      filterToggle.setAttribute("aria-expanded", String(!filters.hidden));
+    });
 
     const topics = [...new Set(posts.flatMap((post) => post.keywords))]
       .sort((a, b) => a.localeCompare(b));
+    filterCount.textContent = `${topics.length} topics`;
 
     function selectTopic(topic) {
       activeTopic = topic;
       visibleLimit = pageSize;
+      filters.hidden = false;
+      filterToggle.setAttribute("aria-expanded", "true");
       [...filters.querySelectorAll("button")].forEach((button) => {
         button.setAttribute(
           "aria-pressed",

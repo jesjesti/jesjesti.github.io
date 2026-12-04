@@ -384,9 +384,22 @@
         color: #536271;
         font-size: 13px;
         font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          color 0.2s ease, transform 0.2s ease;
       }
       .blog-article-count i {
         color: #0c78a7;
+      }
+      .blog-article-count:hover {
+        transform: translateY(-2px);
+        border-color: #b7dced;
+        background: #f2faff;
+        color: #0c78a7;
+      }
+      .blog-article-count:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
       }
       .contact-card {
         display: grid;
@@ -2420,11 +2433,16 @@
                 engineering work.
               </p>
             </div>
-            <span class="blog-article-count">
+            <a
+              class="blog-article-count"
+              href="blog/index.html"
+              aria-label="View all published articles"
+            >
               <i class="bi bi-journal-richtext" aria-hidden="true"></i>
               <span data-published-article-count>—</span>
               <span>published articles</span>
-            </span>
+              <i class="bi bi-arrow-up-right blog-article-count-arrow" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
 
@@ -2451,7 +2469,7 @@
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
             <div class="col">
               <article class="favorite-read-card">
                 <img
@@ -2469,6 +2487,29 @@
                   <p class="card-text">
                     Explores the history and impact of Homo sapiens, from
                     ancient times to the present, in a compelling narrative.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="favorite-read-card">
+                <img
+                  src="assets/img/custom/books/homo_deus.jpg"
+                  class="card-img-top"
+                  alt="Homo Deus: A Brief History of Tomorrow"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">
+                    Homo Deus: A Brief History of Tomorrow
+                  </h5>
+                  <h6 class="card-subtitle mb-2 text-muted">
+                    Yuval Noah Harari
+                  </h6>
+                  <p class="card-text">
+                    Examines the projects, dreams, and nightmares likely to
+                    shape the 21st century—from biotechnology and artificial
+                    intelligence to the future of human consciousness and power.
                   </p>
                 </div>
               </article>
