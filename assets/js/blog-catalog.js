@@ -390,6 +390,17 @@
   }
 
   async function initialize() {
+    const githubProjectCount = document.querySelector(
+      "[data-github-project-count]"
+    );
+    if (githubProjectCount) {
+      githubProjectCount.textContent = String(
+        document.querySelectorAll(
+          '#github-projects .service-item a[href^="https://github.com/"]'
+        ).length
+      );
+    }
+
     const catalog = window.BLOG_CATALOG;
     if (!catalog) {
       throw new Error(
@@ -401,12 +412,22 @@
     }
 
     const posts = catalog.posts.filter((post) => post.published);
+    document
+      .querySelectorAll("[data-published-article-count]")
+      .forEach((counter) => {
+        counter.textContent = String(posts.length);
+      });
     renderFeaturedPosts(posts);
     renderArchive(posts);
   }
 
   initialize().catch((error) => {
     console.error("Unable to load the blog catalog.", error);
+    document
+      .querySelectorAll("[data-published-article-count]")
+      .forEach((counter) => {
+        counter.textContent = "—";
+      });
     const message = error.message.includes("Blog catalog script is missing")
       ? "The blog catalog is unavailable. Rebuild and publish the blog catalog."
       : "Articles could not be loaded. Please try again later.";

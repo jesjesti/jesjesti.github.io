@@ -141,6 +141,393 @@
         font-size: 15px;
         line-height: 1.65;
       }
+      .hero-cosmos {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0.4;
+      }
+      .hero-stars {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(2px 2px at 12% 24%, rgba(255,255,255,.72) 50%, transparent 100%),
+          radial-gradient(1px 1px at 33% 68%, rgba(255,255,255,.58) 50%, transparent 100%),
+          radial-gradient(2px 2px at 56% 19%, rgba(255,255,255,.62) 50%, transparent 100%),
+          radial-gradient(1px 1px at 67% 77%, rgba(255,255,255,.62) 50%, transparent 100%),
+          radial-gradient(1px 1px at 91% 61%, rgba(255,255,255,.58) 50%, transparent 100%),
+          radial-gradient(2px 2px at 45% 42%, rgba(255,255,255,.5) 50%, transparent 100%);
+        background-size: 100% 100%;
+        animation: stars-drift 32s linear infinite alternate;
+      }
+      @keyframes stars-drift {
+        from { transform: translate3d(0, 0, 0); opacity: 0.65; }
+        to { transform: translate3d(0, -4px, 0); opacity: 0.9; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-stars {
+          animation: none;
+        }
+      }
+      .hero-cta {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        font-size: 15px;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+      .hero-cta-arrow {
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 14px;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+      .hero-cta:hover {
+        color: #fff !important;
+      }
+      .hero-cta:hover .hero-cta-arrow {
+        transform: translate(3px, -2px);
+        color: #fff;
+      }
+      .hero-cta:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.8);
+        outline-offset: 5px;
+      }
+      @media (max-width: 768px) {
+        .hero .hero-actions {
+          justify-content: flex-start;
+        }
+      }
+      .skills-ai-feature {
+        padding: clamp(24px, 4vw, 38px);
+        border: 1px solid #dfe9f0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 10px 32px rgba(27, 55, 76, 0.06);
+      }
+      .skills-ai-intro {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .skills-ai-icon {
+        display: grid;
+        width: 50px;
+        height: 50px;
+        flex: 0 0 50px;
+        place-items: center;
+        border-radius: 14px;
+        background: #eaf6fb;
+        color: #0c78a7;
+        font-size: 24px;
+      }
+      .skills-ai-intro h3 {
+        margin: 0 0 7px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .skills-ai-intro p,
+      .skills-domain p {
+        margin: 0;
+        color: #5b6b78;
+        line-height: 1.6;
+      }
+      .skills-domain {
+        height: 100%;
+        padding: 18px 0;
+        border-top: 1px solid #edf1f4;
+      }
+      .skills-domain h4 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .skill-chip {
+        display: inline-flex;
+        padding: 5px 10px;
+        border: 1px solid #e3eaf0;
+        border-radius: 999px;
+        background: #f8fafc;
+        color: #435361;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .skills-category-card {
+        height: 100%;
+        padding: 22px;
+        border: 1px solid #e3eaf0;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .skills-category-card > i {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: #0c78a7;
+        font-size: 22px;
+      }
+      .skills-category-card h3 {
+        margin-bottom: 9px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .skills-category-card p {
+        margin: 0;
+        color: #5b6b78;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .favorite-read-card {
+        overflow: hidden;
+        height: 100%;
+        border: 1px solid #e3eaf0;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 6px 22px rgba(27, 55, 76, 0.05);
+      }
+      .favorite-read-card img {
+        width: 100%;
+        height: 280px;
+        padding: 14px;
+        object-fit: contain;
+        background: #f3f6f8;
+      }
+      .favorite-read-card .card-body {
+        padding: 22px;
+      }
+      .favorite-read-card .card-title {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .portfolio-stat-value {
+        display: inline-block;
+        margin: 0 0 8px 12px;
+        color: var(--heading-color);
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .blog-article-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border: 1px solid #dfe9f0;
+        border-radius: 999px;
+        background: #fff;
+        color: #536271;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .blog-article-count i {
+        color: #0c78a7;
+      }
+      .contact-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        overflow: hidden;
+        border: 1px solid #dfe7ef;
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 2% 100%, rgba(20, 157, 221, 0.12), transparent 44%),
+          #fff;
+        box-shadow: 0 24px 70px rgba(17, 42, 64, 0.1);
+      }
+      .contact-card-main {
+        padding: clamp(30px, 5vw, 64px);
+      }
+      .contact-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        color: #0c78a7;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .contact-eyebrow::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1aa779;
+        box-shadow: 0 0 0 4px rgba(26, 167, 121, 0.12);
+        content: "";
+      }
+      .contact-card-main h3 {
+        max-width: 460px;
+        margin: 0 0 14px;
+        color: #142535;
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+      .contact-card-main > p {
+        max-width: 490px;
+        margin: 0 0 28px;
+        color: #607181;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .contact-email-link {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 18px 7px 8px;
+        border-radius: 12px;
+        background: #147fc1;
+        box-shadow: 0 8px 20px rgba(20, 127, 193, 0.22);
+        color: #fff;
+        font-weight: 700;
+        transition: transform 0.2s ease, background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .contact-email-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 17px;
+      }
+      .contact-email-arrow {
+        margin-left: 8px;
+        transition: transform 0.2s ease;
+      }
+      .contact-email-link:hover {
+        transform: translateY(-2px);
+        background: #086ca9;
+        box-shadow: 0 12px 25px rgba(20, 127, 193, 0.3);
+        color: #fff;
+      }
+      .contact-email-link:hover .contact-email-arrow {
+        transform: translate(2px, -2px);
+      }
+      .contact-email-link:focus-visible,
+      .contact-profile-link:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.42);
+        outline-offset: 4px;
+      }
+      .contact-card-aside {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(26px, 4vw, 44px);
+        border-left: 1px solid #e8edf2;
+        background: rgba(246, 249, 252, 0.82);
+      }
+      .contact-card-aside h4 {
+        margin: 0 0 7px;
+        color: #1c3041;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .contact-card-aside > p {
+        margin: 0 0 20px;
+        color: #738291;
+        font-size: 13px;
+      }
+      .contact-social-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .contact-profile-link {
+        display: flex;
+        min-width: 0;
+        min-height: 56px;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 11px;
+        border: 1px solid #e1e8ef;
+        border-radius: 12px;
+        background: #fff;
+        color: #34495a;
+        font-size: 13px;
+        font-weight: 600;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .contact-profile-link > i:first-child {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        place-items: center;
+        border-radius: 9px;
+        background: #eef5f9;
+        color: #176f9d;
+        font-size: 16px;
+      }
+      .contact-profile-link > i:last-child {
+        margin-left: auto;
+        color: #98a7b3;
+        font-size: 12px;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+      .contact-profile-link:hover {
+        transform: translateY(-2px);
+        border-color: #b7d9ec;
+        background: #fff;
+        box-shadow: 0 7px 18px rgba(17, 42, 64, 0.07);
+        color: #0c78a7;
+      }
+      .contact-profile-link:hover > i:last-child {
+        transform: translate(2px, -2px);
+        color: #0c78a7;
+      }
+      @media (max-width: 768px) {
+        .contact-card {
+          grid-template-columns: 1fr;
+        }
+        .contact-card-aside {
+          border-top: 1px solid #e8edf2;
+          border-left: 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .contact-social-links {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-cta,
+        .hero-cta-arrow,
+        .contact-email-link,
+        .contact-email-arrow,
+        .contact-profile-link,
+        .contact-profile-link > i:last-child {
+          transition: none;
+        }
+        .hero-cta:hover,
+        .contact-email-link:hover,
+        .contact-profile-link:hover {
+          transform: none;
+        }
+        .hero-cta:hover .hero-cta-arrow,
+        .contact-email-link:hover .contact-email-arrow,
+        .contact-profile-link:hover > i:last-child {
+          transform: none;
+        }
+      }
       /* Smooth modal transition (slide + fade) */
       .modal.fade .modal-dialog {
         transform: translateY(-20px);
@@ -421,10 +808,40 @@
           data-aos="fade-in"
           class=""
         />
+        <div class="hero-cosmos" aria-hidden="true">
+          <div class="hero-stars"></div>
+        </div>
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <h2>Jestin T Wilson</h2>
-          <p>Full Stack Software Engineer</p>
+          <p>Technical Architect | Generative AI &amp; Agentic Systems</p>
+          <p class="hero-intro">
+            Designing secure, scalable software and turning emerging AI
+            capabilities into practical products.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta" href="#domain-expertise">
+              <span>Discover my expertise</span>
+              <i
+                class="bi bi-arrow-up-right hero-cta-arrow"
+                aria-hidden="true"
+              ></i>
+            </a>
+            <a class="hero-cta" href="#skills">
+              <span>View my technical toolkit</span>
+              <i
+                class="bi bi-arrow-up-right hero-cta-arrow"
+                aria-hidden="true"
+              ></i>
+            </a>
+            <a class="hero-cta" href="#blog">
+              <span>Read my latest articles</span>
+              <i
+                class="bi bi-arrow-up-right hero-cta-arrow"
+                aria-hidden="true"
+              ></i>
+            </a>
+          </div>
         </div>
       </section>
       <!-- /Hero Section -->
@@ -580,36 +997,22 @@
             <div class="col-lg-3 col-md-6">
               <div class="stats-item">
                 <i class="bi bi-git"></i>
-                <span
-                  style="
-                    font-weight: bold;
-                    font-size: 2.5rem;
-                    margin-left: 14px;
-                  "
-                  >5+</span
-                >
+                <span class="portfolio-stat-value" data-github-project-count>5</span>
                 <p>
-                  <strong>GitHub Projects</strong>
+                  <strong>Personal GitHub projects</strong>
                   <br />
-                  <span>Github public contribution</span>
+                  <span>Featured independent builds</span>
                 </p>
               </div>
             </div>
             <div class="col-lg-3 col-md-6">
               <div class="stats-item">
-                <i class="bi bi-stars"></i>
-                <span
-                  style="
-                    font-weight: bold;
-                    font-size: 2.5rem;
-                    margin-left: 14px;
-                  "
-                  >10+</span
-                >
+                <i class="bi bi-journal-richtext"></i>
+                <span class="portfolio-stat-value" data-published-article-count>—</span>
                 <p>
-                  <strong>Domain expertise</strong>
+                  <strong>Published articles</strong>
                   <br />
-                  <span>Delivering consistent value across industries</span>
+                  <span>Ideas and engineering notes</span>
                 </p>
               </div>
             </div>
@@ -638,149 +1041,183 @@
 
       <section id="skills" class="skills section light-background">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Skills</h2>
+          <h2>Technical Toolkit</h2>
           <p>
-            A diverse set of technical and professional skills, spanning modern
-            web development, backend engineering, cloud, and DevOps.
+            AI-first engineering, supported by full-stack development, data
+            platforms, cloud infrastructure, and production operations.
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row row-cols-1 row-cols-md-3 g-4">
-            <!-- Skill Tile -->
-            <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-braces display-4 text-primary mb-3"></i>
-                  <h5 class="card-title">Programming Languages</h5>
-                  <br />
-                  <p class="card-text">
-                    Java | JavaScript | TypeScript | Python | PHP | C#
-                  </p>
+          <div class="skills-ai-feature mb-4">
+            <div class="skills-ai-intro">
+              <span class="skills-ai-icon" aria-hidden="true">
+                <i class="bi bi-stars"></i>
+              </span>
+              <div>
+                <h3>Generative AI &amp; Agentic Systems</h3>
+                <p>
+                  Designing and integrating LLM-powered products, knowledge
+                  systems, and observable agent workflows.
+                </p>
+              </div>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>Generative AI &amp; LLMs</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">Generative AI</span>
+                    <span class="skill-chip">Large Language Models</span>
+                    <span class="skill-chip">OpenAI API</span>
+                    <span class="skill-chip">LangChain</span>
+                    <span class="skill-chip">LangGraph</span>
+                    <span class="skill-chip">LangSmith</span>
+                    <span class="skill-chip">Prompt engineering</span>
+                    <span class="skill-chip">Context engineering</span>
+                    <span class="skill-chip">LLM integration &amp; orchestration</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>Agentic AI</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">AI agent development</span>
+                    <span class="skill-chip">Agentic workflows</span>
+                    <span class="skill-chip">Tool &amp; function calling</span>
+                    <span class="skill-chip">Multi-agent systems</span>
+                    <span class="skill-chip">Stateful AI workflows</span>
+                    <span class="skill-chip">API-driven AI automation</span>
+                    <span class="skill-chip">Human-in-the-loop systems</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>RAG &amp; Knowledge Systems</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">Retrieval-augmented generation</span>
+                    <span class="skill-chip">Vector embeddings</span>
+                    <span class="skill-chip">Vector databases</span>
+                    <span class="skill-chip">Semantic &amp; hybrid search</span>
+                    <span class="skill-chip">Document processing</span>
+                    <span class="skill-chip">Knowledge base architecture</span>
+                    <span class="skill-chip">PostgreSQL pgvector</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>AI &amp; Data Engineering</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">Natural language to SQL</span>
+                    <span class="skill-chip">AI-powered database agents</span>
+                    <span class="skill-chip">SQL generation &amp; validation</span>
+                    <span class="skill-chip">Schema understanding</span>
+                    <span class="skill-chip">Natural-language database interfaces</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>Observability &amp; Optimization</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">LLM tracing</span>
+                    <span class="skill-chip">Prompt evaluation</span>
+                    <span class="skill-chip">Token optimization</span>
+                    <span class="skill-chip">Workflow monitoring</span>
+                    <span class="skill-chip">Model performance evaluation</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>Local AI &amp; Model Infrastructure</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">Ollama</span>
+                    <span class="skill-chip">Local LLM deployment</span>
+                    <span class="skill-chip">LLM inference</span>
+                    <span class="skill-chip">Model quantization concepts</span>
+                    <span class="skill-chip">AI model serving</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="skills-domain">
+                  <h4>AI Development Tools</h4>
+                  <div class="skill-chips">
+                    <span class="skill-chip">GitHub Copilot</span>
+                    <span class="skill-chip">Cursor AI</span>
+                    <span class="skill-chip">AI-assisted software development</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <!-- Skill Tile -->
-            <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-filetype-js display-4 text-info mb-3"></i>
-                  <h5 class="card-title">Web & Frontend Development</h5>
-                  <br />
-                  <p class="card-text">
-                    TypeScript | JavaScript | TypeScript | ES6+ | React.js |
-                    Next JS | React Native | Angular | HTML | CSS | Thymeleaf
-                  </p>
-                </div>
-              </div>
-            </div>
-            <!-- Skill Tile -->
-            <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-globe display-4 text-warning mb-3"></i>
-                  <h5 class="card-title">Backend Development & APIs</h5>
-                  <br />
-                  <p class="card-text">
-                    Spring Boot | Spring Cloud | Spring Security | Node.js | API
-                    Gateways | Web Services | Swagger API | Google Drive API |
-                    Google Slides API | Google SSO | Strapi | Express.js | REST
-                    | JWT | Jasper Reports
-                  </p>
-                </div>
-              </div>
-            </div>
+          </div>
 
+          <div class="row row-cols-1 row-cols-md-3 g-3">
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i
-                    class="bi bi-database-fill-gear display-4 text-success mb-3"
-                  ></i>
-                  <h5 class="card-title">Databases & Data Management</h5>
-                  <br />
-                  <p class="card-text">
-                    MongoDB | PostgreSQL | MySQL | Redis | Liquibase | MS SQL |
-                    Elasticsearch
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-braces" aria-hidden="true"></i>
+                <h3>Languages &amp; Frontend</h3>
+                <p>
+                  Java, JavaScript, TypeScript, Python, PHP, C#, React, Next.js,
+                  React Native, Angular, HTML, CSS, Thymeleaf.
+                </p>
+              </article>
             </div>
-            <!-- Skill Tile -->
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-git display-4 text-danger mb-3"></i>
-                  <h5 class="card-title">Version Control & Collaboration</h5>
-                  <br />
-                  <p class="card-text">
-                    GitHub | GitLab | BitBucket | GitHub Workflow | Jira | Agile
-                    methodologies | SVN | Confluence
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-hdd-stack" aria-hidden="true"></i>
+                <h3>Backend &amp; APIs</h3>
+                <p>
+                  Spring Boot, Spring Cloud, Spring Security, Node.js, Express,
+                  Strapi, REST, API gateways, JWT, Swagger, Google APIs, Jasper
+                  Reports.
+                </p>
+              </article>
             </div>
-            <!-- Skill Tile -->
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-cloud display-4 text-dark mb-3"></i>
-                  <h5 class="card-title">DevOps & Cloud Platforms</h5>
-                  <br />
-                  <p class="card-text">
-                    Docker | Kubernetes | Jenkins | CI/CD | AWS Lambda | Amazon
-                    EC2 | Amazon S3 | Google Cloud Platform (GCP) | Maven |
-                    Gradle | npm
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-database-gear" aria-hidden="true"></i>
+                <h3>Data Platforms</h3>
+                <p>
+                  PostgreSQL, MySQL, MS SQL, MongoDB, Redis, Elasticsearch,
+                  Liquibase, Apache Kafka.
+                </p>
+              </article>
             </div>
-
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-cpu display-4 text-secondary mb-3"></i>
-                  <h5 class="card-title">Big Data & Observability</h5>
-                  <br />
-                  <p class="card-text">
-                    Apache Kafka | Elastic Stack (ELK) | Elasticsearch | Kibana
-                    | Logstash | Prometheus | Grafana | JMeter
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-cloud-check" aria-hidden="true"></i>
+                <h3>Cloud &amp; Delivery</h3>
+                <p>
+                  AWS, Google Cloud, Docker, Kubernetes, Jenkins, CI/CD, Maven,
+                  Gradle, npm.
+                </p>
+              </article>
             </div>
-            <!-- Skill Tile -->
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i class="bi bi-robot display-4 text-primary mb-3"></i>
-                  <h5 class="card-title">Artificial Intelligence & NLP</h5>
-                  <br />
-                  <p class="card-text">
-                    LangChain | LangSmith | OpenAI | Large Language Models (LLM)
-                    | Natural Language Processing (NLP) | Prompt Engineering |
-                    GitHub Copilot | Cursor AI
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-activity" aria-hidden="true"></i>
+                <h3>Observability &amp; Performance</h3>
+                <p>
+                  Elastic Stack, Kibana, Logstash, Prometheus, Grafana, JMeter,
+                  logging, monitoring, and performance testing.
+                </p>
+              </article>
             </div>
-            <!-- Skill Tile -->
             <div class="col">
-              <div class="card h-100 text-center border-0 shadow-sm skill-tile">
-                <div class="card-body">
-                  <i
-                    class="bi bi-rocket-takeoff display-4 text-success mb-3"
-                  ></i>
-                  <h5 class="card-title">Full-Stack Development</h5>
-                  <br />
-                  <p class="card-text">
-                    Combined expertise in frontend, backend, database, and
-                    DevOps to deliver end-to-end applications
-                  </p>
-                </div>
-              </div>
+              <article class="skills-category-card">
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <h3>Engineering Practices</h3>
+                <p>
+                  GitHub, GitLab, Bitbucket, GitHub Actions, Jira, Confluence,
+                  Agile delivery, code review, and cross-functional
+                  collaboration.
+                </p>
+              </article>
             </div>
-
-            <!-- End Skill Tiles -->
           </div>
         </div>
       </section>
@@ -1777,10 +2214,20 @@
       <!-- Blog & Notes Section -->
       <section id="blog" class="blog section light-background">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Latest writing</h2>
-          <p>
-            Articles, practical guides, and lessons from across my engineering work.
-          </p>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <h2>Latest writing</h2>
+              <p>
+                Articles, practical guides, and lessons from across my
+                engineering work.
+              </p>
+            </div>
+            <span class="blog-article-count">
+              <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+              <span data-published-article-count>—</span>
+              <span>published articles</span>
+            </span>
+          </div>
         </div>
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -1790,11 +2237,6 @@
             aria-live="polite"
           >
             <p>Loading latest articles...</p>
-          </div>
-          <div class="mt-4 text-center">
-            <a href="blog/index.html" class="btn btn-outline-primary">
-              Browse all articles <i class="bi bi-arrow-right ms-1"></i>
-            </a>
           </div>
         </div>
       </section>
@@ -1806,231 +2248,157 @@
         <div class="container section-title" data-aos="fade-up">
           <h2>Favorite Reads</h2>
           <p>
-            A selection of books that have informed and inspired my curiosity.
+            A few books that have shaped how I think about people, science, and
+            the world around us.
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div class="row row-cols-1 row-cols-md-3 g-4">
-                <div class="col">
-                  <div class="card h-100 border-0 shadow-sm">
-                    <img
-                      src="assets/img/custom/books/sapiens.jpg"
-                      class="card-img-top"
-                      alt="Sapiens"
-                      style="
-                        max-height: 300px;
-                        min-height: 300px;
-                        object-fit: cover;
-                      "
-                    />
-                    <div class="card-body" style="background-color: #d1e7f4">
-                      <h5 class="card-title">
-                        Sapiens: A Brief History of Humankind
-                      </h5>
-                      <h6 class="card-subtitle mb-2 text-muted">
-                        Yuval Noah Harari
-                      </h6>
-                      <p class="card-text">
-                        Explores the history and impact of Homo sapiens, from
-                        ancient times to the present, in a compelling narrative.
-                      </p>
-                    </div>
-                  </div>
+            <div class="col">
+              <article class="favorite-read-card">
+                <img
+                  src="assets/img/custom/books/sapiens.jpg"
+                  class="card-img-top"
+                  alt="Sapiens"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">
+                    Sapiens: A Brief History of Humankind
+                  </h5>
+                  <h6 class="card-subtitle mb-2 text-muted">
+                    Yuval Noah Harari
+                  </h6>
+                  <p class="card-text">
+                    Explores the history and impact of Homo sapiens, from
+                    ancient times to the present, in a compelling narrative.
+                  </p>
                 </div>
+              </article>
+            </div>
 
-                <div class="col">
-                  <div class="card h-100 border-0 shadow-sm">
-                    <img
-                      src="assets/img/custom/books/a_short_history_of_nearly_everything.jpg"
-                      class="card-img-top"
-                      alt="A Short History of Nearly Everything"
-                      style="
-                        max-height: 300px;
-                        min-height: 300px;
-                        object-fit: cover;
-                      "
-                    />
-                    <div class="card-body" style="background-color: #d1e7f4">
-                      <h5 class="card-title">
-                        A Short History of Nearly Everything
-                      </h5>
-                      <h6 class="card-subtitle mb-2 text-muted">Bill Bryson</h6>
-                      <p class="card-text">
-                        A Short History Of Nearly Everything explains everything
-                        we've learned about our world and the universe so far,
-                        including how they formed, how we learned to make sense
-                        of time, space and gravity, why it's such a miracle that
-                        we're alive and how much of our planet is still a
-                        complete mystery to us.
-                      </p>
-                    </div>
-                  </div>
+            <div class="col">
+              <article class="favorite-read-card">
+                <img
+                  src="assets/img/custom/books/a_short_history_of_nearly_everything.jpg"
+                  class="card-img-top"
+                  alt="A Short History of Nearly Everything"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">
+                    A Short History of Nearly Everything
+                  </h5>
+                  <h6 class="card-subtitle mb-2 text-muted">Bill Bryson</h6>
+                  <p class="card-text">
+                    A Short History Of Nearly Everything explains everything
+                    we've learned about our world and the universe so far,
+                    including how they formed, how we learned to make sense of
+                    time, space and gravity, why it's such a miracle that we're
+                    alive and how much of our planet is still a complete mystery
+                    to us.
+                  </p>
                 </div>
+              </article>
+            </div>
 
-                <div class="col">
-                  <div class="card h-100 border-0 shadow-sm">
-                    <img
-                      src="assets/img/custom/books/annihilation_of_caste.jpg"
-                      class="card-img-top"
-                      alt="Annihilation of Caste"
-                      style="
-                        max-height: 300px;
-                        min-height: 300px;
-                        object-fit: cover;
-                      "
-                    />
-                    <div class="card-body" style="background-color: #d1e7f4">
-                      <h5 class="card-title">Annihilation of Caste</h5>
-                      <h6 class="card-subtitle mb-2 text-muted">
-                        B.R. Ambedkar
-                      </h6>
-                      <p class="card-text">
-                        Annihilation of Caste is an undelivered speech written
-                        by B. R. Ambedkar in 1936. The speech was intended to be
-                        delivered at an anti-caste convention held in Lahore by
-                        Hindu reformers.
-                      </p>
-                    </div>
-                  </div>
+            <div class="col">
+              <article class="favorite-read-card">
+                <img
+                  src="assets/img/custom/books/annihilation_of_caste.jpg"
+                  class="card-img-top"
+                  alt="Annihilation of Caste"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">Annihilation of Caste</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">B.R. Ambedkar</h6>
+                  <p class="card-text">
+                    Annihilation of Caste is an undelivered speech written by
+                    B. R. Ambedkar in 1936. The speech was intended to be
+                    delivered at an anti-caste convention held in Lahore by
+                    Hindu reformers.
+                  </p>
                 </div>
-              </div>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
       <!-- /Favorite Reads Section -->
 
       <!-- Contact Section -->
       <section id="contact" class="contact section">
-        <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
-          <h2>Contact</h2>
+          <h2>Let’s connect</h2>
           <p>
-            I’d love to hear from you. Whether you’re looking to discuss a
-            project, explore collaboration opportunities, or simply want to
-            connect, feel free to reach out. I am available to provide guidance,
-            answer questions, and ensure you get the support you need. Please
-            contact me directly. I’ll respond at the earliest
+            Have a project, an idea, or an opportunity to discuss? I’d be glad
+            to hear from you.
           </p>
         </div>
-        <!-- End Section Title -->
-
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row gy-4">
-            <div class="col-lg-5">
-              <div class="info-wrap">
-                <div
-                  class="info-item d-flex"
-                  data-aos="fade-up"
-                  data-aos-delay="200"
-                >
-                  <i class="bi bi-geo-alt flex-shrink-0"></i>
-                  <div>
-                    <h3>Address</h3>
-                    <p>Trivandrum, Kerala, India, 670646</p>
-                  </div>
-                </div>
-                <!-- End Info Item -->
-
-                <div
-                  class="info-item d-flex"
-                  data-aos="fade-up"
-                  data-aos-delay="300"
-                >
-                  <i class="bi bi-telephone flex-shrink-0"></i>
-                  <div>
-                    <h3>Call me</h3>
-                    <p>+91 7012164414</p>
-                  </div>
-                </div>
-                <!-- End Info Item -->
-
-                <div
-                  class="info-item d-flex"
-                  data-aos="fade-up"
-                  data-aos-delay="400"
-                >
-                  <i class="bi bi-envelope flex-shrink-0"></i>
-                  <div>
-                    <h3>Email</h3>
-                    <p>
-                      <a href="mailto:jesjesti007@gmail.com"
-                        >jesjesti007@gmail.com</a
-                      >
-                    </p>
-                  </div>
-                </div>
-                <!-- End Info Item -->
-
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126271.91186213584!2d76.84187936511671!3d8.499646838239505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bbb805bbcd47%3A0x15439fab5c5c81cb!2sThiruvananthapuram%2C%20Kerala!5e0!3m2!1sen!2sin!4v1759071496196!5m2!1sen!2sin"
-                  frameborder="0"
-                  style="border: 0; width: 100%; height: 270px"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
+          <div class="contact-card">
+            <div class="contact-card-main">
+              <span class="contact-eyebrow">Open to meaningful conversations</span>
+              <h3>Have a project or idea in mind?</h3>
+              <p>
+                Whether it’s a thoughtful collaboration, a technical challenge,
+                or simply an idea worth exploring, I’d be happy to hear from you.
+              </p>
+              <a class="contact-email-link" href="mailto:jesjesti007@gmail.com">
+                <span class="contact-email-icon" aria-hidden="true">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <span>Email me</span>
+                <i
+                  class="bi bi-arrow-up-right contact-email-arrow"
+                  aria-hidden="true"
+                ></i>
+              </a>
             </div>
-
-            <div class="col-lg-7">
-              <form
-                class="php-email-form"
-                data-aos="fade-up"
-                data-aos-delay="200"
-                id="contactForm"
-                action="#"
-              >
-                <div class="row gy-4">
-                  <div class="col-md-6">
-                    <label for="name-field" class="pb-2">Your Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      id="name-field"
-                      class="form-control"
-                      required=""
-                    />
-                  </div>
-
-                  <div class="col-md-6">
-                    <label for="email-field" class="pb-2">Your Email</label>
-                    <input
-                      type="email"
-                      class="form-control"
-                      name="email"
-                      id="email-field"
-                      required=""
-                    />
-                  </div>
-
-                  <div class="col-md-12">
-                    <label for="subject-field" class="pb-2">Subject</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="subject"
-                      id="subject"
-                      required=""
-                    />
-                  </div>
-
-                  <div class="col-md-12">
-                    <label for="message-field" class="pb-2">Message</label>
-                    <textarea
-                      class="form-control"
-                      name="message"
-                      rows="10"
-                      id="body"
-                      required=""
-                    ></textarea>
-                  </div>
-
-                  <div class="col-md-12 text-center">
-                    <button type="submit">Send Message</button>
-                  </div>
-                </div>
-              </form>
-            </div>
-            <!-- End Contact Form -->
+            <aside class="contact-card-aside">
+              <h4>Find me around the web</h4>
+              <p>Follow my work and connect on your preferred platform.</p>
+              <nav class="contact-social-links" aria-label="Social profiles">
+                <a
+                  class="contact-profile-link"
+                  href="https://github.com/jesjesti"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <a
+                  class="contact-profile-link"
+                  href="https://www.linkedin.com/in/jestin-wilson-35656ba6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <a
+                  class="contact-profile-link"
+                  href="https://www.instagram.com/jestin_t_wilson"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                  <span>Instagram</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <a
+                  class="contact-profile-link"
+                  href="https://x.com/_jestin_wilson"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                  <span>X</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </nav>
+            </aside>
           </div>
         </div>
       </section>
@@ -2062,7 +2430,6 @@
 
     <!-- Vendor JS Files -->
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/php-email-form/validate.js"></script>
     <script src="assets/vendor/aos/aos.js"></script>
     <script src="assets/vendor/typed.js/typed.umd.js"></script>
     <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -2072,34 +2439,6 @@
     <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
-    <script>
-      document
-        .getElementById("contactForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault(); // prevent page reload
-
-          const name = encodeURIComponent(
-            document.getElementById("name-field").value
-          );
-          const email = encodeURIComponent(
-            document.getElementById("email-field").value
-          );
-          const subject = encodeURIComponent(
-            document.getElementById("subject").value
-          );
-          const body = encodeURIComponent(
-            document.getElementById("body").value
-          );
-
-          // Customize recipient email here 👇
-          const recipient = "jesjesti007@gmail.com";
-
-          const mailToLink = `mailto:${recipient}?subject=${subject}&body=Name:%20${name}%0AEmail:%20${email}%0A%0A${body}`;
-
-          window.location.href = mailToLink;
-        });
-
-    </script>
     <!-- Main JS File -->
     <script src="assets/js/main.js"></script>
     <script src="blog/posts.js"></script>
