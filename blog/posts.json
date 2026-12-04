@@ -55,6 +55,32 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Collective Compute: What If Every Laptop in Your Office Could Become Part of One AI Supercomputer?",
+      "description": "What if idle laptops on your office network could power private remote AI inference? An honest look at the conceptual architecture, POC scope, and hard distributed-systems limits.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Distributed Systems",
+        "AI Inference",
+        "Local AI",
+        "Engineering"
+      ],
+      "image": "posts/collective-compute-office-ai-supercomputer/title-card.jpg",
+      "imageAlt": "Illustration of four office laptops connected over a local network into a central coordinator core representing collective compute",
+      "readingTime": 8,
+      "section": "Distributed Systems",
+      "featured": true,
+      "published": true,
+      "slug": "collective-compute-office-ai-supercomputer",
+      "url": "posts/collective-compute-office-ai-supercomputer/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Use ELK stack for detailed logging in Spring Boot",
       "description": "How to centralize, structure, and visualize Spring Boot logs using Elasticsearch, Logstash, and Kibana, with configuration examples and best practices.",
       "datePublished": "2025-09-29",
