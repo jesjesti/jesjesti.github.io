@@ -319,8 +319,13 @@
             >
           </li>
           <li>
-            <a href="#portfolio"
-              ><i class="bi bi-images navicon"></i> Portfolio</a
+            <a href="#domain-expertise"
+              ><i class="bi bi-diagram-3 navicon"></i> Expertise</a
+            >
+          </li>
+          <li>
+            <a href="#favorite-reads"
+              ><i class="bi bi-book navicon"></i> Favorite Reads</a
             >
           </li>
           <li>
@@ -364,31 +369,6 @@
       </section>
       <!-- /Hero Section -->
 
-      <!-- Blog & Notes Section -->
-      <section id="blog" class="blog section light-background">
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Latest writing</h2>
-          <p>
-            Articles, practical guides, and lessons from across my engineering work.
-          </p>
-        </div>
-
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div
-            id="featured-blog-carousel"
-            data-blog-loading
-            aria-live="polite"
-          >
-            <p>Loading latest articles...</p>
-          </div>
-          <div class="mt-4 text-center">
-            <a href="blog/index.html" class="btn btn-outline-primary">
-              Browse all articles <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-          </div>
-        </div>
-      </section>
-      <!-- /Blog & Notes Section -->
 
       <!-- About Section -->
       <section id="about" class="about section">
@@ -478,19 +458,20 @@
                   </ul>
                 </div>
               </div>
-              <p class="py-3">
-                Beyond my professional work, I am an avid traveler who enjoys
-                exploring forests, mountains, rivers, and other natural
-                landscapes. I have a deep love for dogs and a passion for
-                driving, complemented by my unique toy car collection. Whether
-                on a bike or in a car, I enjoy adventurous road trips.
-                You can also explore more of my travel stories on Instagram.
-                I enjoy reading, particularly science-related books, and I’m a
-                movie enthusiast with a strong interest in political dramas
-                and science fiction films.
-              </p>
             </div>
           </div>
+          <p class="py-3 text-start">
+            Beyond my professional work, I am an avid traveler who enjoys
+            exploring forests, mountains, rivers, and other natural
+            landscapes. I have a deep love for dogs and a passion for driving,
+            complemented by my unique toy car collection. Whether on a bike or
+            in a car, I enjoy adventurous road trips. You can also explore more
+            of my travel stories on Instagram. I enjoy reading, particularly
+            science-related books, and I’m a movie enthusiast with a strong
+            interest in political dramas and science fiction films. I also
+            enjoy documenting ideas and lessons from my work.
+            <a href="#blog">Explore my blog and recent writing</a>.
+          </p>
         </div>
       </section>
       <!-- /About Section -->
@@ -1117,77 +1098,17 @@
       </section>
       <!-- /Resume Section -->
 
-      <!-- Portfolio Section -->
-      <section id="portfolio" class="portfolio section light-background">
-        <!-- Section Title -->
+      <!-- Domain Expertise Section -->
+      <section id="domain-expertise" class="portfolio section light-background">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Portfolio</h2>
+          <h2>Domain Expertise</h2>
           <p>
-            An overview of professional experiences, personal interests, and
-            creative pursuits that together reflect a balanced journey of work
-            and life
+            Industry experience building secure, scalable software for complex
+            business domains.
           </p>
         </div>
-        <!-- End Section Title -->
-        <!-- Portfolio Tabs Section -->
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <ul
-            class="nav nav-tabs mb-4 justify-content-center"
-            id="portfolioTabs"
-            role="tablist"
-          >
-            <li class="nav-item" role="presentation">
-              <button
-                class="nav-link active"
-                id="domain-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#domain"
-                type="button"
-                role="tab"
-                aria-controls="domain"
-                aria-selected="true"
-              >
-                <i class="bi bi-diagram-3"></i> Domain Expertise
-              </button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button
-                class="nav-link"
-                id="blog-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#blog-posts"
-                type="button"
-                role="tab"
-                aria-controls="blog-posts"
-                aria-selected="false"
-              >
-                <i class="bi bi-journal-text"></i> Blog
-              </button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button
-                class="nav-link"
-                id="books-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#books"
-                type="button"
-                role="tab"
-                aria-controls="books"
-                aria-selected="false"
-              >
-                <i class="bi bi-book"></i> Books
-              </button>
-            </li>
-          </ul>
-          <div class="tab-content" id="portfolioTabsContent">
-            <!-- Domain Expertise Tab -->
-            <div
-              class="tab-pane fade show active"
-              id="domain"
-              role="tabpanel"
-              aria-labelledby="domain-tab"
-            >
-              <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
                 <!-- Example Domain Tile -->
                 <div class="col">
                   <div class="card h-100 text-center border-0 shadow-sm">
@@ -1324,37 +1245,21 @@
                     </div>
                   </div>
                 </div>
+        </div>
+        </div>
+      </section>
+      <!-- /Domain Expertise Section -->
 
-                <!-- Add more tiles as needed -->
-              </div>
-            </div>
-            <!-- Blog Tab -->
-            <div
-              class="tab-pane fade"
-              id="blog-posts"
-              role="tabpanel"
-              aria-labelledby="blog-tab"
-            >
-              <div class="py-4 text-center">
-                <i class="bi bi-journal-richtext display-5 text-primary"></i>
-                <h3 class="mt-3">Explore the blog</h3>
-                <p class="mx-auto" style="max-width: 560px">
-                  Browse all articles, search by topic, and find a good place
-                  to start in the dedicated blog archive.
-                </p>
-                <a class="btn btn-primary" href="blog/index.html">
-                  Browse all articles <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-              </div>
-            </div>
-            <!-- Books Tab -->
-            <div
-              class="tab-pane fade"
-              id="books"
-              role="tabpanel"
-              aria-labelledby="books-tab"
-            >
-              <div class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- Favorite Reads Section -->
+      <section id="favorite-reads" class="portfolio section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Favorite Reads</h2>
+          <p>
+            A selection of books that have informed and inspired my curiosity.
+          </p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
                 <div class="col">
                   <div class="card h-100 border-0 shadow-sm">
                     <img
@@ -1438,12 +1343,9 @@
                   </div>
                 </div>
               </div>
-              <!-- Add more books as needed -->
-            </div>
-          </div>
         </div>
       </section>
-      <!-- /Portfolio Section -->
+      <!-- /Favorite Reads Section -->
       <!-- Major Projects Section -->
       <section id="major-projects" class="projects section">
         <div class="container section-title" data-aos="fade-up">
@@ -1968,6 +1870,33 @@
         </div>
       </section>
       <!-- /Services Section -->
+
+
+      <!-- Blog & Notes Section -->
+      <section id="blog" class="blog section light-background">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Latest writing</h2>
+          <p>
+            Articles, practical guides, and lessons from across my engineering work.
+          </p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div
+            id="featured-blog-carousel"
+            data-blog-loading
+            aria-live="polite"
+          >
+            <p>Loading latest articles...</p>
+          </div>
+          <div class="mt-4 text-center">
+            <a href="blog/index.html" class="btn btn-outline-primary">
+              Browse all articles <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- /Blog & Notes Section -->
 
       <!-- Contact Section -->
       <section id="contact" class="contact section">
