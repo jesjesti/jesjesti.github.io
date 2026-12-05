@@ -207,51 +207,6 @@
           justify-content: flex-start;
         }
       }
-      .skills-ai-feature {
-        padding: clamp(24px, 4vw, 38px);
-        border: 1px solid #dfe9f0;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow: 0 10px 32px rgba(27, 55, 76, 0.06);
-      }
-      .skills-ai-intro {
-        display: flex;
-        align-items: flex-start;
-        gap: 16px;
-        margin-bottom: 28px;
-      }
-      .skills-ai-icon {
-        display: grid;
-        width: 50px;
-        height: 50px;
-        flex: 0 0 50px;
-        place-items: center;
-        border-radius: 14px;
-        background: #eaf6fb;
-        color: #0c78a7;
-        font-size: 24px;
-      }
-      .skills-ai-intro h3 {
-        margin: 0 0 7px;
-        font-size: 22px;
-        font-weight: 700;
-      }
-      .skills-ai-intro p,
-      .skills-domain p {
-        margin: 0;
-        color: #5b6b78;
-        line-height: 1.6;
-      }
-      .skills-domain {
-        height: 100%;
-        padding: 18px 0;
-        border-top: 1px solid #edf1f4;
-      }
-      .skills-domain h4 {
-        margin: 0 0 12px;
-        font-size: 15px;
-        font-weight: 700;
-      }
       .skill-chips {
         display: flex;
         flex-wrap: wrap;
@@ -296,6 +251,9 @@
         margin: 38px 0 18px;
         padding-bottom: 18px;
         border-bottom: 1px solid #dfe7ed;
+      }
+      .skills-core-heading:first-child {
+        margin-top: 0;
       }
       .skills-core-heading span {
         display: block;
@@ -1109,114 +1067,132 @@
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="skills-ai-feature mb-4">
-            <div class="skills-ai-intro">
-              <span class="skills-ai-icon" aria-hidden="true">
-                <i class="bi bi-stars"></i>
-              </span>
-              <div>
-                <h3>Generative AI &amp; Agentic Systems</h3>
-                <p>
-                  Designing and integrating LLM-powered products, knowledge
-                  systems, and observable agent workflows.
-                </p>
-              </div>
+          <div class="skills-core-heading">
+            <div>
+              <span>AI-first engineering</span>
+              <h3>Generative AI &amp; Agentic Systems</h3>
+              <p>
+                Designing and integrating LLM-powered products, knowledge
+                systems, and observable agent workflows.
+              </p>
             </div>
-            <div class="row row-cols-1 row-cols-md-2 g-3">
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>Generative AI &amp; LLMs</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">Generative AI</span>
-                    <span class="skill-chip">Large Language Models</span>
-                    <span class="skill-chip">OpenAI API</span>
-                    <span class="skill-chip">Anthropic Claude</span>
-                    <span class="skill-chip">Google Gemini</span>
-                    <span class="skill-chip">LangChain</span>
-                    <span class="skill-chip">LangGraph</span>
-                    <span class="skill-chip">LangSmith</span>
-                    <span class="skill-chip">Prompt engineering</span>
-                    <span class="skill-chip">Context engineering</span>
-                    <span class="skill-chip">LLM integration &amp; orchestration</span>
-                  </div>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                  <h3>Generative AI &amp; LLMs</h3>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>Agentic AI</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">AI agent development</span>
-                    <span class="skill-chip">Agentic workflows</span>
-                    <span class="skill-chip">Tool &amp; function calling</span>
-                    <span class="skill-chip">Multi-agent systems</span>
-                    <span class="skill-chip">Stateful AI workflows</span>
-                    <span class="skill-chip">API-driven AI automation</span>
-                    <span class="skill-chip">Human-in-the-loop systems</span>
-                    <span class="skill-chip">LLM guardrails</span>
-                  </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">Generative AI</span>
+                  <span class="skill-chip">Large Language Models</span>
+                  <span class="skill-chip">OpenAI API</span>
+                  <span class="skill-chip">Anthropic Claude</span>
+                  <span class="skill-chip">Google Gemini</span>
+                  <span class="skill-chip">LangChain</span>
+                  <span class="skill-chip">LangGraph</span>
+                  <span class="skill-chip">LangSmith</span>
+                  <span class="skill-chip">Prompt engineering</span>
+                  <span class="skill-chip">Context engineering</span>
+                  <span class="skill-chip">LLM integration &amp; orchestration</span>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>RAG &amp; Knowledge Systems</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">Retrieval-augmented generation</span>
-                    <span class="skill-chip">Vector embeddings</span>
-                    <span class="skill-chip">Vector databases</span>
-                    <span class="skill-chip">Semantic &amp; hybrid search</span>
-                    <span class="skill-chip">Document processing</span>
-                    <span class="skill-chip">Knowledge base architecture</span>
-                    <span class="skill-chip">PostgreSQL pgvector</span>
-                  </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-robot"></i></span>
+                  <h3>Agentic AI</h3>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>AI &amp; Data Engineering</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">Natural language to SQL</span>
-                    <span class="skill-chip">AI-powered database agents</span>
-                    <span class="skill-chip">SQL generation &amp; validation</span>
-                    <span class="skill-chip">Schema understanding</span>
-                    <span class="skill-chip">Natural-language database interfaces</span>
-                  </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">AI agent development</span>
+                  <span class="skill-chip">Agentic workflows</span>
+                  <span class="skill-chip">Tool &amp; function calling</span>
+                  <span class="skill-chip">Multi-agent systems</span>
+                  <span class="skill-chip">Stateful AI workflows</span>
+                  <span class="skill-chip">API-driven AI automation</span>
+                  <span class="skill-chip">Human-in-the-loop systems</span>
+                  <span class="skill-chip">LLM guardrails</span>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>Observability &amp; Optimization</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">LLM tracing</span>
-                    <span class="skill-chip">Langfuse</span>
-                    <span class="skill-chip">Prompt evaluation</span>
-                    <span class="skill-chip">Token optimization</span>
-                    <span class="skill-chip">Workflow monitoring</span>
-                    <span class="skill-chip">Model performance evaluation</span>
-                  </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-collection"></i></span>
+                  <h3>RAG &amp; Knowledge Systems</h3>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>Local AI &amp; Model Infrastructure</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">Ollama</span>
-                    <span class="skill-chip">Local LLM deployment</span>
-                    <span class="skill-chip">LLM inference</span>
-                    <span class="skill-chip">Model quantization concepts</span>
-                    <span class="skill-chip">AI model serving</span>
-                  </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">Retrieval-augmented generation</span>
+                  <span class="skill-chip">Vector embeddings</span>
+                  <span class="skill-chip">Vector databases</span>
+                  <span class="skill-chip">Semantic &amp; hybrid search</span>
+                  <span class="skill-chip">Document processing</span>
+                  <span class="skill-chip">Knowledge base architecture</span>
+                  <span class="skill-chip">PostgreSQL pgvector</span>
                 </div>
-              </div>
-              <div class="col">
-                <div class="skills-domain">
-                  <h4>AI Development Tools</h4>
-                  <div class="skill-chips">
-                    <span class="skill-chip">GitHub Copilot</span>
-                    <span class="skill-chip">Cursor AI</span>
-                    <span class="skill-chip">AI-assisted software development</span>
-                  </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-database-check"></i></span>
+                  <h3>AI &amp; Data Engineering</h3>
                 </div>
-              </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">Natural language to SQL</span>
+                  <span class="skill-chip">AI-powered database agents</span>
+                  <span class="skill-chip">SQL generation &amp; validation</span>
+                  <span class="skill-chip">Schema understanding</span>
+                  <span class="skill-chip">Natural-language database interfaces</span>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-speedometer2"></i></span>
+                  <h3>Observability &amp; Optimization</h3>
+                </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">LLM tracing</span>
+                  <span class="skill-chip">Langfuse</span>
+                  <span class="skill-chip">Prompt evaluation</span>
+                  <span class="skill-chip">Token optimization</span>
+                  <span class="skill-chip">Workflow monitoring</span>
+                  <span class="skill-chip">Model performance evaluation</span>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                  <h3>Local AI &amp; Model Infrastructure</h3>
+                </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">Ollama</span>
+                  <span class="skill-chip">Local LLM deployment</span>
+                  <span class="skill-chip">LLM inference</span>
+                  <span class="skill-chip">Model quantization concepts</span>
+                  <span class="skill-chip">AI model serving</span>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="skills-category-card">
+                <div class="skills-category-heading">
+                  <span class="skills-category-icon" aria-hidden="true"><i class="bi bi-code-square"></i></span>
+                  <h3>AI Development Tools</h3>
+                </div>
+                <div class="skill-chips">
+                  <span class="skill-chip">GitHub Copilot</span>
+                  <span class="skill-chip">Cursor AI</span>
+                  <span class="skill-chip">AI-assisted software development</span>
+                </div>
+              </article>
             </div>
           </div>
 
