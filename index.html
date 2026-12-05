@@ -450,26 +450,49 @@
         font-size: 12px;
       }
       .favorite-read-card {
+        display: flex;
+        flex-direction: column;
         overflow: hidden;
         height: 100%;
         border: 1px solid #e3eaf0;
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 6px 22px rgba(27, 55, 76, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .favorite-read-card:hover {
+        transform: translateY(-2px);
+        border-color: #cbd9e5;
+        box-shadow: 0 12px 28px rgba(27, 55, 76, 0.08);
       }
       .favorite-read-card img {
         width: 100%;
-        height: 280px;
+        height: 240px;
         padding: 14px;
         object-fit: contain;
         background: #f3f6f8;
       }
       .favorite-read-card .card-body {
-        padding: 22px;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 20px;
       }
       .favorite-read-card .card-title {
-        font-size: 17px;
+        margin-bottom: 6px;
+        font-size: 16px;
         font-weight: 700;
+        line-height: 1.35;
+      }
+      .favorite-read-card .card-subtitle {
+        font-size: 13px;
+      }
+      .favorite-read-card .card-text {
+        margin-bottom: 0;
+        color: #536271;
+        font-size: 14px;
+        line-height: 1.6;
       }
       .stats.section {
         padding-top: 8px;
@@ -3366,20 +3389,39 @@
       <!-- Favorite Reads Section -->
       <section id="favorite-reads" class="portfolio section">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Favorite Reads</h2>
-          <p>
-            A few books that have shaped how I think about people, science, and
-            the world around us.
-          </p>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <h2>Favorite Reads</h2>
+              <p>
+                A few books that have shaped how I think about people, science, and
+                the world around us.
+              </p>
+            </div>
+            <div
+              class="projects-range-badge"
+              id="books-range-badge"
+              aria-live="polite"
+            >
+              <i class="bi bi-book" aria-hidden="true"></i>
+              <strong id="books-range-text">1–4 of 16</strong>
+            </div>
+          </div>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
-            <div class="col">
+          <div
+            class="swiper projects-swiper"
+            id="favorite-reads-swiper"
+            aria-roledescription="carousel"
+            aria-label="Favorite Reads"
+          >
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/sapiens.jpg"
                   class="card-img-top"
                   alt="Sapiens"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3396,12 +3438,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/homo_deus.jpg"
                   class="card-img-top"
                   alt="Homo Deus: A Brief History of Tomorrow"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3419,12 +3462,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/a_short_history_of_nearly_everything.jpg"
                   class="card-img-top"
                   alt="A Short History of Nearly Everything"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3443,12 +3487,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/annihilation_of_caste.jpg"
                   class="card-img-top"
                   alt="Annihilation of Caste"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Annihilation of Caste</h5>
@@ -3463,12 +3508,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/oru_police_surgeonte_ormakkurippukal.jpg"
                   class="card-img-top"
                   alt="Oru Police Surgeonte Ormakkurippukal"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Oru Police Surgeonte Ormakkurippukal</h5>
@@ -3485,12 +3531,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/manushyakulam_prathyasanirbharamaya_charithram.jpg"
                   class="card-img-top"
                   alt="Manushyakulam: Prathyasanirbharamaya Charithram"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3506,12 +3553,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/francis_ittykkora.jpg"
                   class="card-img-top"
                   alt="Francis Ittykkora"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Francis Ittykkora</h5>
@@ -3528,12 +3576,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/ente_sathyanweshana_pareekshanangal.jpg"
                   class="card-img-top"
                   alt="Ente Sathyanweshana Pareekshanangal"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3550,12 +3599,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/jathi_oru_prasnamanu.jpg"
                   class="card-img-top"
                   alt="Jathi Oru Prasnamanu"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Jathi Oru Prasnamanu</h5>
@@ -3570,12 +3620,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/jathivyavasthithiyum_keralacharithravum.jpg"
                   class="card-img-top"
                   alt="Jathivyavasthithiyum Keralacharithravum"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3593,12 +3644,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/manjaveyil_maranangal.jpg"
                   class="card-img-top"
                   alt="Manjaveyil Maranangal"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Manjaveyil Maranangal</h5>
@@ -3612,12 +3664,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/amma_maxim_gorky.jpg"
                   class="card-img-top"
                   alt="Amma"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Amma</h5>
@@ -3631,12 +3684,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/kapalam.jpg"
                   class="card-img-top"
                   alt="Kapalam"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Kapalam</h5>
@@ -3652,12 +3706,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/manushyanu_oru_aamukham.jpg"
                   class="card-img-top"
                   alt="Manushyanu Oru Aamukham"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Manushyanu Oru Aamukham</h5>
@@ -3673,12 +3728,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/keralathinte_kuttanweshana_charithram.jpg"
                   class="card-img-top"
                   alt="Keralathinte Kuttanweshana Charithram"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">
@@ -3696,12 +3752,13 @@
               </article>
             </div>
 
-            <div class="col">
+            <div class="swiper-slide">
               <article class="favorite-read-card">
                 <img
                   src="assets/img/custom/books/oru_theruvinte_katha.jpg"
                   class="card-img-top"
                   alt="Oru Theruvinte Katha"
+                  loading="lazy"
                 />
                 <div class="card-body">
                   <h5 class="card-title">Oru Theruvinte Katha</h5>
@@ -3716,6 +3773,30 @@
                 </div>
               </article>
             </div>
+            </div>
+          </div>
+
+          <div class="blog-carousel-controls projects-carousel-controls">
+            <button
+              type="button"
+              class="blog-carousel-control"
+              id="books-prev"
+              aria-label="Previous favorite books"
+            >
+              <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Previous
+            </button>
+            <div
+              class="blog-carousel-indicators projects-carousel-indicators"
+              id="books-pagination"
+            ></div>
+            <button
+              type="button"
+              class="blog-carousel-control"
+              id="books-next"
+              aria-label="Next favorite books"
+            >
+              Next<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -4000,73 +4081,112 @@
         });
       });
 
+      function initPagedCarousel({
+        swiperId,
+        prevId,
+        nextId,
+        paginationId,
+        rangeTextId,
+        itemLabel,
+        breakpoints,
+      }) {
+        const carouselEl = document.getElementById(swiperId);
+        if (!carouselEl || typeof Swiper === "undefined") return;
+
+        const rangeTextEl = document.getElementById(rangeTextId);
+        const paginationEl = document.getElementById(paginationId);
+
+        const syncCarouselUI = (swiper) => {
+          const total = swiper.slides.length;
+          const perView = Math.max(1, Math.round(swiper.params.slidesPerView));
+          const start = swiper.activeIndex + 1;
+          const end = Math.min(total, swiper.activeIndex + perView);
+          if (rangeTextEl) {
+            rangeTextEl.textContent =
+              start === end ? `${start} of ${total}` : `${start}–${end} of ${total}`;
+          }
+          if (paginationEl) {
+            paginationEl
+              .querySelectorAll(".blog-carousel-indicator")
+              .forEach((dot) => {
+                dot.setAttribute(
+                  "aria-pressed",
+                  String(dot.classList.contains("is-active"))
+                );
+              });
+          }
+        };
+
+        new Swiper(carouselEl, {
+          slidesPerView: 1,
+          slidesPerGroup: 1,
+          spaceBetween: 16,
+          speed: 450,
+          rewind: true,
+          watchOverflow: true,
+          keyboard: { enabled: true },
+          navigation: {
+            prevEl: `#${prevId}`,
+            nextEl: `#${nextId}`,
+          },
+          pagination: {
+            el: `#${paginationId}`,
+            clickable: true,
+            bulletClass: "blog-carousel-indicator",
+            bulletActiveClass: "is-active",
+            renderBullet: function (index, className) {
+              return `<button type="button" class="${className}" aria-label="Show ${itemLabel} page ${
+                index + 1
+              }"></button>`;
+            },
+          },
+          breakpoints,
+          on: {
+            init: syncCarouselUI,
+            slideChange: syncCarouselUI,
+            breakpoint: syncCarouselUI,
+            paginationUpdate: syncCarouselUI,
+          },
+        });
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
-        const projectsCarouselEl = document.getElementById(
-          "enterprise-projects-swiper"
-        );
-        if (projectsCarouselEl && typeof Swiper !== "undefined") {
-          const rangeTextEl = document.getElementById("projects-range-text");
-          const paginationEl = document.getElementById("projects-pagination");
+        initPagedCarousel({
+          swiperId: "enterprise-projects-swiper",
+          prevId: "projects-prev",
+          nextId: "projects-next",
+          paginationId: "projects-pagination",
+          rangeTextId: "projects-range-text",
+          itemLabel: "featured projects",
+          breakpoints: {
+            992: {
+              slidesPerView: 2,
+              slidesPerGroup: 2,
+              spaceBetween: 16,
+            },
+          },
+        });
 
-          const syncProjectCarouselUI = (swiper) => {
-            const total = swiper.slides.length;
-            const perView = Math.max(1, Math.round(swiper.params.slidesPerView));
-            const start = swiper.activeIndex + 1;
-            const end = Math.min(total, swiper.activeIndex + perView);
-            if (rangeTextEl) {
-              rangeTextEl.textContent =
-                start === end ? `${start} of ${total}` : `${start}–${end} of ${total}`;
-            }
-            if (paginationEl) {
-              paginationEl
-                .querySelectorAll(".blog-carousel-indicator")
-                .forEach((dot) => {
-                  dot.setAttribute(
-                    "aria-pressed",
-                    String(dot.classList.contains("is-active"))
-                  );
-                });
-            }
-          };
-
-          new Swiper(projectsCarouselEl, {
-            slidesPerView: 1,
-            slidesPerGroup: 1,
-            spaceBetween: 16,
-            speed: 450,
-            rewind: true,
-            watchOverflow: true,
-            keyboard: { enabled: true },
-            navigation: {
-              prevEl: "#projects-prev",
-              nextEl: "#projects-next",
+        initPagedCarousel({
+          swiperId: "favorite-reads-swiper",
+          prevId: "books-prev",
+          nextId: "books-next",
+          paginationId: "books-pagination",
+          rangeTextId: "books-range-text",
+          itemLabel: "favorite books",
+          breakpoints: {
+            768: {
+              slidesPerView: 2,
+              slidesPerGroup: 2,
+              spaceBetween: 16,
             },
-            pagination: {
-              el: "#projects-pagination",
-              clickable: true,
-              bulletClass: "blog-carousel-indicator",
-              bulletActiveClass: "is-active",
-              renderBullet: function (index, className) {
-                return `<button type="button" class="${className}" aria-label="Show featured projects page ${
-                  index + 1
-                }"></button>`;
-              },
+            1200: {
+              slidesPerView: 4,
+              slidesPerGroup: 4,
+              spaceBetween: 16,
             },
-            breakpoints: {
-              992: {
-                slidesPerView: 2,
-                slidesPerGroup: 2,
-                spaceBetween: 16,
-              },
-            },
-            on: {
-              init: syncProjectCarouselUI,
-              slideChange: syncProjectCarouselUI,
-              breakpoint: syncProjectCarouselUI,
-              paginationUpdate: syncProjectCarouselUI,
-            },
-          });
-        }
+          },
+        });
 
         document.querySelectorAll(".view-project").forEach((btn) => {
           btn.addEventListener("click", () => {
