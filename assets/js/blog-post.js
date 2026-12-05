@@ -260,6 +260,9 @@
     const copyright = document.createElement("span");
     copyright.textContent = "© Jestin T Wilson";
 
+    const footerLinks = document.createElement("div");
+    footerLinks.className = "d-flex flex-wrap align-items-center gap-3";
+
     const backLink = document.createElement("a");
     backLink.className = "blog-footer-link";
     backLink.href = "../../index.html";
@@ -267,9 +270,39 @@
     backIcon.className = "bi bi-arrow-left";
     backIcon.setAttribute("aria-hidden", "true");
     const backLabel = document.createElement("span");
-    backLabel.textContent = "Back to all articles";
+    backLabel.textContent = "View all articles";
     backLink.append(backIcon, backLabel);
-    footerRow.append(copyright, backLink);
+
+    const portfolioLink = document.createElement("a");
+    portfolioLink.className = "blog-footer-link";
+    portfolioLink.href = "../../../index.html";
+    const portfolioIcon = document.createElement("i");
+    portfolioIcon.className = "bi bi-person-vcard";
+    portfolioIcon.setAttribute("aria-hidden", "true");
+    const portfolioLabel = document.createElement("span");
+    portfolioLabel.textContent = "Back to portfolio";
+    portfolioLink.append(portfolioIcon, portfolioLabel);
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "blog-footer-link blog-footer-top-btn";
+    const topIcon = document.createElement("i");
+    topIcon.className = "bi bi-arrow-up";
+    topIcon.setAttribute("aria-hidden", "true");
+    const topLabel = document.createElement("span");
+    topLabel.textContent = "Move to top";
+    topBtn.append(topIcon, topLabel);
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
+
+    footerLinks.append(backLink, portfolioLink, topBtn);
+    footerRow.append(copyright, footerLinks);
 
     const footerNotes = document.createElement("div");
     footerNotes.className = "blog-footer-notes";

@@ -431,8 +431,50 @@
     });
   }
 
+  function setupScrollTop() {
+    const scrollToTop = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    };
+
+    document.querySelectorAll("[data-scroll-top]").forEach((btn) => {
+      btn.addEventListener("click", scrollToTop);
+    });
+
+    if (
+      document.getElementById("article-list") &&
+      !document.querySelector(".blog-back-to-top")
+    ) {
+      const button = document.createElement("button");
+      button.className = "blog-back-to-top";
+      button.type = "button";
+      button.setAttribute("aria-label", "Back to top");
+      button.title = "Back to top";
+      button.hidden = true;
+
+      const icon = document.createElement("i");
+      icon.className = "bi bi-arrow-up";
+      icon.setAttribute("aria-hidden", "true");
+      button.append(icon);
+      document.body.append(button);
+
+      const updateVisibility = () => {
+        button.hidden = window.scrollY < 480;
+      };
+
+      button.addEventListener("click", scrollToTop);
+      window.addEventListener("scroll", updateVisibility, { passive: true });
+      updateVisibility();
+    }
+  }
+
   async function initialize() {
     setupPolicyDialog();
+    setupScrollTop();
     const githubProjectCount = document.querySelector(
       "[data-github-project-count]"
     );

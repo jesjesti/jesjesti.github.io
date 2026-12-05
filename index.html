@@ -360,6 +360,9 @@
         text-decoration: underline;
       }
       /* small modal body tweaks for smooth appearance */
+      .modal-footer {
+        justify-content: flex-start;
+      }
       #resumeDetailModal .modal-body ul {
         margin-bottom: 0;
         padding-left: 18px;
@@ -1171,10 +1174,10 @@
       }
       .blog-carousel-controls {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: clamp(10px, 2vw, 18px);
-        width: min(100%, 460px);
+        width: min(100%, 520px);
         margin: 18px auto 0 !important;
       }
       .blog-carousel-control {
@@ -1213,9 +1216,11 @@
       }
       .blog-carousel-indicators {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 6px 8px;
+        min-width: 0;
       }
       .blog-carousel-indicator {
         flex: 0 0 10px;
@@ -1270,6 +1275,19 @@
         position: static;
         width: auto;
         flex-wrap: wrap;
+      }
+      @media (max-width: 575.98px) {
+        .blog-carousel-controls {
+          grid-template-columns: auto auto;
+          justify-content: space-between;
+          row-gap: 12px;
+        }
+        .blog-carousel-controls .blog-carousel-indicators {
+          grid-column: 1 / -1;
+          order: -1;
+          width: 100%;
+          justify-content: center;
+        }
       }
       .blog-catalog-error {
         padding: 18px;
@@ -4987,7 +5005,7 @@
           <div class="modal-body" id="resumeModalBody">
             <!-- details injected here -->
           </div>
-          <div class="modal-footer">
+          <div class="modal-footer justify-content-start">
             <button
               type="button"
               class="btn btn-secondary"
@@ -5022,7 +5040,7 @@
           <div class="modal-body" id="projectModalBody">
             <!-- content injected -->
           </div>
-          <div class="modal-footer">
+          <div class="modal-footer justify-content-start">
             <button
               type="button"
               class="btn btn-secondary"
@@ -5076,7 +5094,7 @@
               toward any person or organization is intended.
             </p>
           </div>
-          <div class="modal-footer">
+          <div class="modal-footer justify-content-start">
             <button
               type="button"
               class="btn btn-secondary"

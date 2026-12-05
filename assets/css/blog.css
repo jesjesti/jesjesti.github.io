@@ -141,6 +141,26 @@
   align-items: center;
   gap: 7px;
   font-weight: 600;
+  color: var(--blog-accent);
+  text-decoration: none;
+}
+
+.blog-footer-top-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.blog-footer-top-btn:hover {
+  color: #0c78a7;
+}
+
+.blog-footer-top-btn:focus-visible {
+  outline: 3px solid rgba(20, 157, 221, 0.3);
+  outline-offset: 3px;
 }
 
 .blog-policy-dialog {
@@ -225,7 +245,7 @@
 
 .blog-policy-dialog-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding: 14px 22px;
   border-top: 1px solid var(--blog-line);
   background: #f8fbfd;
