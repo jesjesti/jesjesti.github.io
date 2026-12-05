@@ -514,42 +514,6 @@
           animation: none;
         }
       }
-      .hero-cta {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        gap: 9px;
-        padding: 9px 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent !important;
-        box-shadow: none !important;
-        color: rgba(255, 255, 255, 0.92) !important;
-        font-size: 15px;
-        font-weight: 600;
-        transition: color 0.2s ease;
-      }
-      .hero-cta-arrow {
-        color: rgba(255, 255, 255, 0.68);
-        font-size: 14px;
-        transition: transform 0.2s ease, color 0.2s ease;
-      }
-      .hero-cta:hover {
-        color: #fff !important;
-      }
-      .hero-cta:hover .hero-cta-arrow {
-        transform: translate(3px, -2px);
-        color: #fff;
-      }
-      .hero-cta:focus-visible {
-        outline: 2px solid rgba(255, 255, 255, 0.8);
-        outline-offset: 5px;
-      }
-      @media (max-width: 768px) {
-        .hero .hero-actions {
-          justify-content: flex-start;
-        }
-      }
       .hero-scroll-hint {
         display: none;
       }
@@ -1097,20 +1061,16 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .hero-cta,
-        .hero-cta-arrow,
         .contact-email-link,
         .contact-email-arrow,
         .contact-profile-link,
         .contact-profile-link > i:last-child {
           transition: none;
         }
-        .hero-cta:hover,
         .contact-email-link:hover,
         .contact-profile-link:hover {
           transform: none;
         }
-        .hero-cta:hover .hero-cta-arrow,
         .contact-email-link:hover .contact-email-arrow,
         .contact-profile-link:hover > i:last-child {
           transform: none;
@@ -1298,6 +1258,208 @@
         background: #fff8f8;
         color: #8a2525;
       }
+      .about-section .section-title {
+        padding-bottom: 32px;
+      }
+      .about-bento {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+        overflow: hidden;
+        border: 1px solid #dfe7ef;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 18px 48px rgba(17, 42, 64, 0.06);
+      }
+      .about-story-pane {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(24px, 4vw, 40px);
+        background:
+          radial-gradient(ellipse at 0% 0%, rgba(20, 157, 221, 0.08), transparent 46%),
+          #fff;
+      }
+      .about-role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        padding: 6px 12px;
+        margin-bottom: 14px;
+        border: 1px solid #d5e8f4;
+        border-radius: 999px;
+        background: #f2faff;
+        color: #0c78a7;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .about-story-pane h3 {
+        margin: 0 0 8px;
+        color: #142535;
+        font-size: clamp(21px, 2.3vw, 26px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .about-tagline {
+        margin: 0 0 20px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #e7eef4;
+        color: #4b5d6d;
+        font-size: 15px;
+        font-style: italic;
+        line-height: 1.65;
+      }
+      .about-beyond-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 10px;
+        color: #0c78a7;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .about-beyond-text {
+        margin: 0 0 18px;
+        color: #536271;
+        font-size: 14.5px;
+        line-height: 1.72;
+      }
+      .about-interests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 20px;
+      }
+      .about-interest-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border: 1px solid #e2eaf1;
+        border-radius: 999px;
+        background: #f8fbfd;
+        color: #435361;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .about-interest-chip i {
+        color: #0c78a7;
+        font-size: 12px;
+      }
+      .about-blog-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 9px 15px;
+        border: 1px solid #cfe2ee;
+        border-radius: 10px;
+        background: #f4fafe;
+        color: #0c78a7;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .about-blog-cta:hover {
+        transform: translateY(-1px);
+        border-color: #9ed0ea;
+        background: #eaf6fc;
+        color: #08648e;
+      }
+      .about-facts-pane {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 4vw, 36px);
+        border-left: 1px solid #e6edf3;
+        background: #f7fafc;
+      }
+      .about-facts-header {
+        margin-bottom: 18px;
+      }
+      .about-facts-header h4 {
+        margin: 0 0 4px;
+        color: #17212b;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .about-facts-header p {
+        margin: 0;
+        color: #6c7c8b;
+        font-size: 13px;
+      }
+      .about-facts-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .about-fact-tile {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 0;
+        padding: 12px 13px;
+        border: 1px solid #e3ebf2;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .about-fact-icon {
+        display: inline-grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        place-items: center;
+        border-radius: 9px;
+        background: #eaf6fb;
+        color: #0c78a7;
+        font-size: 14px;
+      }
+      .about-fact-meta {
+        min-width: 0;
+      }
+      .about-fact-label {
+        display: block;
+        color: #70808f;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .about-fact-value {
+        display: block;
+        color: #17212b;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .about-fact-value a {
+        color: #0c78a7;
+        text-decoration: none;
+      }
+      .about-fact-value a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 991.98px) {
+        .about-bento {
+          grid-template-columns: 1fr;
+        }
+        .about-facts-pane {
+          border-top: 1px solid #e6edf3;
+          border-left: 0;
+        }
+      }
+      @media (max-width: 479.98px) {
+        .about-facts-grid {
+          grid-template-columns: 1fr;
+        }
+      }
       @media (max-width: 768px) {
         .featured-blog-card img {
           min-height: 220px;
@@ -1425,22 +1587,6 @@
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <h2>Jestin T Wilson</h2>
           <p>Technical Architect | Generative AI &amp; Agentic Systems</p>
-          <div class="hero-actions">
-            <a class="hero-cta" href="#skills">
-              <span>View my technical toolkit</span>
-              <i
-                class="bi bi-arrow-up-right hero-cta-arrow"
-                aria-hidden="true"
-              ></i>
-            </a>
-            <a class="hero-cta" href="#blog">
-              <span>Read my latest articles</span>
-              <i
-                class="bi bi-arrow-up-right hero-cta-arrow"
-                aria-hidden="true"
-              ></i>
-            </a>
-          </div>
         </div>
 
         <a
@@ -1456,7 +1602,7 @@
 
 
       <!-- About Section -->
-      <section id="about" class="about section">
+      <section id="about" class="about section about-section">
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
           <h2>About</h2>
@@ -1479,90 +1625,149 @@
         <!-- End Section Title -->
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row gy-4 justify-content-center">
-            <!--div class="col-lg-4">
-              <img
-                src="assets/img/custom/profile-img.jpg"
-                style="
-                  min-height: 450px;
-                  max-height: 450px;
-                  min-width: 390px;
-                  max-width: 390px;
-                "
-                class="img-fluid"
-                alt=""
-              />
-            </div -->
-            <div class="col-lg-8 content">
-              <h2>Full stack &amp; Software engineer</h2>
-              <p class="fst-italic py-3">
-                Code, design, and deploy — transforming ideas into reliable
-                applications and crafting end-to-end digital experiences.
+          <div class="about-bento">
+            <div class="about-story-pane">
+              <span class="about-role-badge">
+                <i class="bi bi-cpu" aria-hidden="true"></i>
+                <span>Profile &amp; Perspective</span>
+              </span>
+              <h3>Technical Architect &amp; Full-Stack Engineer</h3>
+              <p class="about-tagline">
+                Code, design, and deploy &mdash; transforming ideas into
+                reliable applications and crafting end-to-end digital
+                experiences.
               </p>
-              <div class="row">
-                <div class="col-lg-6">
-                  <ul>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Birthday:</strong> <span>19 May 1993</span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Country</strong>
-                      <span>India</span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>City:</strong> <span>Trivandrum, Kerala</span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Phone:</strong> <span>+91 7012164414</span>
-                    </li>
-                  </ul>
+
+              <span class="about-beyond-kicker">
+                <i class="bi bi-compass" aria-hidden="true"></i>
+                <span>Beyond Work</span>
+              </span>
+              <p class="about-beyond-text">
+                Beyond my professional work, I am an avid traveler who enjoys
+                exploring forests, mountains, rivers, and other natural
+                landscapes. I have a deep love for dogs and a passion for
+                driving, complemented by my unique toy car collection. Whether
+                on a bike or in a car, I enjoy adventurous road trips. You can
+                also explore more of my travel stories on Instagram. I enjoy
+                reading, particularly science-related books, and I&rsquo;m a
+                movie enthusiast with a strong interest in political dramas and
+                science fiction films. I also enjoy documenting ideas and
+                lessons from my work.
+              </p>
+
+              <div class="about-interests" aria-label="Personal interests">
+                <span class="about-interest-chip">
+                  <i class="bi bi-tree" aria-hidden="true"></i>Nature &amp; Travel
+                </span>
+                <span class="about-interest-chip">
+                  <i class="bi bi-signpost-split" aria-hidden="true"></i>Road Trips
+                </span>
+                <span class="about-interest-chip">
+                  <i class="bi bi-heart" aria-hidden="true"></i>Dogs
+                </span>
+                <span class="about-interest-chip">
+                  <i class="bi bi-car-front" aria-hidden="true"></i>Scale Model Cars
+                </span>
+                <span class="about-interest-chip">
+                  <i class="bi bi-book" aria-hidden="true"></i>Science Reading
+                </span>
+                <span class="about-interest-chip">
+                  <i class="bi bi-film" aria-hidden="true"></i>Sci-Fi &amp; Political Cinema
+                </span>
+              </div>
+
+              <a class="about-blog-cta" href="#blog">
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                <span>Explore my blog and recent writing</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <aside class="about-facts-pane" aria-label="Personal snapshot">
+              <div class="about-facts-header">
+                <h4>Quick Details</h4>
+                <p>Background, education, and direct contact information.</p>
+              </div>
+              <div class="about-facts-grid">
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-cake2"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Birthday</span>
+                    <span class="about-fact-value">19 May 1993</span>
+                  </div>
                 </div>
-                <div class="col-lg-6">
-                  <ul>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Gender:</strong>
-                      <span>Male</span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Degree:</strong>
-                      <span>Computer Engineering</span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Email:</strong>
-                      <span
-                        ><a href="mailto:jesjesti007@gmail.com"
-                          >jesjesti007@gmail.com</a
-                        >
-                      </span>
-                    </li>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Freelance:</strong> <span>N/A</span>
-                    </li>
-                  </ul>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-geo-alt"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">City</span>
+                    <span class="about-fact-value">Trivandrum, Kerala</span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-globe2"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Country</span>
+                    <span class="about-fact-value">India</span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-mortarboard"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Degree</span>
+                    <span class="about-fact-value">Computer Engineering</span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Gender</span>
+                    <span class="about-fact-value">Male</span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-briefcase"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Freelance</span>
+                    <span class="about-fact-value">N/A</span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-telephone"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Phone</span>
+                    <span class="about-fact-value">
+                      <a href="tel:+917012164414">+91 7012164414</a>
+                    </span>
+                  </div>
+                </div>
+                <div class="about-fact-tile">
+                  <span class="about-fact-icon" aria-hidden="true">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <div class="about-fact-meta">
+                    <span class="about-fact-label">Email</span>
+                    <span class="about-fact-value">
+                      <a href="mailto:jesjesti007@gmail.com">jesjesti007@gmail.com</a>
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
-          <p class="py-3 text-start">
-            Beyond my professional work, I am an avid traveler who enjoys
-            exploring forests, mountains, rivers, and other natural
-            landscapes. I have a deep love for dogs and a passion for driving,
-            complemented by my unique toy car collection. Whether on a bike or
-            in a car, I enjoy adventurous road trips. You can also explore more
-            of my travel stories on Instagram. I enjoy reading, particularly
-            science-related books, and I’m a movie enthusiast with a strong
-            interest in political dramas and science fiction films. I also
-            enjoy documenting ideas and lessons from my work.
-            <a href="#blog">Explore my blog and recent writing</a>.
-          </p>
         </div>
       </section>
       <!-- /About Section -->
