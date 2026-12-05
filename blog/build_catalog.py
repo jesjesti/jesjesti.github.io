@@ -9,9 +9,12 @@ from pathlib import Path
 
 
 BLOG_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BLOG_DIR.parent
 POSTS_DIR = BLOG_DIR / "posts"
 CATALOG_PATH = BLOG_DIR / "posts.json"
 SCRIPT_CATALOG_PATH = BLOG_DIR / "posts.js"
+SITEMAP_PATH = ROOT_DIR / "sitemap.xml"
+SITE_URL = "https://jesjesti.github.io"
 
 
 class MetadataParser(HTMLParser):
@@ -111,6 +114,38 @@ def read_metadata(article_path):
     return metadata
 
 
+def write_sitemap(posts):
+    """Write an XML sitemap for the portfolio, blog index, and published posts."""
+    entries = [
+        (f"{SITE_URL}/", date.today().isoformat(), "1.0"),
+        (
+            f"{SITE_URL}/blog/",
+            max((p.get("dateModified") or p["datePublished"] for p in posts), default=date.today().isoformat()),
+            "0.8",
+        ),
+    ]
+    for post in posts:
+        lastmod = post.get("dateModified") or post["datePublished"]
+        entries.append((f"{SITE_URL}/blog/posts/{post['slug']}/", lastmod, "0.7"))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod, priority in entries:
+        lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{loc}</loc>",
+                f"    <lastmod>{lastmod}</lastmod>",
+                f"    <priority>{priority}</priority>",
+                "  </url>",
+            ]
+        )
+    lines.append("</urlset>")
+    SITEMAP_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
     articles = sorted(
         (
@@ -137,7 +172,8 @@ def main():
         f"window.BLOG_CATALOG = {serialized_catalog};\n",
         encoding="utf-8",
     )
-    print(f"Built {CATALOG_PATH.name} with {len(posts)} published article(s).")
+    write_sitemap(posts)
+    print(f"Built {CATALOG_PATH.name} and {SITEMAP_PATH.name} with {len(posts)} published article(s).")
 
 
 if __name__ == "__main__":
