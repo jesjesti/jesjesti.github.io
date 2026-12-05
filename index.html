@@ -323,13 +323,84 @@
         font-size: 17px;
         font-weight: 700;
       }
-      .portfolio-stat-value {
-        display: inline-block;
-        margin: 0 0 8px 12px;
-        color: var(--heading-color);
-        font-size: 2.5rem;
+      .stats.section {
+        padding-top: 8px;
+      }
+      .snapshot-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 22px 24px;
+        border: 1px solid #e0e8ef;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(27, 55, 76, 0.035);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .snapshot-card:hover {
+        transform: translateY(-3px);
+        border-color: #c6dce9;
+        box-shadow: 0 12px 28px rgba(27, 55, 76, 0.08);
+      }
+      .snapshot-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 13px;
+      }
+      .snapshot-card-kicker {
+        display: block;
+        margin-bottom: 3px;
+        color: #0c78a7;
+        font-size: 11px;
         font-weight: 700;
-        line-height: 1;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .snapshot-card-value {
+        margin: 0;
+        color: #1b2b39;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .snapshot-card-desc {
+        margin: 0 0 16px;
+        color: #5b6b78;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .snapshot-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: auto;
+      }
+      .snapshot-chip-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border: 1px solid #e3eaf0;
+        border-radius: 999px;
+        background: #f7f9fb;
+        color: #435361;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .snapshot-chip-link:hover {
+        border-color: #b7dced;
+        background: #eaf5fa;
+        color: #0c78a7;
+      }
+      .snapshot-chip-link:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 2px;
       }
       .blog-article-count {
         display: inline-flex;
@@ -975,84 +1046,104 @@
       <!-- Stats Section -->
       <section id="stats" class="stats section">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row gy-4">
-            <div class="col-lg-3 col-md-6">
-              <div class="stats-item">
-                <i class="bi bi-code-slash"></i>
-                <span
-                  style="
-                    font-weight: bold;
-                    font-size: 2.5rem;
-                    margin-left: 14px;
-                  "
-                  >10+</span
-                >
-                <p>
-                  <strong>Years of experience</strong>
-                  <br />
-                  <span>Software engineering</span>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+            <div class="col">
+              <article class="snapshot-card">
+                <div class="snapshot-card-header">
+                  <span class="skills-category-icon" aria-hidden="true">
+                    <i class="bi bi-code-slash"></i>
+                  </span>
+                  <div>
+                    <span class="snapshot-card-kicker">Experience</span>
+                    <h3 class="snapshot-card-value">10+ Years</h3>
+                  </div>
+                </div>
+                <p class="snapshot-card-desc">
+                  Full-stack engineering, system architecture, and technical
+                  leadership from design through production.
                 </p>
-              </div>
+                <div class="snapshot-card-footer">
+                  <a href="#resume" class="snapshot-chip-link">
+                    Experience timeline
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
             </div>
-            <!-- End Stats Item -->
-            <div class="col-lg-3 col-md-6">
-              <div class="stats-item">
-                <i class="bi bi-buildings"></i>
-                <span
-                  style="
-                    font-weight: bold;
-                    font-size: 2.5rem;
-                    margin-left: 14px;
-                  "
-                  >5+</span
-                >
-                <p>
-                  <strong>Companies</strong>
-                  <br />
-                  <span>Leading MNCs and start-ups</span>
+            <div class="col">
+              <article class="snapshot-card">
+                <div class="snapshot-card-header">
+                  <span class="skills-category-icon" aria-hidden="true">
+                    <i class="bi bi-buildings"></i>
+                  </span>
+                  <div>
+                    <span class="snapshot-card-kicker">Track Record</span>
+                    <h3 class="snapshot-card-value">5+ Organizations</h3>
+                  </div>
+                </div>
+                <p class="snapshot-card-desc">
+                  Delivered production platforms across global MNCs, enterprise
+                  teams, and agile product startups.
                 </p>
-              </div>
+                <div class="snapshot-card-footer">
+                  <a href="#major-projects" class="snapshot-chip-link">
+                    Key initiatives
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="col-lg-3 col-md-6">
-              <div class="stats-item">
-                <i class="bi bi-git"></i>
-                <span class="portfolio-stat-value" data-github-project-count>5</span>
-                <p>
-                  <strong>Personal GitHub projects</strong>
-                  <br />
-                  <span>Featured independent builds</span>
+            <div class="col">
+              <article class="snapshot-card">
+                <div class="snapshot-card-header">
+                  <span class="skills-category-icon" aria-hidden="true">
+                    <i class="bi bi-stars"></i>
+                  </span>
+                  <div>
+                    <span class="snapshot-card-kicker">Focus Areas</span>
+                    <h3 class="snapshot-card-value">AI &amp; Systems</h3>
+                  </div>
+                </div>
+                <p class="snapshot-card-desc">
+                  Agentic AI, RAG, and cloud microservices across healthcare,
+                  fintech, commerce, retail, and edge.
                 </p>
-              </div>
+                <div class="snapshot-card-footer">
+                  <a href="#skills" class="snapshot-chip-link">
+                    Technical toolkit
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                  <a href="#domain-expertise" class="snapshot-chip-link">
+                    Domains
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="col-lg-3 col-md-6">
-              <div class="stats-item">
-                <i class="bi bi-journal-richtext"></i>
-                <span class="portfolio-stat-value" data-published-article-count>—</span>
-                <p>
-                  <strong>Published articles</strong>
-                  <br />
-                  <span>Ideas and engineering notes</span>
+            <div class="col">
+              <article class="snapshot-card">
+                <div class="snapshot-card-header">
+                  <span class="skills-category-icon" aria-hidden="true">
+                    <i class="bi bi-git"></i>
+                  </span>
+                  <div>
+                    <span class="snapshot-card-kicker">Builds &amp; Writing</span>
+                    <h3 class="snapshot-card-value">Code &amp; Notes</h3>
+                  </div>
+                </div>
+                <p class="snapshot-card-desc">
+                  Independent open-source AI builds and practical essays on LLM
+                  workflows and system design.
                 </p>
-              </div>
+                <div class="snapshot-card-footer">
+                  <a href="#github-projects" class="snapshot-chip-link">
+                    <span data-github-project-count>5</span> GitHub
+                  </a>
+                  <a href="#blog" class="snapshot-chip-link">
+                    <span data-published-article-count>—</span> articles
+                  </a>
+                </div>
+              </article>
             </div>
-            <!-- End Stats Item -->
-
-            <!-- div class="col-lg-3 col-md-6">
-              <div class="stats-item">
-                <i class="bi bi-people"></i>
-                <span
-                  data-purecounter-start="0"
-                  data-purecounter-end="32"
-                  data-purecounter-duration="1"
-                  class="purecounter"
-                ></span>
-                <p>
-                  <strong>Hard Workers</strong>
-                  <span>rerum asperiores dolor</span>
-                </p>
-              </div>
-            </div-->
-            <!-- End Stats Item -->
           </div>
         </div>
       </section>
