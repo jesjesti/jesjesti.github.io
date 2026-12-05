@@ -5158,6 +5158,7 @@
         let pulses = [];
         let comets = [];
         let astronauts = [];
+        let spaceships = [];
         let nextCometAt = 0;
         let isVisible = true;
         let rafId = null;
@@ -5167,6 +5168,16 @@
           y: 0,
           vx: 0,
           vy: 0,
+          active: false,
+        };
+
+        const tilt = {
+          x: 0,
+          y: 0,
+          targetX: 0,
+          targetY: 0,
+          baseBeta: null,
+          baseGamma: null,
           active: false,
         };
 
@@ -5237,32 +5248,61 @@
           const isNarrow = width < 680;
           astronauts = [
             {
-              homeX: width * (isNarrow ? 0.78 : 0.8),
-              homeY: height * (isNarrow ? 0.25 : 0.32),
-              x: width * (isNarrow ? 0.78 : 0.8),
-              y: height * (isNarrow ? 0.25 : 0.32),
+              homeX: width * (isNarrow ? 0.8 : 0.81),
+              homeY: height * (isNarrow ? 0.26 : 0.34),
+              x: width * (isNarrow ? 0.8 : 0.81),
+              y: height * (isNarrow ? 0.26 : 0.34),
               vx: 0,
               vy: 0,
-              scale: isNarrow ? 0.68 : 0.95,
+              scale: isNarrow ? 0.52 : 0.72,
               phase: 0.4,
               baseTilt: -0.18,
               tilt: -0.18,
-              alpha: 0.9,
+              alpha: 0.28,
             },
           ];
           if (!isNarrow) {
             astronauts.push({
               homeX: width * 0.58,
-              homeY: height * 0.74,
+              homeY: height * 0.75,
               x: width * 0.58,
-              y: height * 0.74,
+              y: height * 0.75,
               vx: 0,
               vy: 0,
-              scale: 0.68,
+              scale: 0.58,
               phase: 2.3,
               baseTilt: 0.22,
               tilt: 0.22,
-              alpha: 0.72,
+              alpha: 0.24,
+            });
+          }
+
+          spaceships = [
+            {
+              type: "cruiser",
+              x: width * 0.34,
+              y: height * 0.24,
+              baseVx: 0.52,
+              baseVy: -0.09,
+              vx: 0.52,
+              vy: -0.09,
+              scale: isNarrow ? 0.68 : 0.92,
+              phase: 0.5,
+              boost: 0,
+            },
+          ];
+          if (!isNarrow) {
+            spaceships.push({
+              type: "probe",
+              x: width * 0.88,
+              y: height * 0.64,
+              baseVx: -0.34,
+              baseVy: -0.06,
+              vx: -0.34,
+              vy: -0.06,
+              scale: 0.82,
+              phase: 2.1,
+              boost: 0,
             });
           }
         }
@@ -5290,6 +5330,421 @@
             maxLife: 85 + Math.random() * 45,
           });
           nextCometAt = time + 3200 + Math.random() * 3600;
+        }
+
+        function drawPlanets(pxOffset, pyOffset, time) {
+          const isNarrow = width < 680;
+
+          // 1. Distant faded ringed gas giant + orbiting moon (upper right)
+          const rx = width * (isNarrow ? 0.82 : 0.86) - pxOffset * 0.45;
+          const ry = height * (isNarrow ? 0.14 : 0.18) - pyOffset * 0.45;
+          const rRadius = Math.max(15, Math.min(28, Math.min(width, height) * 0.038));
+          const ringTilt = -0.34;
+
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.globalAlpha = 0.28;
+
+          // Soft atmospheric halo
+          const halo = ctx.createRadialGradient(0, 0, rRadius * 0.6, 0, 0, rRadius * 2.2);
+          halo.addColorStop(0, "rgba(103, 232, 249, 0.12)");
+          halo.addColorStop(0.5, "rgba(165, 180, 252, 0.05)");
+          halo.addColorStop(1, "rgba(4, 11, 20, 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, rRadius * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Back half of planetary rings
+          ctx.save();
+          ctx.rotate(ringTilt);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rRadius * 2.05, rRadius * 0.48, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = "rgba(148, 197, 233, 0.35)";
+          ctx.lineWidth = Math.max(2, rRadius * 0.12);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rRadius * 1.65, rRadius * 0.37, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.24)";
+          ctx.lineWidth = Math.max(1.2, rRadius * 0.06);
+          ctx.stroke();
+          ctx.restore();
+
+          // Planet sphere with subtle cool-cosmic crescent shading
+          const sphereGrad = ctx.createRadialGradient(
+            -rRadius * 0.38,
+            -rRadius * 0.35,
+            rRadius * 0.15,
+            0,
+            0,
+            rRadius * 1.1
+          );
+          sphereGrad.addColorStop(0, "#a8c7e4");
+          sphereGrad.addColorStop(0.45, "#466a94");
+          sphereGrad.addColorStop(0.82, "#182b47");
+          sphereGrad.addColorStop(1, "#060e1d");
+          ctx.fillStyle = sphereGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, rRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Subtle atmospheric bands clipped to sphere
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, 0, rRadius, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+          ctx.fillRect(-rRadius, -rRadius * 0.32, rRadius * 2, rRadius * 0.16);
+          ctx.fillStyle = "rgba(14, 165, 233, 0.08)";
+          ctx.fillRect(-rRadius, rRadius * 0.08, rRadius * 2, rRadius * 0.2);
+          ctx.restore();
+
+          // Front half of planetary rings
+          ctx.save();
+          ctx.rotate(ringTilt);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rRadius * 2.05, rRadius * 0.48, 0, 0, Math.PI);
+          ctx.strokeStyle = "rgba(148, 197, 233, 0.5)";
+          ctx.lineWidth = Math.max(2, rRadius * 0.12);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rRadius * 1.65, rRadius * 0.37, 0, 0, Math.PI);
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.lineWidth = Math.max(1.2, rRadius * 0.06);
+          ctx.stroke();
+          ctx.restore();
+
+          // Orbiting Keplerian moon
+          const moonAngle = reducedMotion ? 0.7 : time * 0.00055;
+          const moonOrbitR = rRadius * 2.45;
+          const mx = Math.cos(moonAngle) * moonOrbitR;
+          const my = Math.sin(moonAngle) * moonOrbitR * 0.38;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, moonOrbitR, moonOrbitR * 0.38, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(148, 197, 233, 0.12)";
+          ctx.setLineDash([3, 5]);
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#dbeafe";
+          ctx.beginPath();
+          ctx.arc(mx, my, Math.max(2.4, rRadius * 0.11), 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+
+          // 2. Distant crescent planet / moon (upper left)
+          const lx = width * (isNarrow ? 0.16 : 0.13) - pxOffset * 0.3;
+          const ly = height * (isNarrow ? 0.14 : 0.16) - pyOffset * 0.3;
+          const lRadius = isNarrow ? 12 : 17;
+
+          ctx.save();
+          ctx.translate(lx, ly);
+          const moonGrad = ctx.createRadialGradient(
+            -lRadius * 0.45,
+            -lRadius * 0.35,
+            2,
+            0,
+            0,
+            lRadius * 1.25
+          );
+          moonGrad.addColorStop(0, "#e0f2fe");
+          moonGrad.addColorStop(0.38, "#60a5fa");
+          moonGrad.addColorStop(0.78, "#172554");
+          moonGrad.addColorStop(1, "#050b18");
+          ctx.fillStyle = moonGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, lRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(0, 0, lRadius, Math.PI * 0.9, Math.PI * 1.75);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawSpaceships(time) {
+          for (let i = 0; i < spaceships.length; i++) {
+            const ship = spaceships[i];
+            if (!reducedMotion) {
+              ship.vx += (ship.baseVx - ship.vx) * 0.03;
+              ship.vy += (ship.baseVy - ship.vy) * 0.03;
+              ship.boost *= 0.92;
+
+              if (pointer.active) {
+                const dx = ship.x - pointer.x;
+                const dy = ship.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 1 && dist < 150) {
+                  const evade = (1 - dist / 150) * 0.24;
+                  ship.vx += (dx / dist) * evade;
+                  ship.vy += (dy / dist) * evade;
+                  ship.boost = Math.min(1, ship.boost + 0.15);
+                }
+              }
+
+              if (tilt.active) {
+                ship.vx += tilt.x * 0.045;
+                ship.vy += tilt.y * 0.04;
+              }
+
+              ship.x += ship.vx;
+              ship.y += ship.vy + Math.sin(time * 0.0018 + ship.phase) * 0.18;
+
+              if (ship.x > width + 70) ship.x = -70;
+              if (ship.x < -70) ship.x = width + 70;
+              if (ship.y < -50) ship.y = height * 0.72;
+              if (ship.y > height * 0.85) ship.y = height * 0.16;
+            }
+
+            const heading = Math.atan2(ship.vy, ship.vx);
+            ctx.save();
+            ctx.translate(ship.x, ship.y);
+            ctx.rotate(heading);
+            ctx.scale(ship.scale, ship.scale);
+
+            if (ship.type === "cruiser") {
+              // Pulsing ion exhaust trail
+              const plumeLen = 28 + ship.boost * 24 + Math.sin(time * 0.015) * 4;
+              const plume = ctx.createLinearGradient(-12, 0, -12 - plumeLen, 0);
+              plume.addColorStop(0, "rgba(103, 232, 249, 0.88)");
+              plume.addColorStop(0.45, "rgba(56, 189, 248, 0.38)");
+              plume.addColorStop(1, "rgba(99, 102, 241, 0)");
+              ctx.fillStyle = plume;
+              ctx.beginPath();
+              ctx.moveTo(-11, -3);
+              ctx.lineTo(-12 - plumeLen, 0);
+              ctx.lineTo(-11, 3);
+              ctx.closePath();
+              ctx.fill();
+
+              // Delta wing silhouette
+              ctx.fillStyle = "#94a3b8";
+              ctx.beginPath();
+              ctx.moveTo(-12, -9);
+              ctx.lineTo(4, -2);
+              ctx.lineTo(4, 2);
+              ctx.lineTo(-12, 9);
+              ctx.lineTo(-8, 0);
+              ctx.closePath();
+              ctx.fill();
+
+              // Main sleek fuselage
+              ctx.fillStyle = "#e2e8f0";
+              ctx.beginPath();
+              ctx.moveTo(18, 0);
+              ctx.quadraticCurveTo(6, -5.2, -12, -3.5);
+              ctx.lineTo(-10, 0);
+              ctx.lineTo(-12, 3.5);
+              ctx.quadraticCurveTo(6, 5.2, 18, 0);
+              ctx.fill();
+
+              // Glowing cyan canopy
+              ctx.fillStyle = "#38bdf8";
+              ctx.beginPath();
+              ctx.ellipse(5, 0, 4.5, 1.8, 0, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              // Deep-space probe / satellite with twin solar arrays
+              ctx.strokeStyle = "rgba(103, 232, 249, 0.32)";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(-10, 0);
+              ctx.lineTo(-34, 0);
+              ctx.stroke();
+
+              // Solar panels
+              ctx.fillStyle = "#1d4ed8";
+              ctx.strokeStyle = "#93c5fd";
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              roundedRect(-4, -17, 8, 12, 1.5);
+              roundedRect(-4, 5, 8, 12, 1.5);
+              ctx.fill();
+              ctx.stroke();
+
+              // Probe core & dish
+              ctx.fillStyle = "#e2e8f0";
+              ctx.beginPath();
+              roundedRect(-6, -4, 12, 8, 2);
+              ctx.fill();
+
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.arc(8, 0, 5, Math.PI * 0.6, Math.PI * 1.4);
+              ctx.stroke();
+
+              // Telemetry beacon blink
+              const blink = 0.45 + 0.55 * Math.sin(time * 0.006);
+              ctx.fillStyle = `rgba(103, 232, 249, ${blink.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(0, 0, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.restore();
+          }
+        }
+
+        function drawStargazers(time) {
+          const isNarrow = width < 680;
+          const hillWidth = width * (isNarrow ? 0.36 : 0.28);
+          const hillPeakY = height - (isNarrow ? 34 : 52);
+
+          // Atmospheric dark hill ridge on the bottom-left
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          ctx.lineTo(0, hillPeakY + 12);
+          ctx.quadraticCurveTo(
+            hillWidth * 0.45,
+            hillPeakY - 12,
+            hillWidth,
+            height
+          );
+          ctx.closePath();
+          ctx.fillStyle = "#040914";
+          ctx.fill();
+
+          // Moonlit rim along hill crest
+          ctx.beginPath();
+          ctx.moveTo(0, hillPeakY + 12);
+          ctx.quadraticCurveTo(
+            hillWidth * 0.45,
+            hillPeakY - 12,
+            hillWidth,
+            height
+          );
+          ctx.strokeStyle = "rgba(103, 232, 249, 0.22)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Position stargazers & telescope cleanly on the ridge crest
+          const sceneX = hillWidth * 0.44;
+          const sceneY = hillPeakY + 3;
+          const scale = isNarrow ? 0.62 : 0.92;
+
+          ctx.translate(sceneX, sceneY);
+          ctx.scale(scale, scale);
+
+          // Warm subtle lantern glow on the hill beside the telescope
+          const lanternGlow = ctx.createRadialGradient(-26, -3, 1, -26, -3, 24);
+          lanternGlow.addColorStop(0, "rgba(253, 224, 178, 0.55)");
+          lanternGlow.addColorStop(0.4, "rgba(251, 191, 36, 0.16)");
+          lanternGlow.addColorStop(1, "rgba(251, 191, 36, 0)");
+          ctx.fillStyle = lanternGlow;
+          ctx.beginPath();
+          ctx.arc(-26, -3, 24, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#fde68a";
+          ctx.beginPath();
+          ctx.arc(-26, -3, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tripod Telescope (tracks toward cursor or phone tilt)
+          let scopeAngle = -0.58;
+          if (pointer.active && pointer.y < height * 0.78) {
+            const targetAngle = Math.atan2(
+              pointer.y - (sceneY - 24 * scale),
+              Math.max(40, pointer.x - sceneX)
+            );
+            scopeAngle = Math.max(-1.05, Math.min(-0.22, targetAngle));
+          } else if (tilt.active) {
+            scopeAngle = Math.max(
+              -1.05,
+              Math.min(-0.22, -0.58 + tilt.y * 0.32 - tilt.x * 0.18)
+            );
+          }
+
+          // Tripod legs
+          ctx.strokeStyle = "#0e1a2f";
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(8, -22);
+          ctx.lineTo(-1, 2);
+          ctx.moveTo(8, -22);
+          ctx.lineTo(17, 3);
+          ctx.moveTo(8, -22);
+          ctx.lineTo(8, 2);
+          ctx.stroke();
+
+          // Telescope optical tube + cyan objective glint
+          ctx.save();
+          ctx.translate(8, -23);
+          ctx.rotate(scopeAngle);
+          ctx.fillStyle = "#162642";
+          ctx.strokeStyle = "rgba(148, 197, 233, 0.45)";
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          roundedRect(-10, -3.2, 26, 6.4, 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Objective lens glint
+          ctx.fillStyle = "#67e8f9";
+          ctx.beginPath();
+          ctx.arc(16, 0, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Curious Stargazer 1 (peering through / beside telescope)
+          ctx.fillStyle = "#091326";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.lineWidth = 0.9;
+          // Legs & coat silhouette
+          ctx.beginPath();
+          ctx.moveTo(-7, 2);
+          ctx.lineTo(-5, -14);
+          ctx.lineTo(-2, -26);
+          ctx.lineTo(3, -24);
+          ctx.lineTo(1, -13);
+          ctx.lineTo(2, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Head tilted up toward eyepiece/sky
+          ctx.beginPath();
+          ctx.arc(0, -30, 4.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Curious Stargazer 2 (companion gazing & pointing upward at the stars)
+          ctx.beginPath();
+          ctx.moveTo(-21, 3);
+          ctx.lineTo(-19, -11);
+          ctx.lineTo(-17, -21);
+          ctx.lineTo(-13, -21);
+          ctx.lineTo(-12, -11);
+          ctx.lineTo(-13, 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Head tilted upward
+          ctx.beginPath();
+          ctx.arc(-15, -25.5, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Raised arm pointing toward the galaxy & planets
+          const pointBob = reducedMotion ? 0 : Math.sin(time * 0.0016) * 1.2;
+          ctx.strokeStyle = "#091326";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-14, -18);
+          ctx.lineTo(-6, -26 + pointBob);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.restore();
         }
 
         function roundedRect(x, y, w, h, r) {
@@ -5334,6 +5789,11 @@
                 a.vx += (dx / dist) * pulse.alpha * 4.5;
                 a.vy += (dy / dist) * pulse.alpha * 4.5;
               }
+            }
+
+            if (tilt.active) {
+              a.vx += tilt.x * 0.48;
+              a.vy += tilt.y * 0.48;
             }
 
             a.vx *= 0.9;
@@ -5471,14 +5931,29 @@
         function drawFrame(time) {
           ctx.clearRect(0, 0, width, height);
 
+          if (tilt.active && !reducedMotion) {
+            tilt.x += (tilt.targetX - tilt.x) * 0.08;
+            tilt.y += (tilt.targetY - tilt.y) * 0.08;
+            if (!pointer.active) {
+              hero.style.setProperty(
+                "--mx",
+                `${(62 + tilt.x * 18).toFixed(2)}%`
+              );
+              hero.style.setProperty(
+                "--my",
+                `${(46 + tilt.y * 14).toFixed(2)}%`
+              );
+            }
+          }
+
           const cx = width * 0.62;
           const cy = height * 0.48;
-          const pxOffset = pointer.active
-            ? ((pointer.x - width * 0.5) / width) * 14
-            : 0;
-          const pyOffset = pointer.active
-            ? ((pointer.y - height * 0.5) / height) * 10
-            : 0;
+          const pxOffset =
+            (pointer.active ? ((pointer.x - width * 0.5) / width) * 14 : 0) +
+            tilt.x * 24;
+          const pyOffset =
+            (pointer.active ? ((pointer.y - height * 0.5) / height) * 10 : 0) +
+            tilt.y * 18;
 
           // Starry night background stars with subtle depth parallax
           for (let b = 0; b < bgStars.length; b++) {
@@ -5525,6 +6000,9 @@
           coreGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
           ctx.fillStyle = coreGlow;
           ctx.fillRect(0, 0, width, height);
+
+          // Distant planets and moons
+          drawPlanets(pxOffset, pyOffset, time);
 
           // Spawn and render occasional shooting comets
           if (!reducedMotion) {
@@ -5667,6 +6145,12 @@
               }
             }
 
+            // Subtle tilt drift on mobile gyroscope
+            if (tilt.active && !reducedMotion) {
+              s.vx += tilt.x * 0.22;
+              s.vy += tilt.y * 0.22;
+            }
+
             s.vx *= 0.86;
             s.vy *= 0.86;
             s.x += s.vx;
@@ -5720,10 +6204,16 @@
             ctx.fill();
           }
 
+          // Cruising spaceships and orbital probes
+          drawSpaceships(time);
+
           // Zero-gravity floating astronauts
           for (let a = 0; a < astronauts.length; a++) {
             drawAstronaut(astronauts[a], time);
           }
+
+          // Curious stargazers with telescope watching from bottom-left ridge
+          drawStargazers(time);
 
           if (pointer.active) {
             const cursorHalo = ctx.createRadialGradient(
@@ -5759,7 +6249,7 @@
           rafId = window.requestAnimationFrame(animate);
         }
 
-        hero.addEventListener("pointermove", (event) => {
+        function updatePointer(event) {
           const rect = hero.getBoundingClientRect();
           const nextX = event.clientX - rect.left;
           const nextY = event.clientY - rect.top;
@@ -5770,6 +6260,72 @@
           pointer.active = true;
           hero.style.setProperty("--mx", `${((nextX / width) * 100).toFixed(2)}%`);
           hero.style.setProperty("--my", `${((nextY / height) * 100).toFixed(2)}%`);
+        }
+
+        function handleOrientation(event) {
+          if (event.gamma === null || event.beta === null) return;
+          if (tilt.baseGamma === null || tilt.baseBeta === null) {
+            tilt.baseGamma = event.gamma;
+            tilt.baseBeta = event.beta;
+          }
+          const clamp = (val) => Math.max(-1, Math.min(1, val));
+          tilt.targetX = clamp((event.gamma - tilt.baseGamma) / 28);
+          tilt.targetY = clamp((event.beta - tilt.baseBeta) / 28);
+          tilt.active = true;
+        }
+
+        let tiltListening = false;
+        let tiltPermissionRequested = false;
+
+        function enableDeviceTilt() {
+          if (tiltListening || typeof window.DeviceOrientationEvent === "undefined") {
+            return;
+          }
+          if (typeof DeviceOrientationEvent.requestPermission === "function") {
+            if (tiltPermissionRequested) return;
+            tiltPermissionRequested = true;
+            DeviceOrientationEvent.requestPermission()
+              .then((state) => {
+                if (state === "granted" && !tiltListening) {
+                  window.addEventListener("deviceorientation", handleOrientation, {
+                    passive: true,
+                  });
+                  tiltListening = true;
+                }
+              })
+              .catch(() => {});
+          } else {
+            window.addEventListener("deviceorientation", handleOrientation, {
+              passive: true,
+            });
+            tiltListening = true;
+          }
+        }
+
+        if (
+          typeof window.DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission !== "function"
+        ) {
+          enableDeviceTilt();
+        }
+
+        hero.addEventListener("pointerdown", (event) => {
+          enableDeviceTilt();
+          if (event.pointerType !== "mouse") {
+            updatePointer(event);
+          }
+        });
+
+        hero.addEventListener("pointermove", updatePointer);
+
+        hero.addEventListener("pointerup", (event) => {
+          if (event.pointerType !== "mouse") {
+            pointer.active = false;
+          }
+        });
+
+        hero.addEventListener("pointercancel", () => {
+          pointer.active = false;
         });
 
         hero.addEventListener("pointerleave", () => {
