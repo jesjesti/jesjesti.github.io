@@ -128,24 +128,244 @@
     <!-- Main CSS File -->
     <link href="assets/css/main.css" rel="stylesheet" />
     <style>
-      /* hide resume details in-page; details shown via modal */
-      .resume-item > ul {
+      /* Career & Education section */
+      .career-section .section-title {
+        padding-bottom: 28px;
+      }
+      .career-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .career-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        border: 1px solid #e0e8ef;
+        border-radius: 12px;
+        background: #f3f7fa;
+      }
+      .career-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #536271;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .career-tab:hover {
+        color: #17212b;
+      }
+      .career-tab.is-active {
+        background: #fff;
+        color: #17212b;
+        box-shadow: 0 2px 8px rgba(17, 42, 64, 0.08);
+      }
+      .career-tab.is-active i {
+        color: #0c78a7;
+      }
+      .career-tab-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: #e4edf3;
+        color: #445565;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .career-tab.is-active .career-tab-count {
+        background: #eaf6fb;
+        color: #0c78a7;
+      }
+      .career-tab:focus-visible,
+      .career-card .view-details:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
+      }
+      .career-panel[hidden] {
         display: none;
       }
-      .resume-item .view-details {
-        margin-bottom: 15px;
+      .career-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 22px 24px;
+        border: 1px solid #e3eaf0;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(27, 55, 76, 0.035);
+        transition: transform 0.2s ease, border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .career-card:hover {
+        transform: translateY(-2px);
+        border-color: #c6dce9;
+        box-shadow: 0 12px 28px rgba(27, 55, 76, 0.08);
+      }
+      .career-card--current {
+        border-color: #c5e2f2;
+        background: linear-gradient(180deg, #f8fcff 0%, #ffffff 42%);
+      }
+      .career-card-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .career-date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #f1f6fa;
+        color: #445565;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .career-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .career-status-pill--current {
+        border: 1px solid #bce8d4;
+        background: #e9f9f1;
+        color: #0f7a53;
+      }
+      .career-status-pill--current::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #14a36d;
+        content: "";
+      }
+      .career-status-pill--type {
+        border: 1px solid #e4ebf1;
+        background: #fafcfd;
+        color: #607181;
+      }
+      .career-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .career-company-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        padding: 6px;
+        border: 1px solid #e4ebf1;
+        border-radius: 11px;
+        background: #fff;
+      }
+      .career-company-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .career-edu-icon {
+        display: inline-grid;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        place-items: center;
+        border-radius: 11px;
+        background: #eaf6fb;
+        color: #0c78a7;
+        font-size: 20px;
+      }
+      .career-role-title {
+        margin: 0 0 2px;
+        color: #17212b;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .career-company-name {
+        color: #0c78a7;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .career-company-name:hover {
+        text-decoration: underline;
+      }
+      .career-edu-org {
+        color: #536271;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .career-summary {
+        margin: 0 0 16px;
+        color: #536271;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .career-edu-board {
+        margin: 0 0 8px;
+        color: #0c78a7;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .career-extra {
+        display: none;
+      }
+      .career-card .view-details {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        align-self: flex-start;
+        margin-top: auto;
         padding: 0;
-        border: none;
+        border: 0;
         background: transparent;
-        color: #3f7edd;
+        color: var(--accent-color);
+        font-size: 13px;
+        font-weight: 600;
         cursor: pointer;
       }
-      .resume-item .view-details:hover {
+      .career-card .view-details:hover {
+        color: #0056b3;
         text-decoration: underline;
       }
       /* small modal body tweaks for smooth appearance */
       #resumeDetailModal .modal-body ul {
         margin-bottom: 0;
+        padding-left: 18px;
+      }
+      #resumeDetailModal .modal-body li + li {
+        margin-top: 8px;
       }
 
       .project-extra {
@@ -1157,7 +1377,7 @@
           </li>
           <li>
             <a href="#resume"
-              ><i class="bi bi-file-earmark-text navicon"></i> Resume</a
+              ><i class="bi bi-briefcase navicon"></i> Career</a
             >
           </li>
           <li>
@@ -1822,377 +2042,618 @@
       </section>
       <!-- /Skills Section -->
 
-      <!-- Resume Section -->
-      <section id="resume" class="resume section">
-        <!-- Section Title -->
+      <!-- Career & Education Section -->
+      <section id="resume" class="career-section section">
         <div class="container section-title" data-aos="fade-up">
-          <h2>Resume</h2>
+          <h2>Career &amp; Education</h2>
           <p>
-            Over 10 years of software development experience with a proven track
-            record as a Full-Stack Developer. Skilled in designing and
-            implementing scalable architectures, with strong expertise in both
-            SQL and NoSQL databases. Experienced in delivering high-quality
-            solutions within strict Agile development environments.
+            A decade-long progression from building foundational retail and
+            healthcare applications to architecting cloud-native enterprise
+            platforms and AI-driven systems across global teams.
           </p>
         </div>
-        <!-- End Section Title -->
 
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-              <h3 class="resume-title">Education</h3>
-              <div class="resume-item">
-                <h4>Diploma in Computer Engineering</h4>
-                <h5>2011 - 2014</h5>
-                <p>STATE BOARD OF TECHNICAL EDUCATION KERALA, INDIA</p>
-                <p>
-                  <em>GOVERNMENT POLYTECHNIC COLLEGE, MEPPADI ,WAYANAD </em>
-                </p>
-                <p>
-                  A Polytechnic Diploma in Computer Engineering provides
-                  foundational knowledge and practical skills in software
-                  development, computer systems, networking, and hardware. The
-                  program equips students to design, implement, and maintain
-                  computing solutions, preparing them for entry-level roles in
-                  IT, software development, and related technical fields
-                </p>
-              </div>
-              <!-- Edn Resume Item -->
-
-              <div class="resume-item">
-                <h4>Class XII</h4>
-                <h5>2009 - 2011</h5>
-                <p>BOARD OF HIGHER SECONDARY EXAMINATIONS, KERALA</p>
-                <p>
-                  <em>ST. CATHERINE'S HSS, PAYYAMPALLY, WAYANAD KERALA </em>
-                </p>
-                <p>
-                  Completed Higher Secondary Education under the General Science
-                  stream, securing 70% marks, with a strong foundation in core
-                  scientific and mathematical concepts.
-                </p>
-              </div>
-              <!-- Edn Resume Item -->
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="career-toolbar">
+            <div
+              class="career-tabs"
+              role="tablist"
+              aria-label="Career and education views"
+            >
+              <button
+                type="button"
+                class="career-tab is-active"
+                role="tab"
+                id="career-tab-experience"
+                aria-selected="true"
+                aria-controls="career-panel-experience"
+                data-career-tab="experience"
+              >
+                <i class="bi bi-briefcase" aria-hidden="true"></i>
+                <span>Professional Experience</span>
+                <span class="career-tab-count">6</span>
+              </button>
+              <button
+                type="button"
+                class="career-tab"
+                role="tab"
+                id="career-tab-education"
+                aria-selected="false"
+                aria-controls="career-panel-education"
+                data-career-tab="education"
+              >
+                <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                <span>Education</span>
+                <span class="career-tab-count">2</span>
+              </button>
             </div>
+          </div>
 
-            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-              <h3 class="resume-title">Professional Experience</h3>
-              <div class="resume-item">
-                <h4>Lead Engineer (Contract employee)</h4>
-                <h5>September 2025 - Present</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/pfizer-log.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://www.pfizer.com/">Pfizer Digital</a>
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Full stack contributor in both Frontend and Backend
-                    projects.
-                  </li>
-                  <li>
-                    Working on both support and development tickets in a strict
-                    agile environment.
-                  </li>
-                  <li>
-                    Collaborate with product managers, designers, and
-                    cross-functional teams to gather requirements and translate
-                    them into technical solutions.
-                  </li>
-                  <li>
-                    Build responsive user interfaces using modern front-end
-                    frameworks such as React.js
-                  </li>
-                  <li>
-                    Participate in Agile development processes, including sprint
-                    planning, code reviews, and continuous
-                    integration/continuous deployment (CI/CD)
-                  </li>
-                  <li>
-                    Troubleshoot, debug, and optimize application performance
-                    across the full stack.
-                  </li>
-                  <li>
-                    Stay updated with emerging technologies and propose
-                    improvements to enhance system architecture and user
-                    experience.
-                  </li>
-                </ul>
+          <div
+            id="career-panel-experience"
+            class="career-panel"
+            role="tabpanel"
+            aria-labelledby="career-tab-experience"
+          >
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <article class="career-card career-card--current">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      September 2025 &ndash; Present
+                    </span>
+                    <span class="career-status-pill career-status-pill--current">
+                      Current
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/pfizer-log.png"
+                        alt="Pfizer Digital logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Lead Engineer</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://www.pfizer.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Pfizer Digital &middot; Contract
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Full-stack engineering lead driving React and backend
+                    enterprise delivery, CI/CD execution, and performance
+                    optimization in regulated agile teams.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Full stack contributor in both Frontend and Backend
+                        projects.
+                      </li>
+                      <li>
+                        Working on both support and development tickets in a
+                        strict agile environment.
+                      </li>
+                      <li>
+                        Collaborate with product managers, designers, and
+                        cross-functional teams to gather requirements and
+                        translate them into technical solutions.
+                      </li>
+                      <li>
+                        Build responsive user interfaces using modern front-end
+                        frameworks such as React.js.
+                      </li>
+                      <li>
+                        Participate in Agile development processes, including
+                        sprint planning, code reviews, and continuous
+                        integration/continuous deployment (CI/CD).
+                      </li>
+                      <li>
+                        Troubleshoot, debug, and optimize application
+                        performance across the full stack.
+                      </li>
+                      <li>
+                        Stay updated with emerging technologies and propose
+                        improvements to enhance system architecture and user
+                        experience.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <!-- Edn Resume Item -->
-              <div class="resume-item">
-                <h4>Associate Architect</h4>
-                <h5>February 2023 - Auguest 2025</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/qburst-logo.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://www.qburst.com/"
-                      >QBurst Technologies Pvt. Ltd.</a
-                    >
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Working as an associate architect to designing solutions
-                    using cloud services in multiple projects and team.
-                  </li>
-                  <li>
-                    Assist in designing scalable, modular, and maintainable
-                    software architectures for enterprise applications.
-                  </li>
-                  <li>
-                    Involving in designing the overall architecture of the
-                    system and technically driving the team to implement the
-                    proposed solutions
-                  </li>
-                  <li>
-                    Collaborate with senior architects, developers, and
-                    stakeholders to gather requirements and define system
-                    specifications.
-                  </li>
-                  <li>
-                    Develop and document architectural patterns, guidelines, and
-                    best practices to ensure consistent software development.
-                  </li>
-                  <li>
-                    Evaluate and recommend technologies, frameworks, and tools
-                    to meet business and technical requirements. Conduct code
-                    and design reviews to ensure adherence to architecture
-                    standards and quality benchmarks.
-                  </li>
-                  <li>
-                    Support development teams in solving complex technical
-                    challenges and optimizing system performance. Assist in
-                    defining integration strategies for APIs, microservices, and
-                    third-party services.
-                  </li>
-                </ul>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      February 2023 &ndash; August 2025
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Full-time
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/qburst-logo.png"
+                        alt="QBurst Technologies logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Associate Architect</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://www.qburst.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        QBurst Technologies Pvt. Ltd.
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Designed scalable cloud-native architectures, API
+                    integration strategies, and engineering guidelines across
+                    multi-team enterprise deliveries.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Worked as an Associate Architect designing cloud-based
+                        solutions across multiple projects and teams.
+                      </li>
+                      <li>
+                        Designed scalable, modular, and maintainable software
+                        architectures for enterprise applications.
+                      </li>
+                      <li>
+                        Defined overall system architecture and technically
+                        guided teams to implement proposed solutions.
+                      </li>
+                      <li>
+                        Collaborated with senior architects, developers, and
+                        stakeholders to gather requirements and define system
+                        specifications.
+                      </li>
+                      <li>
+                        Developed and documented architectural patterns,
+                        guidelines, and best practices for consistent delivery.
+                      </li>
+                      <li>
+                        Evaluated and recommended technologies, frameworks, and
+                        tools while conducting code and design reviews.
+                      </li>
+                      <li>
+                        Supported teams on complex technical challenges,
+                        performance optimization, and API/microservice
+                        integration strategies.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <div class="resume-item">
-                <h4>Senior Software Engineer</h4>
-                <h5>March 2021 - December 2022</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/ebay-logo.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://www.ebay.com/">Ebay (Contract employee)</a>
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Induvidual contributor in both Frontend and Backend
-                    projects. Design, develop, and maintain robust backend
-                    services and APIs using Spring Boot and related frameworks.
-                  </li>
-                  <li>
-                    Creating spike documentation and presenting it in design
-                    review sessions and Implement RESTful APIs and microservices
-                    that support frontend and mobile applications.
-                  </li>
-                  <li>
-                    Collaborate with frontend developers, DevOps, and QA teams
-                    to deliver end-to-end solutions and Optimize application
-                    performance, scalability, and reliability in production
-                    environments.
-                  </li>
-                  <li>
-                    Participate in Agile development processes including sprint
-                    planning, code reviews, and CI/CD pipelines.
-                  </li>
-                  <li>
-                    Implementation of Microservice projects for migrating old
-                    stack to a new platform.
-                  </li>
-                  <li>
-                    Creating experiments for analyzing the user interaction
-                    metrics.
-                  </li>
-                </ul>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      March 2021 &ndash; December 2022
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Contract
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/ebay-logo.png"
+                        alt="eBay logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Senior Software Engineer</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://www.ebay.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        eBay &middot; Contract
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Contributed to eBay's high-scale buyer ViewItem platform,
+                    Spring Boot microservices migrations, and user interaction
+                    experiments.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Individual contributor in both Frontend and Backend
+                        projects; designed, developed, and maintained robust
+                        backend services and APIs using Spring Boot.
+                      </li>
+                      <li>
+                        Created spike documentation, presented in design review
+                        sessions, and implemented RESTful APIs and microservices
+                        supporting web and mobile apps.
+                      </li>
+                      <li>
+                        Collaborated with frontend, DevOps, and QA teams to
+                        deliver end-to-end features and optimize production
+                        scalability and reliability.
+                      </li>
+                      <li>
+                        Participated in Agile sprint planning, code reviews, and
+                        CI/CD pipelines.
+                      </li>
+                      <li>
+                        Implemented microservice projects to migrate legacy
+                        stacks onto a modern platform.
+                      </li>
+                      <li>
+                        Built controlled experiments to analyze user interaction
+                        metrics.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <div class="resume-item">
-                <h4>Senior Software Engineer</h4>
-                <h5>November 2020 - February 2023</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/saasvaap_logo.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://saasvaap.com/"
-                      >Saasvaap Techies Pvt Limited</a
-                    >
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Lead the design, development, and implementation of complex
-                    software solutions across the full stack.
-                  </li>
-                  <li>
-                    Mentor and guide junior and mid-level engineers, promoting
-                    best coding practices and design patterns.
-                  </li>
-                  <li>
-                    Collaborate with product managers, architects, and
-                    cross-functional teams to define technical requirements and
-                    deliverables.
-                  </li>
-                  <li>
-                    Ensure software quality through code reviews, unit testing,
-                    and integration testing.
-                  </li>
-                  <li>
-                    Troubleshoot, debug, and resolve critical production issues
-                    in a timely manner.
-                  </li>
-                  <li>
-                    Participate in architectural decisions and contribute to
-                    system design, technology selection, and process
-                    improvements.
-                  </li>
-                </ul>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      November 2020 &ndash; February 2023
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Full-time
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/saasvaap_logo.png"
+                        alt="Saasvaap Techies logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Senior Software Engineer</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://saasvaap.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Saasvaap Techies Pvt. Ltd.
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Led end-to-end full-stack delivery, mentored engineers on
+                    design patterns, and drove architectural and quality
+                    standards.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Led the design, development, and implementation of
+                        complex software solutions across the full stack.
+                      </li>
+                      <li>
+                        Mentored junior and mid-level engineers, promoting clean
+                        coding practices and design patterns.
+                      </li>
+                      <li>
+                        Collaborated with product managers, architects, and
+                        cross-functional teams to define technical requirements
+                        and deliverables.
+                      </li>
+                      <li>
+                        Ensured software quality through code reviews, unit
+                        testing, and integration testing.
+                      </li>
+                      <li>
+                        Troubleshot, debugged, and resolved critical production
+                        issues promptly.
+                      </li>
+                      <li>
+                        Contributed to architectural decisions, system design,
+                        technology selection, and process improvements.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <div class="resume-item">
-                <h4>Software Engineer</h4>
-                <h5>July 2019 - November 2020</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/lifetrenz-logo.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://www.lifetrenz.com/index.html">Lifetrenz</a>
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Design, develop, and maintain secure, scalable web and
-                    mobile applications for healthcare platforms.
-                  </li>
-                  <li>
-                    Build and integrate patient management systems, electronic
-                    health records (EHR), and telemedicine solutions.
-                  </li>
-                  <li>
-                    Develop responsive front-end interfaces using frameworks
-                    like React.js, Angular for patient and provider portals.
-                  </li>
-                  <li>
-                    Implement robust backend services, APIs, and microservices
-                    using PHP, ensuring compliance with healthcare standards.
-                  </li>
-                  <li>
-                    Work with SQL and NoSQL databases to handle sensitive
-                    patient data efficiently and securely.
-                  </li>
-                  <li>
-                    Integrate third-party healthcare APIs, medical devices, and
-                    cloud services for data exchange and interoperability.
-                    Implement authentication, authorization, and encryption to
-                    safeguard confidential medical data.
-                  </li>
-                  <li>
-                    Collaborate with healthcare professionals to translate
-                    domain requirements into technical solutions.
-                  </li>
-                </ul>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      July 2019 &ndash; November 2020
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Full-time
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/lifetrenz-logo.png"
+                        alt="Lifetrenz logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Software Engineer</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://www.lifetrenz.com/index.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Lifetrenz
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Built secure EHR, outpatient management, and telemedicine
+                    portals with strict data encryption and clinical device
+                    integrations.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Designed, developed, and maintained secure, scalable web
+                        and mobile applications for healthcare platforms.
+                      </li>
+                      <li>
+                        Built and integrated patient management systems,
+                        electronic health records (EHR), and telemedicine
+                        solutions.
+                      </li>
+                      <li>
+                        Developed responsive front-end interfaces using React.js
+                        and Angular for patient and provider portals.
+                      </li>
+                      <li>
+                        Implemented backend services, APIs, and microservices
+                        ensuring compliance with healthcare standards.
+                      </li>
+                      <li>
+                        Worked with SQL and NoSQL databases to handle sensitive
+                        patient data efficiently and securely.
+                      </li>
+                      <li>
+                        Integrated third-party healthcare APIs, medical devices,
+                        and cloud services with authentication, authorization,
+                        and encryption safeguards.
+                      </li>
+                      <li>
+                        Collaborated with healthcare professionals to translate
+                        clinical domain requirements into technical solutions.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <div class="resume-item">
-                <h4>Software engineer (Freelance)</h4>
-                <h5>June 2015 - June 2019</h5>
-                <p>
-                  <em>
-                    <img
-                      src="assets/img/custom/company/eSalePos-logo.png"
-                      alt="Pfizer Logo"
-                      style="
-                        height: 24px;
-                        vertical-align: middle;
-                        margin-right: 8px;
-                      "
-                    />
-                    <a href="https://esalepos.com/">eSale POS</a>
-                  </em>
-                </p>
-                <ul>
-                  <li>
-                    Develop and maintain POS applications with features such as
-                    billing, inventory management, and payment integrations.
-                  </li>
-                  <li>
-                    Ensure secure and reliable handling of transactions,
-                    including integration with payment gateways and hardware
-                    devices (e.g., barcode scanners, printers).
-                  </li>
-                  <li>
-                    Collaborate with cross-functional teams to optimize system
-                    performance, enhance user experience, and ensure compliance
-                    with financial and retail standards.
-                  </li>
-                  <li>
-                    Coordination and collaboration in all the development and
-                    deployment activities. Troubleshoot, debug, and optimize
-                    application performance to ensure high availability and
-                    reliability
-                  </li>
-                  <li>
-                    Worked on development, and implementation of complex
-                    software solutions across the full stack. Work with SQL and
-                    NoSQL databases to handle sensitive patient data efficiently
-                    and securely.
-                  </li>
-                  <li>
-                    Integrate third-party healthcare APIs, medical devices, and
-                    cloud services for data exchange and interoperability.
-                    Implement authentication, authorization, and encryption to
-                    safeguard confidential medical data.
-                  </li>
-                  <li>
-                    Collaborate with healthcare professionals to translate
-                    domain requirements into technical solutions.
-                  </li>
-                </ul>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      June 2015 &ndash; June 2019
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Contract
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <div class="career-company-logo">
+                      <img
+                        src="assets/img/custom/company/eSalePos-logo.png"
+                        alt="eSale POS logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="career-role-title">Software Engineer</h3>
+                      <a
+                        class="career-company-name"
+                        href="https://esalepos.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        eSale POS &middot; Contract
+                      </a>
+                    </div>
+                  </div>
+                  <p class="career-summary">
+                    Engineered full-stack retail POS applications covering
+                    billing, inventory, payment gateways, and store hardware
+                    integrations.
+                  </p>
+                  <button
+                    type="button"
+                    class="view-details"
+                    aria-haspopup="dialog"
+                    aria-controls="resumeDetailModal"
+                  >
+                    <span>Role details</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="career-extra">
+                    <ul>
+                      <li>
+                        Developed and maintained POS applications with billing,
+                        inventory management, and payment integrations.
+                      </li>
+                      <li>
+                        Ensured secure and reliable transaction handling across
+                        payment gateways and store hardware devices (barcode
+                        scanners, receipt printers).
+                      </li>
+                      <li>
+                        Collaborated with cross-functional teams to optimize
+                        system performance, enhance user experience, and meet
+                        financial and retail standards.
+                      </li>
+                      <li>
+                        Coordinated end-to-end development and deployment while
+                        optimizing application availability and reliability.
+                      </li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <!-- Edn Resume Item -->
+            </div>
+          </div>
+
+          <div
+            id="career-panel-education"
+            class="career-panel"
+            role="tabpanel"
+            aria-labelledby="career-tab-education"
+            hidden
+          >
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      2011 &ndash; 2014
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Technical Diploma
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <span class="career-edu-icon" aria-hidden="true">
+                      <i class="bi bi-cpu"></i>
+                    </span>
+                    <div>
+                      <h3 class="career-role-title">
+                        Diploma in Computer Engineering
+                      </h3>
+                      <div class="career-edu-org">
+                        Government Polytechnic College, Meppadi, Wayanad
+                      </div>
+                    </div>
+                  </div>
+                  <p class="career-edu-board">
+                    State Board of Technical Education, Kerala
+                  </p>
+                  <p class="career-summary mb-0">
+                    Built practical engineering foundations across software
+                    development, computer architecture, operating systems,
+                    networking, and hardware systems&mdash;preparing for
+                    end-to-end computing and software engineering roles.
+                  </p>
+                </article>
+              </div>
+
+              <div class="col-lg-6">
+                <article class="career-card">
+                  <div class="career-card-top">
+                    <span class="career-date-pill">
+                      <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      2009 &ndash; 2011
+                    </span>
+                    <span class="career-status-pill career-status-pill--type">
+                      Higher Secondary
+                    </span>
+                  </div>
+                  <div class="career-card-header">
+                    <span class="career-edu-icon" aria-hidden="true">
+                      <i class="bi bi-book"></i>
+                    </span>
+                    <div>
+                      <h3 class="career-role-title">
+                        Class XII &mdash; General Science
+                      </h3>
+                      <div class="career-edu-org">
+                        St. Catherine&rsquo;s HSS, Payyampally, Wayanad, Kerala
+                      </div>
+                    </div>
+                  </div>
+                  <p class="career-edu-board">
+                    Board of Higher Secondary Examinations, Kerala
+                  </p>
+                  <p class="career-summary mb-0">
+                    Completed Higher Secondary Education under the General
+                    Science stream with 70% marks, establishing a strong
+                    grounding in core scientific and mathematical concepts.
+                  </p>
+                </article>
+              </div>
             </div>
           </div>
         </div>
       </section>
-      <!-- /Resume Section -->
+      <!-- /Career & Education Section -->
 
       <!-- Domain Expertise Section -->
       <section id="domain-expertise" class="portfolio section light-background">
@@ -4197,35 +4658,52 @@
     </div>
 
     <script>
-      // Add "View details" button to each resume-item and show modal on click
       document.addEventListener("DOMContentLoaded", function () {
-        const items = document.querySelectorAll(".resume-item");
-        items.forEach((item) => {
-          const details = item.querySelector("ul");
-          if (!details) return; // nothing to show
+        const careerTabs = document.querySelectorAll("[data-career-tab]");
+        const careerPanels = {
+          experience: document.getElementById("career-panel-experience"),
+          education: document.getElementById("career-panel-education"),
+        };
 
-          // Append "View details" button
-          const btn = document.createElement("button");
-          btn.className = "view-details";
-          btn.textContent = "View details";
-          item.appendChild(btn);
-
-          btn.addEventListener("click", () => {
-            const title = item.querySelector("h4")?.innerText || "";
-            const dates = item.querySelector("h5")?.innerText || "";
-            const company = item.querySelector("p em")?.innerHTML || "";
-            const detailsHtml = details.outerHTML;
-
-            document.getElementById("resumeModalTitle").innerText = title;
-            document.getElementById("resumeModalSubtitle").innerText = dates;
-            document.getElementById("resumeModalCompany").innerHTML = company;
-            document.getElementById("resumeModalBody").innerHTML = detailsHtml;
-
-            const modalEl = document.getElementById("resumeDetailModal");
-            const bsModal = new bootstrap.Modal(modalEl);
-            bsModal.show();
+        careerTabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.dataset.careerTab;
+            careerTabs.forEach((btn) => {
+              const active = btn === tab;
+              btn.classList.toggle("is-active", active);
+              btn.setAttribute("aria-selected", String(active));
+            });
+            Object.entries(careerPanels).forEach(([key, panel]) => {
+              if (panel) panel.hidden = key !== target;
+            });
           });
         });
+
+        document
+          .querySelectorAll(".career-card .view-details")
+          .forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const card = btn.closest(".career-card");
+              const title =
+                card.querySelector(".career-role-title")?.innerText || "";
+              const dates =
+                card.querySelector(".career-date-pill")?.innerText.trim() || "";
+              const company =
+                card.querySelector(".career-company-name")?.outerHTML || "";
+              const detailsHtml =
+                card.querySelector(".career-extra")?.innerHTML || "";
+
+              document.getElementById("resumeModalTitle").innerText = title;
+              document.getElementById("resumeModalSubtitle").innerText = dates;
+              document.getElementById("resumeModalCompany").innerHTML = company;
+              document.getElementById("resumeModalBody").innerHTML =
+                detailsHtml;
+
+              const modalEl = document.getElementById("resumeDetailModal");
+              const bsModal = new bootstrap.Modal(modalEl);
+              bsModal.show();
+            });
+          });
       });
 
       function initPagedCarousel({
