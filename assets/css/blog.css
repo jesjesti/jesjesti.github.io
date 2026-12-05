@@ -51,9 +51,11 @@
   border-radius: 9px;
   background: #fff;
   color: #445565;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     color 0.2s ease, transform 0.2s ease;
 }
@@ -139,6 +141,94 @@
   align-items: center;
   gap: 7px;
   font-weight: 600;
+}
+
+.blog-policy-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--blog-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--blog-ink);
+  box-shadow: 0 24px 60px rgba(17, 42, 64, 0.22);
+}
+
+.blog-policy-dialog::backdrop {
+  background: rgba(17, 42, 64, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.blog-policy-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--blog-line);
+}
+
+.blog-policy-dialog-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blog-ink);
+}
+
+.blog-policy-dialog-title i {
+  color: #0c78a7;
+}
+
+.blog-policy-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--blog-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #445565;
+  cursor: pointer;
+}
+
+.blog-policy-dialog-close:hover {
+  border-color: #b7dced;
+  background: #f2faff;
+  color: #0c78a7;
+}
+
+.blog-policy-dialog-body {
+  padding: 20px 22px;
+}
+
+.blog-policy-dialog-body h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blog-ink);
+}
+
+.blog-policy-dialog-body p {
+  margin: 0 0 16px;
+  color: var(--blog-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.blog-policy-dialog-body p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-policy-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 22px;
+  border-top: 1px solid var(--blog-line);
+  background: #f8fbfd;
 }
 
 .blog-back-to-top {
@@ -577,6 +667,8 @@
   }
 
   .blog-nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
   }
 

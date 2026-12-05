@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  const AI_USAGE_POLICY_TEXT =
+    "Every article starts from my own ideas, engineering questions, and concepts I want to explore and document. I use AI tools as a writing and editorial partner to structure, draft, and refine much of the written content, as well as to generate cover thumbnails and illustrations. While the core perspective and intent are mine, AI-assisted text and visuals may contain inaccuracies—please verify critical technical or business details independently.";
+  const DISCLAIMER_TEXT =
+    "The views expressed are my own and do not represent any employer or other organization. Content is shared for informational purposes, not professional or legal advice; some material may be AI-assisted and may contain errors. No harm or disparagement toward any person or organization is intended.";
+
   const metadataElement = document.getElementById("blog-metadata");
   const articleElement = document.getElementById("blog-article-content");
   const headerElement = document.getElementById("blog-post-header");
@@ -273,23 +278,118 @@
     aiPolicy.className = "blog-ai-policy";
     const aiPolicyLabel = document.createElement("strong");
     aiPolicyLabel.textContent = "AI Usage Policy: ";
-    aiPolicy.append(
-      aiPolicyLabel,
-      "Every article starts from my own ideas, engineering questions, and concepts I want to explore and document. I use AI tools as a writing and editorial partner to structure, draft, and refine much of the written content, as well as to generate cover thumbnails and illustrations. While the core perspective and intent are mine, AI-assisted text and visuals may contain inaccuracies—please verify critical technical or business details independently."
-    );
+    aiPolicy.append(aiPolicyLabel, AI_USAGE_POLICY_TEXT);
 
     const disclaimer = document.createElement("p");
     disclaimer.className = "blog-disclaimer";
     const disclaimerLabel = document.createElement("strong");
     disclaimerLabel.textContent = "Disclaimer: ";
-    disclaimer.append(
-      disclaimerLabel,
-      "The views expressed are my own and do not represent any employer or other organization. Content is shared for informational purposes, not professional or legal advice; some material may be AI-assisted and may contain errors. No harm or disparagement toward any person or organization is intended."
-    );
+    disclaimer.append(disclaimerLabel, DISCLAIMER_TEXT);
 
     footerNotes.append(aiPolicy, disclaimer);
     container.append(footerRow, footerNotes);
     footer.replaceChildren(container);
+  }
+
+  function setupNavPolicyDialog() {
+    const navLinks = document.querySelector(".blog-nav-links");
+    if (!navLinks) return;
+
+    let dialog = document.getElementById("blog-policy-dialog");
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.className = "blog-policy-dialog";
+      dialog.id = "blog-policy-dialog";
+      dialog.setAttribute("aria-labelledby", "blog-policy-dialog-title");
+
+      const header = document.createElement("div");
+      header.className = "blog-policy-dialog-header";
+
+      const title = document.createElement("h2");
+      title.className = "blog-policy-dialog-title";
+      title.id = "blog-policy-dialog-title";
+      const titleIcon = document.createElement("i");
+      titleIcon.className = "bi bi-shield-check";
+      titleIcon.setAttribute("aria-hidden", "true");
+      const titleLabel = document.createElement("span");
+      titleLabel.textContent = "Usage & AI Policy";
+      title.append(titleIcon, titleLabel);
+
+      const closeIconBtn = document.createElement("button");
+      closeIconBtn.type = "button";
+      closeIconBtn.className = "blog-policy-dialog-close";
+      closeIconBtn.setAttribute("aria-label", "Close usage policy");
+      const closeIcon = document.createElement("i");
+      closeIcon.className = "bi bi-x-lg";
+      closeIcon.setAttribute("aria-hidden", "true");
+      closeIconBtn.append(closeIcon);
+
+      header.append(title, closeIconBtn);
+
+      const body = document.createElement("div");
+      body.className = "blog-policy-dialog-body";
+      const aiHeading = document.createElement("h3");
+      aiHeading.textContent = "AI Usage Policy";
+      const aiCopy = document.createElement("p");
+      aiCopy.textContent = AI_USAGE_POLICY_TEXT;
+      const disclaimerHeading = document.createElement("h3");
+      disclaimerHeading.textContent = "Disclaimer";
+      const disclaimerCopy = document.createElement("p");
+      disclaimerCopy.textContent = DISCLAIMER_TEXT;
+      body.append(aiHeading, aiCopy, disclaimerHeading, disclaimerCopy);
+
+      const modalFooter = document.createElement("div");
+      modalFooter.className = "blog-policy-dialog-footer";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "btn btn-sm btn-outline-secondary";
+      closeBtn.textContent = "Close";
+      modalFooter.append(closeBtn);
+
+      dialog.append(header, body, modalFooter);
+      document.body.append(dialog);
+
+      const closeDialog = () => {
+        if (typeof dialog.close === "function") {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      };
+
+      closeIconBtn.addEventListener("click", closeDialog);
+      closeBtn.addEventListener("click", closeDialog);
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeDialog();
+      });
+    }
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "blog-nav-link";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", "blog-policy-dialog");
+    const triggerIcon = document.createElement("i");
+    triggerIcon.className = "bi bi-shield-check";
+    triggerIcon.setAttribute("aria-hidden", "true");
+    const triggerLabel = document.createElement("span");
+    triggerLabel.textContent = "Usage policies";
+    trigger.append(triggerIcon, triggerLabel);
+
+    trigger.addEventListener("click", () => {
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+    });
+
+    const portfolioLink = navLinks.querySelector('a[href$="index.html"]:last-child');
+    if (portfolioLink) {
+      navLinks.insertBefore(trigger, portfolioLink);
+    } else {
+      navLinks.append(trigger);
+    }
   }
 
   async function initialize() {
@@ -302,6 +402,7 @@
     renderTableOfContents();
     setupShareButton();
     setupBackToTopButton();
+    setupNavPolicyDialog();
     renderFooter();
 
     try {

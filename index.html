@@ -572,9 +572,11 @@
         border-radius: 999px;
         background: #fff;
         color: #536271;
+        font-family: inherit;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
+        cursor: pointer;
         transition: border-color 0.2s ease, background-color 0.2s ease,
           color 0.2s ease, transform 0.2s ease;
       }
@@ -2864,16 +2866,28 @@
                 engineering work.
               </p>
             </div>
-            <a
-              class="blog-article-count"
-              href="blog/index.html"
-              aria-label="View all published articles"
-            >
-              <i class="bi bi-journal-richtext" aria-hidden="true"></i>
-              <span data-published-article-count>—</span>
-              <span>published articles</span>
-              <i class="bi bi-arrow-up-right blog-article-count-arrow" aria-hidden="true"></i>
-            </a>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button
+                type="button"
+                class="blog-article-count"
+                data-bs-toggle="modal"
+                data-bs-target="#blogPolicyModal"
+                aria-haspopup="dialog"
+              >
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>Usage policies</span>
+              </button>
+              <a
+                class="blog-article-count"
+                href="blog/index.html"
+                aria-label="View all published articles"
+              >
+                <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+                <span data-published-article-count>—</span>
+                <span>published articles</span>
+                <i class="bi bi-arrow-up-right blog-article-count-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -3427,6 +3441,60 @@
           </div>
           <div class="modal-body" id="projectModalBody">
             <!-- content injected -->
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Usage Policy Modal -->
+    <div
+      class="modal fade"
+      id="blogPolicyModal"
+      tabindex="-1"
+      aria-labelledby="blogPolicyModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="blogPolicyModalLabel">
+              <i class="bi bi-shield-check me-2 text-primary" aria-hidden="true"></i>Usage &amp; AI Policy
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <h6 class="fw-semibold mb-2">AI Usage Policy</h6>
+            <p class="text-muted small mb-3">
+              Every article starts from my own ideas, engineering questions, and
+              concepts I want to explore and document. I use AI tools as a
+              writing and editorial partner to structure, draft, and refine much
+              of the written content, as well as to generate cover thumbnails
+              and illustrations. While the core perspective and intent are mine,
+              AI-assisted text and visuals may contain inaccuracies&mdash;please
+              verify critical technical or business details independently.
+            </p>
+            <h6 class="fw-semibold mb-2">Disclaimer</h6>
+            <p class="text-muted small mb-0">
+              The views expressed are my own and do not represent any employer
+              or other organization. Content is shared for informational
+              purposes, not professional or legal advice; some material may be
+              AI-assisted and may contain errors. No harm or disparagement
+              toward any person or organization is intended.
+            </p>
           </div>
           <div class="modal-footer">
             <button

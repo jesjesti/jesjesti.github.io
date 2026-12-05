@@ -400,7 +400,39 @@
     applyFilters();
   }
 
+  function setupPolicyDialog() {
+    const dialog = document.getElementById("blog-policy-dialog");
+    if (!dialog) return;
+
+    document.querySelectorAll("[data-policy-open]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      });
+    });
+
+    dialog.querySelectorAll("[data-policy-close]").forEach((closer) => {
+      closer.addEventListener("click", () => {
+        if (typeof dialog.close === "function") {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      });
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog && typeof dialog.close === "function") {
+        dialog.close();
+      }
+    });
+  }
+
   async function initialize() {
+    setupPolicyDialog();
     const githubProjectCount = document.querySelector(
       "[data-github-project-count]"
     );
