@@ -449,6 +449,9 @@
         background: #f7f9fb;
         font-size: 12px;
       }
+      .favorite-reads-section .section-title {
+        padding-bottom: 24px;
+      }
       .favorite-read-card {
         display: flex;
         flex-direction: column;
@@ -3387,25 +3390,15 @@
 
 
       <!-- Favorite Reads Section -->
-      <section id="favorite-reads" class="portfolio section">
+      <section id="favorite-reads" class="portfolio section favorite-reads-section">
         <div class="container section-title" data-aos="fade-up">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div>
-              <h2>Favorite Reads</h2>
-              <p>
-                A few books that have shaped how I think about people, science, and
-                the world around us.
-              </p>
-            </div>
-            <div
-              class="projects-range-badge"
-              id="books-range-badge"
-              aria-live="polite"
-            >
-              <i class="bi bi-book" aria-hidden="true"></i>
-              <strong id="books-range-text">1–4 of 16</strong>
-            </div>
-          </div>
+          <h2>Favorite Reads</h2>
+          <p>
+            A few books I have personally read and handpicked along the
+            way&mdash;titles that stuck with me and shaped how I think about
+            people, science, and the world around us, shared here in case any of
+            them resonate with you too.
+          </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div
@@ -4172,7 +4165,6 @@
           prevId: "books-prev",
           nextId: "books-next",
           paginationId: "books-pagination",
-          rangeTextId: "books-range-text",
           itemLabel: "favorite books",
           breakpoints: {
             768: {
