@@ -266,12 +266,29 @@
     backLink.append(backIcon, backLabel);
     footerRow.append(copyright, backLink);
 
+    const footerNotes = document.createElement("div");
+    footerNotes.className = "blog-footer-notes";
+
+    const aiPolicy = document.createElement("p");
+    aiPolicy.className = "blog-ai-policy";
+    const aiPolicyLabel = document.createElement("strong");
+    aiPolicyLabel.textContent = "AI Usage Policy: ";
+    aiPolicy.append(
+      aiPolicyLabel,
+      "Every article starts from my own ideas, engineering questions, and concepts I want to explore and document. I use AI tools as a writing and editorial partner to structure, draft, and refine much of the written content, as well as to generate cover thumbnails and illustrations. While the core perspective and intent are mine, AI-assisted text and visuals may contain inaccuracies—please verify critical technical or business details independently."
+    );
+
     const disclaimer = document.createElement("p");
     disclaimer.className = "blog-disclaimer";
-    disclaimer.textContent =
-      "The views expressed are my own and do not represent any employer or other organization. Content is shared for informational purposes, not professional or legal advice; some material may be AI-assisted and may contain errors. No harm or disparagement toward any person or organization is intended.";
+    const disclaimerLabel = document.createElement("strong");
+    disclaimerLabel.textContent = "Disclaimer: ";
+    disclaimer.append(
+      disclaimerLabel,
+      "The views expressed are my own and do not represent any employer or other organization. Content is shared for informational purposes, not professional or legal advice; some material may be AI-assisted and may contain errors. No harm or disparagement toward any person or organization is intended."
+    );
 
-    container.append(footerRow, disclaimer);
+    footerNotes.append(aiPolicy, disclaimer);
+    container.append(footerRow, footerNotes);
     footer.replaceChildren(container);
   }
 

@@ -111,12 +111,27 @@
   font-size: 14px;
 }
 
+.blog-footer-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--blog-line);
+}
+
+.blog-ai-policy,
 .blog-disclaimer {
   width: 100%;
-  margin: 18px 0 0;
+  margin: 0;
   color: var(--blog-muted);
   font-size: 12px;
   line-height: 1.65;
+}
+
+.blog-ai-policy strong,
+.blog-disclaimer strong {
+  color: #445565;
+  font-weight: 600;
 }
 
 .blog-footer-link {
