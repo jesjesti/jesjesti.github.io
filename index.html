@@ -194,8 +194,10 @@
         outline-offset: 3px;
       }
       .expertise-card {
+        display: flex;
+        flex-direction: column;
         height: 100%;
-        padding: 26px;
+        padding: 18px 20px;
         border: 1px solid #e3eaf0;
         border-radius: 12px;
         background: #fff;
@@ -210,31 +212,57 @@
       .expertise-card-heading {
         display: flex;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 16px;
+        gap: 12px;
+        margin-bottom: 10px;
       }
       .expertise-card-icon {
         display: inline-grid;
-        width: 44px;
-        height: 44px;
-        flex: 0 0 44px;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
         place-items: center;
-        border-radius: 11px;
+        border-radius: 10px;
         background: #eaf6fb;
         color: #0c78a7;
-        font-size: 20px;
+        font-size: 18px;
       }
       .expertise-card-title {
         margin: 0;
         color: #17212b;
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 600;
       }
-      .expertise-card p {
-        margin: 0;
+      .expertise-card-summary {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 0 0 12px;
         color: #536271;
-        font-size: 15px;
-        line-height: 1.65;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .expertise-extra {
+        display: none;
+      }
+      .expertise-card .view-expertise {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--accent-color);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .expertise-card .view-expertise:hover {
+        color: #0056b3;
+        text-decoration: underline;
+      }
+      .expertise-card .view-expertise:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 3px;
       }
       .hero-cosmos {
         position: absolute;
@@ -2178,7 +2206,7 @@
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center g-4">
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center g-3">
             <div class="col">
               <article class="expertise-card">
                 <div class="expertise-card-heading">
@@ -2187,12 +2215,26 @@
                   </span>
                   <h3 class="expertise-card-title">Pharmaceutical</h3>
                 </div>
-                <p>
-                  End-to-end AI and enterprise solutions supporting
-                  pharmaceutical manufacturing units, translating operational
-                  challenges into reliable, compliant, and scalable digital
-                  workflows.
+                <p class="expertise-card-summary">
+                  AI &amp; digital workflows for pharma manufacturing.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    End-to-end AI and enterprise solutions supporting
+                    pharmaceutical manufacturing units, translating operational
+                    challenges into reliable, compliant, and scalable digital
+                    workflows.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2203,11 +2245,25 @@
                   </span>
                   <h3 class="expertise-card-title">Healthcare</h3>
                 </div>
-                <p>
-                  Healthcare platforms including EHR, telemedicine, and patient
-                  management, with emphasis on privacy, access control, audit
-                  trails, and reliable clinical workflows.
+                <p class="expertise-card-summary">
+                  EHR, telemedicine &amp; secure clinical workflows.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Healthcare platforms including EHR, telemedicine, and
+                    patient management, with emphasis on privacy, access
+                    control, audit trails, and reliable clinical workflows.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2218,11 +2274,25 @@
                   </span>
                   <h3 class="expertise-card-title">E-commerce</h3>
                 </div>
-                <p>
-                  Commerce and marketplace capabilities spanning product
-                  discovery, secure payments, catalogues, inventory, vendor
-                  portals, and order management.
+                <p class="expertise-card-summary">
+                  Marketplaces, product discovery, payments &amp; orders.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Commerce and marketplace capabilities spanning product
+                    discovery, secure payments, catalogues, inventory, vendor
+                    portals, and order management.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2233,11 +2303,25 @@
                   </span>
                   <h3 class="expertise-card-title">Retail &amp; POS</h3>
                 </div>
-                <p>
-                  Retail systems for billing, inventory, tax, reconciliation,
-                  and accounting, including offline-first workflows and
-                  integrations with payment and store hardware.
+                <p class="expertise-card-summary">
+                  Offline-first billing, inventory &amp; store hardware.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Retail systems for billing, inventory, tax, reconciliation,
+                    and accounting, including offline-first workflows and
+                    integrations with payment and store hardware.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2248,12 +2332,26 @@
                   </span>
                   <h3 class="expertise-card-title">Artificial Intelligence</h3>
                 </div>
-                <p>
-                  Generative and agentic AI solutions that transform enterprise
-                  data and documents into actionable insights through
-                  conversational interfaces, workflow automation, and decision
-                  support.
+                <p class="expertise-card-summary">
+                  Generative &amp; agentic AI for enterprise insights.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Generative and agentic AI solutions that transform
+                    enterprise data and documents into actionable insights
+                    through conversational interfaces, workflow automation, and
+                    decision support.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2264,11 +2362,25 @@
                   </span>
                   <h3 class="expertise-card-title">Edge Computing</h3>
                 </div>
-                <p>
-                  Edge and embedded solutions for local processing, real-time
-                  sensor analytics, secure connectivity, and dependable
-                  operation in constrained or offline environments.
+                <p class="expertise-card-summary">
+                  Local processing &amp; reliable offline edge systems.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Edge and embedded solutions for local processing, real-time
+                    sensor analytics, secure connectivity, and dependable
+                    operation in constrained or offline environments.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2279,11 +2391,25 @@
                   </span>
                   <h3 class="expertise-card-title">Robotics &amp; IoT</h3>
                 </div>
-                <p>
-                  Connected devices, autonomous hardware prototypes, and
-                  real-time telemetry systems bridging physical sensors,
-                  actuators, and interactive control interfaces.
+                <p class="expertise-card-summary">
+                  Connected devices, telemetry &amp; hardware prototypes.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Connected devices, autonomous hardware prototypes, and
+                    real-time telemetry systems bridging physical sensors,
+                    actuators, and interactive control interfaces.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2294,12 +2420,26 @@
                   </span>
                   <h3 class="expertise-card-title">Financial Services</h3>
                 </div>
-                <p>
-                  Secure, high-availability financial workflows including
-                  onboarding, digital payments, loan processing, and
-                  transaction management, built with strong controls and
-                  resilient service integrations.
+                <p class="expertise-card-summary">
+                  High-availability payments, lending &amp; onboarding.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Secure, high-availability financial workflows including
+                    onboarding, digital payments, loan processing, and
+                    transaction management, built with strong controls and
+                    resilient service integrations.
+                  </p>
+                </div>
               </article>
             </div>
             <div class="col">
@@ -2310,12 +2450,26 @@
                   </span>
                   <h3 class="expertise-card-title">Cloud Infrastructure</h3>
                 </div>
-                <p>
-                  Designing and operating scalable, resilient cloud
-                  environments—primarily on AWS—with strong emphasis on
-                  container orchestration, security, reliability, and automated
-                  delivery.
+                <p class="expertise-card-summary">
+                  Scalable AWS, Kubernetes &amp; automated CI/CD.
                 </p>
+                <button
+                  class="view-expertise"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View more
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="expertise-extra">
+                  <p>
+                    Designing and operating scalable, resilient cloud
+                    environments—primarily on AWS—with strong emphasis on
+                    container orchestration, security, reliability, and
+                    automated delivery.
+                  </p>
+                </div>
               </article>
             </div>
           </div>
@@ -4178,6 +4332,23 @@
               spaceBetween: 16,
             },
           },
+        });
+
+        document.querySelectorAll(".view-expertise").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = btn.closest(".expertise-card");
+            const title =
+              card.querySelector(".expertise-card-title")?.innerText || "";
+            const extra =
+              card.querySelector(".expertise-extra")?.innerHTML || "";
+
+            document.getElementById("projectModalTitle").innerText = title;
+            document.getElementById("projectModalBody").innerHTML = extra;
+
+            const modalEl = document.getElementById("projectDetailModal");
+            const bsModal = new bootstrap.Modal(modalEl);
+            bsModal.show();
+          });
         });
 
         document.querySelectorAll(".view-project").forEach((btn) => {
