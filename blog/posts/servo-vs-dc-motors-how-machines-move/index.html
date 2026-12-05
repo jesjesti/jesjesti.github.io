@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servo vs DC Motors: How Do Machines Know Exactly Where to Move? | Jestin T Wilson</title>
+    <meta
+      name="description"
+      content="A practical engineering guide to servo motors vs DC motors—covering internal feedback, PWM vs pulse-width positioning, L298N drivers, MG996R, SG90, 100 RPM BO geared motors, and MPU6050 balancing lessons."
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://jesjesti.github.io/blog/posts/servo-vs-dc-motors-how-machines-move/"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Jestin T Wilson" />
+    <meta
+      property="og:title"
+      content="Servo vs DC Motors: How Do Machines Know Exactly Where to Move?"
+    />
+    <meta
+      property="og:description"
+      content="How do machines know where to stop—while others just keep spinning? Exploring positional servos, geared DC motors, PWM signals, L298N drivers, and real hardware experiments."
+    />
+    <meta
+      property="og:url"
+      content="https://jesjesti.github.io/blog/posts/servo-vs-dc-motors-how-machines-move/"
+    />
+    <meta
+      property="og:image"
+      content="https://jesjesti.github.io/blog/posts/servo-vs-dc-motors-how-machines-move/title-card.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@_jestin_wilson" />
+    <meta
+      name="twitter:title"
+      content="Servo vs DC Motors: How Do Machines Know Exactly Where to Move?"
+    />
+    <meta
+      name="twitter:description"
+      content="How do machines know where to stop—while others just keep spinning? Exploring positional servos, geared DC motors, PWM signals, L298N drivers, and real hardware experiments."
+    />
+    <meta
+      name="twitter:image"
+      content="https://jesjesti.github.io/blog/posts/servo-vs-dc-motors-how-machines-move/title-card.jpg"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-GQB506EJ1N"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-GQB506EJ1N");
+    </script>
+    <link href="../../../assets/img/custom/favicon.png" rel="icon" />
+    <link
+      href="../../../assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../../../assets/css/blog.css" rel="stylesheet" />
+    <script id="blog-metadata" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Servo vs DC Motors: How Do Machines Know Exactly Where to Move?",
+        "description": "How do some motors stop cleanly at 45 degrees while others spin endlessly? A hands-on engineering breakdown of servo vs DC motors, PWM control, L298N drivers, MG996R, SG90, BO geared motors, and closed-loop feedback.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {
+          "@type": "Person",
+          "name": "Jestin T Wilson"
+        },
+        "keywords": ["Robotics", "Motor Control", "Embedded Systems", "PWM"],
+        "image": "title-card.jpg",
+        "imageAlt": "Minimalist dark technical illustration comparing a continuous-rotation DC motor, a microcontroller PWM stage, and a closed-loop positional servo horn sweeping an angular arc",
+        "readingTime": 14,
+        "section": "Robotics & Control",
+        "featured": false,
+        "published": true
+      }
+    </script>
+  </head>
+  <body class="blog-post-page">
+    <header class="blog-site-nav">
+      <nav class="container blog-nav-inner" aria-label="Main navigation">
+        <a class="blog-brand" href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>Blog &amp; Notes
+        </a>
+        <div class="blog-nav-links">
+          <a class="blog-nav-link" href="../../index.html">
+            <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+            <span>All articles</span>
+          </a>
+          <a class="blog-nav-link" href="../../../index.html">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <span>Portfolio</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="blog-post-layout">
+      <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span>Blog &amp; Notes</span>
+        </a>
+        <i
+          class="bi bi-chevron-right breadcrumb-separator"
+          aria-hidden="true"
+        ></i>
+        <span class="breadcrumb-current" aria-current="page">Article</span>
+      </nav>
+
+      <article>
+        <header class="blog-post-header" id="blog-post-header"></header>
+        <div class="blog-post-columns">
+          <div class="blog-post-content" id="blog-article-content">
+            <h2>1. How do machines know exactly where to move?</h2>
+            <p>
+              Watch two simple bench robots side by side. On the left, a
+              two-wheeled rover rolls across a desk—its wheels spinning smoothly
+              for as long as power flows. On the right, a small robotic arm
+              swings to exactly 45&deg;, stops cleanly without drifting, and
+              pushes back if you gently nudge it out of place.
+            </p>
+            <p>
+              If you crack open both machines, you will find a surprising
+              secret: inside each one, an ordinary spinning electric motor is
+              doing the physical work. So why does one motor spin endlessly
+              with no idea where its shaft is pointing, while the other seems
+              to <em>know</em> its exact angle?
+            </p>
+            <p>
+              That question pulled me down a hands-on rabbit hole with microcontrollers,
+              breadboards, external power supplies, and a desk full of actuators.
+              Over a series of electronics and robotics experiments, I worked
+              with <strong>MG996R</strong> and <strong>SG90</strong> servo
+              motors, <strong>100 RPM dual-shaft BO geared DC motors</strong>
+              mounted on <strong>65mm wheels</strong>, an
+              <strong>L298N</strong> motor driver module, an
+              <strong>Arduino UNO R4 WiFi</strong>, and
+              <strong>ESP32-based development boards</strong>. Along the way, I
+              explored speed and direction control, servo positioning, and even
+              used DC motors alongside an <strong>MPU6050</strong> motion
+              sensor in a self-balancing robot prototype.
+            </p>
+            <p>
+              What I discovered is that the real difference between these motors
+              is not just mechanical hardware—it is <strong>where the feedback
+              loop lives</strong>, how signals encode intent, and what kind of
+              motion problem you are actually trying to solve.
+            </p>
+
+            <h2>2. Understanding the two types of motors</h2>
+            <p>
+              At the highest level, conventional DC motors and positional servo
+              motors answer two fundamentally different engineering requests:
+            </p>
+            <ul>
+              <li>
+                <strong>A conventional DC motor asks: "How fast and which way?"</strong>
+                Apply voltage across its two terminals and the shaft rotates
+                continuously. Increase voltage and it spins faster; flip the
+                polarity and it spins backward. Left on its own, it has zero
+                awareness of whether the shaft has rotated 30&deg; or 30,000&deg;.
+              </li>
+              <li>
+                <strong>A positional servo motor asks: "What angle should I hold?"</strong>
+                Send it a position command and the motor actively rotates toward
+                that target angle—say, 90&deg;—and stops there, continuously
+                correcting itself if an external load tries to twist it away.
+              </li>
+            </ul>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4 fst-italic text-secondary">
+              <strong>Important nuance: Positional servos vs. continuous-rotation servos.</strong>
+              Not every box labeled "servo" stops at an angle. Standard
+              positional servos (like the SG90 and MG996R) travel within a
+              bounded arc, typically 0&deg; to 180&deg;. A
+              <em>continuous-rotation (360&deg;) servo</em> removes the internal
+              physical hard stops and decouples the position potentiometer from
+              the output shaft. In that modified design, the same servo pulse
+              interface no longer commands an angle—it commands continuous speed
+              and direction around a neutral stop point, behaving functionally
+              like a geared DC speed actuator without position awareness.
+            </blockquote>
+
+            <h3>Speed, torque, and angular position are not the same thing</h3>
+            <p>
+              Early in motor experiments, it is easy to blur three distinct
+              physical quantities together:
+            </p>
+            <ul>
+              <li>
+                <strong>Angular position (&theta;):</strong> <em>Where</em> the
+                output shaft is pointing right now, measured in degrees or
+                radians relative to a reference zero.
+              </li>
+              <li>
+                <strong>Angular speed (&omega; or RPM):</strong> <em>How fast</em>
+                the angle is changing over time.
+              </li>
+              <li>
+                <strong>Torque (&tau;):</strong> <em>How hard</em> the shaft can
+                twist against resistance (commonly spec'd in
+                <code>kg&middot;cm</code> on hobby parts or
+                <code>N&middot;m</code> in physics).
+              </li>
+            </ul>
+            <p>
+              Every geared motor—servo or DC—relies on a gearbox to trade excess
+              speed for usable torque. A tiny DC core inside a hobby enclosure
+              might spin at thousands of RPM with barely enough torque to resist
+              a fingertip. Pass that rotation through a reduction gear train, and
+              output speed drops dramatically while twisting torque multiplies.
+            </p>
+
+            <h2>3. What happens inside a servo motor?</h2>
+            <p>
+              If you ever open a standard hobby positional servo like an SG90 or
+              MG996R, you quickly realize a servo is not a single magic motor—it
+              is an integrated <strong>mechatronic system</strong> packed into
+              one plastic shell. Four subsystems work together inside:
+            </p>
+            <ol>
+              <li>
+                <strong>An internal DC motor:</strong> A small, high-speed
+                brushed DC motor provides the raw rotational power.
+              </li>
+              <li>
+                <strong>A reduction gear train:</strong> A stack of gears steps
+                down the high-RPM motor output into slower, high-torque motion
+                at the external spline shaft.
+              </li>
+              <li>
+                <strong>A potentiometer (position sensor):</strong> Mechanically
+                coupled directly to the final output shaft, this variable
+                resistor acts as a voltage divider. As the servo horn turns from
+                0&deg; to 180&deg;, the potentiometer's wiper voltage changes
+                proportionally.
+              </li>
+              <li>
+                <strong>An internal control circuit:</strong> A small PCB
+                decodes the incoming control pulse into a target voltage,
+                compares it against the potentiometer's live feedback voltage,
+                and drives an internal H-bridge to spin the DC motor clockwise
+                or counterclockwise until the difference shrinks to zero.
+              </li>
+            </ol>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 280"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Internal anatomy of a positional servo motor showing control signal entering a control IC, driving an internal DC motor and gear train coupled to an output shaft and feedback potentiometer"
+              >
+                <defs>
+                  <marker id="srvBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="srvDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#34495a" />
+                  </marker>
+                  <marker id="srvTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#0c78a7" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="280" rx="12" fill="#f8fbfd" />
+                <rect x="210" y="22" width="625" height="236" rx="12" fill="#ffffff" stroke="#d5e0e8" stroke-dasharray="6 4" stroke-width="1.5" />
+                <text x="522" y="44" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#647381">INSIDE THE SERVO HOUSING</text>
+
+                <!-- MCU Signal -->
+                <rect x="20" y="72" width="150" height="62" rx="8" fill="#eaf6fb" stroke="#149ddd" stroke-width="1.8" />
+                <text x="95" y="99" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">Target Pulse</text>
+                <text x="95" y="118" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#176786">50 Hz (1–2 ms)</text>
+
+                <line x1="170" y1="103" x2="226" y2="103" stroke="#149ddd" stroke-width="2" marker-end="url(#srvBlue)" />
+
+                <!-- Control PCB -->
+                <rect x="230" y="68" width="160" height="70" rx="8" fill="#fff" stroke="#17212b" stroke-width="1.8" />
+                <text x="310" y="97" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">Control Circuit</text>
+                <text x="310" y="117" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Comparator + H-Bridge</text>
+
+                <line x1="390" y1="103" x2="432" y2="103" stroke="#34495a" stroke-width="2" marker-end="url(#srvDark)" />
+
+                <!-- Internal DC Motor -->
+                <rect x="436" y="72" width="124" height="62" rx="8" fill="#fff" stroke="#34495a" stroke-width="1.8" />
+                <text x="498" y="99" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">DC Motor</text>
+                <text x="498" y="118" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">High RPM, Low &tau;</text>
+
+                <line x1="560" y1="103" x2="596" y2="103" stroke="#34495a" stroke-width="2" marker-end="url(#srvDark)" />
+
+                <!-- Gear Train -->
+                <rect x="600" y="72" width="108" height="62" rx="8" fill="#fff" stroke="#34495a" stroke-width="1.8" />
+                <text x="654" y="99" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">Gear Train</text>
+                <text x="654" y="118" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Multiplies Torque</text>
+
+                <line x1="708" y1="103" x2="736" y2="103" stroke="#34495a" stroke-width="2" marker-end="url(#srvDark)" />
+
+                <!-- Output Shaft -->
+                <rect x="740" y="68" width="80" height="70" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" />
+                <text x="780" y="97" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Output</text>
+                <text x="780" y="116" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#9fd6f0">Horn (&theta;)</text>
+
+                <!-- Mechanical Coupling to Potentiometer -->
+                <path d="M 780 138 L 780 202 L 610 202" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#srvTeal)" />
+                <text x="705" y="194" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0c78a7">Mechanical link</text>
+
+                <!-- Potentiometer -->
+                <rect x="436" y="172" width="170" height="60" rx="8" fill="#eaf6fb" stroke="#0c78a7" stroke-width="1.8" />
+                <text x="521" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">Potentiometer</text>
+                <text x="521" y="217" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#176786">Voltage &prop; Angle &theta;</text>
+
+                <!-- Feedback return -->
+                <path d="M 436 202 L 310 202 L 310 142" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#srvTeal)" />
+                <text x="372" y="220" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0c78a7">Actual angle feedback</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                A positional servo closes its own position loop internally: an embedded potentiometer continuously reports the output shaft's angle back to the servo's comparator circuit.
+              </figcaption>
+            </figure>
+
+            <p>
+              That internal feedback loop is why a servo feels "smart." You never
+              have to tell an SG90 or MG996R which direction to spin or when to
+              cut power. If the horn is sitting at 20&deg; and you command
+              130&deg;, the control IC notices the voltage discrepancy, spins the
+              internal motor forward until the potentiometer reads 130&deg;, and
+              halts. If an external weight tries to push the horn back toward
+              120&deg;, the circuit immediately detects the error and applies
+              restoring torque.
+            </p>
+
+            <h2>4. What happens inside a DC motor?</h2>
+            <p>
+              A standard brushed DC motor—like the core inside a 100 RPM BO
+              geared motor—is wonderfully direct by comparison. No control PCB,
+              no comparator, and no potentiometer sit inside it. Everything
+              comes down to electromagnetism.
+            </p>
+            <p>
+              Inside the metal can, stationary permanent magnets (the
+              <strong>stator</strong>) create a fixed magnetic field. Inside that
+              field sits a spinning coil assembly (the <strong>rotor</strong> or
+              <strong>armature</strong>) connected to a segmented copper ring
+              called a <strong>commutator</strong>, fed by spring-loaded
+              <strong>brushes</strong>. When current flows through the armature
+              windings, the magnetic field exerts a Lorentz force on the
+              current-carrying wires, producing rotational torque.
+            </p>
+            <p>
+              Why doesn't the rotor just turn half a revolution and lock into
+              alignment with the magnets? Because every half-turn, the split-ring
+              commutator swaps which side of the coil connects to positive and
+              negative power. That timely polarity flip reverses current inside
+              the coil right as it passes the neutral point, keeping torque
+              pushing continuously in the same direction for as long as voltage
+              is applied.
+            </p>
+            <ul>
+              <li>
+                <strong>Controlling speed:</strong> Raising the average voltage
+                across the motor pushes more current through the coils (for a
+                given load), spinning the rotor faster. Lowering voltage slows it
+                down until friction stops it.
+              </li>
+              <li>
+                <strong>Controlling direction:</strong> Swapping the positive
+                and negative wires reverses current through the armature,
+                reversing the magnetic force and spinning the shaft the opposite
+                way.
+              </li>
+            </ul>
+            <p>
+              In hobby robotics, raw DC motors spin far too fast and with too
+              little torque to move a robot directly. That is why the familiar
+              yellow <strong>100 RPM dual-shaft BO geared DC motors</strong>
+              pair a small DC can with an inline plastic reduction gearbox—turning
+              thousands of internal RPM into roughly 100 RPM at the output shaft
+              with enough torque to turn <strong>65mm wheels</strong> across a
+              floor.
+            </p>
+
+            <h2>5. Understanding feedback: Open-loop vs. closed-loop control</h2>
+            <p>
+              The cleanest way to understand why machines behave differently is to
+              trace the information path. Does the controller verify the physical
+              result of its command, or does it just fire and hope?
+            </p>
+
+            <h3>Open-loop DC motor control</h3>
+            <p>
+              When you wire a BO geared DC motor through an L298N driver to an
+              Arduino or ESP32 and command "60% speed forward," that is
+              <strong>open-loop control</strong>. The microcontroller outputs a
+              signal and assumes the wheel obeys. It has no idea whether the
+              wheel is spinning freely in mid-air, bogging down on thick carpet,
+              stalling against a wall, or slowing down because a battery pack
+              dropped from 8.0 V to 6.8 V. Two "identical" BO motors commanded
+              with the exact same PWM value often drift to one side because
+              gearbox friction and brush tolerances differ slightly between
+              units.
+            </p>
+
+            <h3>Closed-loop control inside a servo</h3>
+            <p>
+              A positional servo is inherently <strong>closed-loop</strong> at the
+              actuator level. Its potentiometer continuously measures shaft
+              angle and feeds that measurement back to the internal control IC.
+              Notice one subtle engineering detail, though: on standard 3-wire
+              hobby servos (<code>VCC</code>, <code>GND</code>,
+              <code>Signal</code>), the loop closes <em>inside</em> the servo,
+              not inside your Arduino or ESP32. Your microcontroller sends a
+              target angle and trusts the servo to reach it—it cannot read the
+              potentiometer back unless you use specialized smart servos or tap
+              the internal wiper wire yourself.
+            </p>
+
+            <h3>Closing the loop around DC motors at the system level</h3>
+            <p>
+              Just because a bare DC motor has no internal position sensor does
+              not mean a DC-motor machine has to stay open-loop. In my
+              <strong>self-balancing robot prototype</strong>, the actuators are
+              continuous DC motors, yet the robot as a whole operates in a tight
+              <strong>closed-loop feedback system</strong>. An
+              <strong>MPU6050</strong> inertial measurement unit measures the
+              chassis tilt angle and angular velocity; the microcontroller
+              compares that live tilt against upright (0&deg;) and calculates a
+              corrective motor command to drive the wheels back underneath the
+              center of mass.
+            </p>
+            <p>
+              If you also want to track exact wheel rotation or distance
+              traveled, you add external <strong>quadrature encoders</strong>—and
+              that is actually why <em>dual-shaft</em> BO motors exist: one shaft
+              drives the wheel, while the opposite shaft protruding from the
+              gearbox provides a convenient spot to mount an optical encoder
+              slotted wheel.
+            </p>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 330"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Comparison of open-loop DC motor control versus closed-loop system control using an MPU6050 IMU sensor"
+              >
+                <defs>
+                  <marker id="loopBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="loopDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#34495a" />
+                  </marker>
+                  <marker id="loopTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#0c78a7" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="330" rx="12" fill="#f8fbfd" />
+
+                <!-- Row 1: Open-Loop -->
+                <text x="24" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">A. Open-Loop DC Motor Control (No Feedback)</text>
+                <rect x="24" y="48" width="165" height="54" rx="8" fill="#eaf6fb" stroke="#149ddd" stroke-width="1.6" />
+                <text x="106" y="72" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">Microcontroller</text>
+                <text x="106" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#176786">Fixed PWM Command</text>
+
+                <line x1="189" y1="75" x2="255" y2="75" stroke="#34495a" stroke-width="2" marker-end="url(#loopDark)" />
+
+                <rect x="259" y="48" width="170" height="54" rx="8" fill="#fff" stroke="#34495a" stroke-width="1.6" />
+                <text x="344" y="72" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">L298N Driver</text>
+                <text x="344" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Switches Battery Power</text>
+
+                <line x1="429" y1="75" x2="495" y2="75" stroke="#34495a" stroke-width="2" marker-end="url(#loopDark)" />
+
+                <rect x="499" y="48" width="175" height="54" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.6" />
+                <text x="586" y="72" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">BO Geared Motor</text>
+                <text x="586" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fd6f0">Speed Varies with Load</text>
+
+                <text x="760" y="71" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#8a2525">No measurement</text>
+                <text x="760" y="88" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">returned to MCU</text>
+
+                <!-- Divider -->
+                <line x1="24" y1="126" x2="836" y2="126" stroke="#d5e0e8" stroke-width="1" />
+
+                <!-- Row 2: Closed-Loop System -->
+                <text x="24" y="156" font-family="sans-serif" font-size="13" font-weight="700" fill="#17212b">B. System-Level Closed-Loop Control (DC Motors + MPU6050 Balancing Prototype)</text>
+
+                <rect x="24" y="176" width="125" height="54" rx="8" fill="#eaf6fb" stroke="#149ddd" stroke-width="1.6" />
+                <text x="86" y="200" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">Target Tilt</text>
+                <text x="86" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#176786">(&theta; = 0&deg; Upright)</text>
+
+                <line x1="149" y1="203" x2="185" y2="203" stroke="#149ddd" stroke-width="2" marker-end="url(#loopBlue)" />
+
+                <circle cx="206" cy="203" r="18" fill="#fff" stroke="#149ddd" stroke-width="2" />
+                <text x="206" y="207" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#17212b">e(t)</text>
+
+                <line x1="224" y1="203" x2="262" y2="203" stroke="#149ddd" stroke-width="2" marker-end="url(#loopBlue)" />
+
+                <rect x="266" y="176" width="155" height="54" rx="8" fill="#fff" stroke="#17212b" stroke-width="1.6" />
+                <text x="343" y="200" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">MCU Control Law</text>
+                <text x="343" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Computes PWM + Dir</text>
+
+                <line x1="421" y1="203" x2="462" y2="203" stroke="#34495a" stroke-width="2" marker-end="url(#loopDark)" />
+
+                <rect x="466" y="176" width="145" height="54" rx="8" fill="#fff" stroke="#34495a" stroke-width="1.6" />
+                <text x="538" y="200" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">L298N Driver</text>
+                <text x="538" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Drives Motors</text>
+
+                <line x1="611" y1="203" x2="652" y2="203" stroke="#34495a" stroke-width="2" marker-end="url(#loopDark)" />
+
+                <rect x="656" y="176" width="175" height="54" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.6" />
+                <text x="743" y="200" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Motors &amp; Chassis</text>
+                <text x="743" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fd6f0">65mm Wheels React</text>
+
+                <!-- Feedback Path -->
+                <path d="M 743 230 L 743 284 L 542 284" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#loopTeal)" />
+
+                <rect x="356" y="258" width="182" height="52" rx="8" fill="#eaf6fb" stroke="#0c78a7" stroke-width="1.6" />
+                <text x="447" y="281" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">MPU6050 IMU</text>
+                <text x="447" y="299" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#176786">Measures Live Tilt &theta;</text>
+
+                <path d="M 356 284 L 206 284 L 206 225" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#loopTeal)" />
+                <text x="275" y="302" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0c78a7">Measured feedback</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                DC motors are open-loop on their own, but pairing them with external sensing (such as an MPU6050 IMU or wheel encoders) creates a closed-loop system.
+              </figcaption>
+            </figure>
+
+            <h2>6. How microcontrollers control these motors</h2>
+            <p>
+              Both servo motors and DC motors are controlled using signals
+              often casually called "PWM" (Pulse-Width Modulation) on boards like
+              the <strong>Arduino UNO R4 WiFi</strong> and
+              <strong>ESP32</strong>. That shared acronym causes more confusion
+              for beginners than almost anything else in embedded robotics—because
+              <strong>DC motor PWM and servo control pulses encode completely
+              different information</strong>.
+            </p>
+
+            <h3>PWM motor speed control vs. servo position commands</h3>
+            <ul>
+              <li>
+                <strong>DC motor PWM (duty-cycle power modulation):</strong>
+                When controlling a DC motor through a driver, the microcontroller
+                switches the output pin ON and OFF rapidly—typically hundreds or
+                thousands of times per second (for example, Arduino's standard
+                <code>analogWrite()</code> frequency or configurable kHz
+                frequencies via ESP32's <code>LEDC</code> peripheral). Here,
+                the <em>percentage of time the signal stays HIGH</em> (the duty
+                cycle, from 0% to 100%) determines average voltage delivered to
+                the motor. A 25% duty cycle runs slowly; a 75% duty cycle runs
+                much faster.
+              </li>
+              <li>
+                <strong>Servo PWM (pulse-width position encoding):</strong>
+                A hobby servo expects a fixed low-frequency frame—classically
+                <strong>50 Hz</strong> (one pulse every <strong>20 ms</strong>).
+                The servo ignores duty-cycle power averaging and instead measures
+                the <em>exact duration of the HIGH pulse</em>. Across standard
+                hobby servos, a pulse around <strong>1.0 ms</strong> commands
+                roughly 0&deg;, <strong>1.5 ms</strong> commands center
+                (90&deg;), and <strong>2.0 ms</strong> commands roughly
+                180&deg; (though individual hobby models sometimes use a slightly
+                wider 0.5–2.5 ms range to reach full mechanical travel). Even
+                at 180&deg;, the pulse is only ON for ~10% of the 20 ms frame!
+              </li>
+            </ul>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 300"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Waveform comparison showing DC motor duty-cycle PWM for speed control versus 50 Hz servo pulse-width timing for angle commands"
+              >
+                <rect x="0" y="0" width="860" height="300" rx="12" fill="#f8fbfd" />
+
+                <!-- Left Panel: DC Motor PWM -->
+                <rect x="20" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="220" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">DC Motor Speed Control (Duty Cycle)</text>
+                <text x="220" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Fast switching (hundreds of Hz to kHz) &rarr; Avg. Power</text>
+
+                <!-- 25% Duty -->
+                <text x="36" y="102" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">25% Duty (Slow)</text>
+                <path d="M 36 146 L 36 116 L 61 116 L 61 146 L 136 146 L 136 116 L 161 116 L 161 146 L 236 146 L 236 116 L 261 116 L 261 146 L 336 146 L 336 116 L 361 116 L 361 146 L 400 146" fill="none" stroke="#149ddd" stroke-width="2.4" />
+
+                <!-- 75% Duty -->
+                <text x="36" y="192" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">75% Duty (Fast)</text>
+                <path d="M 36 236 L 36 206 L 111 206 L 111 236 L 136 236 L 136 206 L 211 206 L 211 236 L 236 236 L 236 206 L 311 206 L 311 236 L 336 236 L 336 206 L 400 206" fill="none" stroke="#17212b" stroke-width="2.4" />
+
+                <text x="220" y="264" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Sent to L298N ENA/ENB enable pin</text>
+
+                <!-- Right Panel: Servo Pulse -->
+                <rect x="440" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="640" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Servo Position Control (Pulse Width)</text>
+                <text x="640" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Fixed 50 Hz frame (20 ms period) &rarr; Target Angle</text>
+
+                <!-- 1.0 ms (0 deg) -->
+                <text x="456" y="102" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">~1.0 ms &rarr; ~0&deg;</text>
+                <path d="M 456 134 L 456 112 L 478 112 L 478 134 L 780 134 L 780 112 L 802 112 L 802 134 L 824 134" fill="none" stroke="#149ddd" stroke-width="2.4" />
+
+                <!-- 1.5 ms (90 deg) -->
+                <text x="456" y="164" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">~1.5 ms &rarr; ~90&deg;</text>
+                <path d="M 456 196 L 456 174 L 490 174 L 490 196 L 780 196 L 780 174 L 814 174 L 814 196 L 824 196" fill="none" stroke="#0c78a7" stroke-width="2.4" />
+
+                <!-- 2.0 ms (180 deg) -->
+                <text x="456" y="226" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">~2.0 ms &rarr; ~180&deg;</text>
+                <path d="M 456 258 L 456 236 L 504 236 L 504 258 L 780 258 L 780 236 L 824 236" fill="none" stroke="#17212b" stroke-width="2.4" />
+
+                <!-- 20ms bracket -->
+                <line x1="456" y1="268" x2="780" y2="268" stroke="#647381" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="618" y="274" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#647381">20 ms frame repeat (50 Hz)</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                Both signals toggle HIGH and LOW, yet DC motor PWM modulates average power over time whereas a servo reads the exact millisecond width of each 50 Hz pulse as an angle command.
+              </figcaption>
+            </figure>
+
+            <p>
+              In code, you can see that contrast right away. On an Arduino UNO
+              R4 WiFi, driving a DC motor through an L298N sets direction pins
+              and writes an 8-bit duty cycle, whereas commanding a servo asks a
+              library timer to emit timed millisecond pulses:
+            </p>
+
+            <pre><code class="language-cpp">// 1) Open-loop DC motor speed &amp; direction via L298N (duty-cycle PWM)
+digitalWrite(IN1, HIGH);
+digitalWrite(IN2, LOW);
+analogWrite(ENA, 153);   // ~60% duty cycle (153 / 255) -&gt; controls speed
+
+// 2) Positional servo command (50 Hz pulse-width encoding)
+myServo.write(90);       // Emits ~1.5 ms pulse every 20 ms -&gt; commands 90 deg</code></pre>
+
+            <p>
+              If you plug a servo signal wire into a pin outputting <code>analogWrite(pin, 128)</code>
+              at standard Arduino PWM frequencies (~490 Hz), the servo receives
+              a 1 ms pulse every 2 ms instead of every 20 ms—it will buzz,
+              twitch, overheat, or refuse to track properly. Using dedicated
+              servo timers (such as <code>Servo.h</code> on Arduino or
+              <code>ESP32Servo</code> / 50 Hz LEDC channels on ESP32) keeps the
+              20 ms frame intact.
+            </p>
+
+            <h3>Why DC motors need a motor driver like the L298N</h3>
+            <p>
+              Why can't we just plug a BO geared DC motor straight into two GPIO
+              pins on an Arduino UNO R4 WiFi or ESP32? Three physical realities
+              stop us immediately:
+            </p>
+            <ol>
+              <li>
+                <strong>Current starvation and pin damage:</strong> Microcontroller
+                GPIO pins are designed for logic signals (typically a few
+                milliamps—up to ~8–20 mA safe continuous draw on UNO R4 / ESP32
+                pins). A DC motor pulling hundreds of milliamps while spinning—and
+                well over an amp if stalled—will drop the pin voltage or burn
+                out the microcontroller's output stage.
+              </li>
+              <li>
+                <strong>Inductive back-EMF spikes:</strong> Motor coils are
+                inductors. Every time you switch current off or reverse
+                direction, the collapsing magnetic field generates a sharp
+                reverse voltage spike. Without flyback clamping diodes, that
+                spike punches straight back into the microcontroller.
+              </li>
+              <li>
+                <strong>Direction reversal and power separation:</strong> A
+                single GPIO pin cannot smoothly swap high-current battery
+                polarity across two motor leads. An <strong>H-bridge</strong>
+                (like the dual H-bridge inside an L298N module) arranges four
+                electronic switches around the motor: closing one diagonal pair
+                sends battery current forward; closing the opposite diagonal
+                pair reverses current—all controlled safely by tiny 3.3V/5V logic
+                inputs, with onboard protection diodes.
+              </li>
+            </ol>
+
+            <h3>Motor driver vs. motor controller: What is the difference?</h3>
+            <p>
+              People often use "motor driver" and "motor controller"
+              interchangeably, yet they represent two different layers of a
+              system:
+            </p>
+            <ul>
+              <li>
+                <strong>Motor Driver (e.g., L298N):</strong> Pure power
+                switching muscle. It amplifies low-power microcontroller logic
+                (<code>IN1</code>, <code>IN2</code>, <code>ENA</code>) into
+                high-current motor drive from an external battery or bench
+                supply. It has no intelligence, no feedback pins, and no idea how
+                fast the motor is actually turning.
+              </li>
+              <li>
+                <strong>Motor Controller:</strong> Combines power-switching
+                hardware with feedback sensing and control logic. The tiny PCB
+                inside an SG90 or MG996R is a miniature closed-loop position
+                controller; industrial servo drives and smart robotics controllers
+                read encoders or current sensors to actively regulate velocity,
+                torque, or trajectory on their own.
+              </li>
+            </ul>
+
+            <h2>7. Comparing the motors I have experimented with</h2>
+            <p>
+              Working hands-on with these three actuators side by side makes
+              their personalities unmistakable. Even though all three ultimately
+              spin a tiny brushed DC core through a gearbox, they behave very
+              differently on the bench:
+            </p>
+            <ul>
+              <li>
+                <strong>SG90 Micro Servo:</strong> Featherweight, inexpensive,
+                and great for quick PWM experiments, light sensor pan mounts, or
+                small linkages. Its nylon/plastic gears keep it quiet and light,
+                though pushing it against mechanical resistance quickly reveals
+                its modest torque limit and fragile gear teeth.
+              </li>
+              <li>
+                <strong>MG996R Standard Servo:</strong> A major step up in mass
+                and mechanical authority. Its metal gear train tolerates real
+                loads—making it suited to robotic arm joints or heavy steering
+                mechanisms. The trade-off shows up in power wiring: under heavy
+                load or sudden direction jumps, the MG996R pulls sharp current
+                spikes that easily brown out a microcontroller's onboard 5V
+                regulator if you try to power it from USB or the Arduino 5V pin.
+              </li>
+              <li>
+                <strong>100 RPM Dual-Shaft BO Geared DC Motors (with 65mm wheels):</strong>
+                Built for wheeled locomotion rather than holding static angles.
+                Paired with an L298N driver and 65mm tires, they spin
+                continuously in both directions and cover floor distance cleanly.
+                On the flip side, their plastic gearboxes carry noticeable gear
+                backlash and static friction (deadband), meaning small PWM
+                changes near zero speed don't translate immediately into smooth,
+                crisp wheel motion.
+              </li>
+            </ul>
+
+            <div class="table-responsive my-4">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Parameter</th>
+                    <th>SG90 Micro Servo</th>
+                    <th>MG996R Standard Servo</th>
+                    <th>100 RPM Dual-Shaft BO Geared DC Motor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Motion Type</strong></td>
+                    <td>Positional sweep (~0&deg;–180&deg;)</td>
+                    <td>Positional sweep (~0&deg;–180&deg;)</td>
+                    <td>Continuous 360&deg; rotation</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Built-in Feedback</strong></td>
+                    <td>Yes (internal potentiometer)</td>
+                    <td>Yes (internal potentiometer)</td>
+                    <td>No (requires external sensor like encoder or IMU)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Control Signal</strong></td>
+                    <td>50 Hz pulse-width position signal (3-wire)</td>
+                    <td>50 Hz pulse-width position signal (3-wire)</td>
+                    <td>DC voltage / PWM duty cycle + polarity (2-wire)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Gearbox Construction</strong></td>
+                    <td>Lightweight plastic gears</td>
+                    <td>Metal gears (higher shock tolerance)</td>
+                    <td>Plastic reduction gearbox (noticeable backlash)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Torque &amp; Load Profile</strong></td>
+                    <td>Low torque; light payloads &amp; bench demos</td>
+                    <td>High hobby torque; arm joints, steering, linkages</td>
+                    <td>Moderate torque suited for light wheeled chassis (~65mm wheels)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>External Driver Needed?</strong></td>
+                    <td>No (H-bridge &amp; controller built inside)</td>
+                    <td>No (H-bridge &amp; controller built inside)</td>
+                    <td>Yes (e.g., L298N H-bridge driver module)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Power Behavior</strong></td>
+                    <td>Modest draw; still safer on dedicated 5V rail</td>
+                    <td>High stall/startup spikes; requires external supply</td>
+                    <td>Current spikes on reversal/stall; requires external supply</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Primary Use Case</strong></td>
+                    <td>Micro grippers, light pan-tilt, flaps</td>
+                    <td>Robotic arm joints, heavy steering, actuators</td>
+                    <td>Differential-drive rovers, mobile platforms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>8. Practical applications and choosing the right motor</h2>
+            <p>
+              Once you see the trade-off between continuous motion and closed-loop
+              positioning, real-world machines suddenly make complete architectural
+              sense—often combining both motor types side by side:
+            </p>
+            <ul>
+              <li>
+                <strong>Robotic arms:</strong> A 4-DOF or 6-DOF arm needs each
+                joint to move to repeatable angles and hold payloads against
+                gravity. Positional servos (such as MG996R-class actuators at
+                base/shoulder joints and lighter SG90-class servos near the
+                gripper) are the natural starting point.
+              </li>
+              <li>
+                <strong>Self-balancing robots:</strong> A balancing two-wheeler
+                cannot stop at 180&deg;—its wheels must spin endlessly forward or
+                backward to chase the falling center of mass. Continuous DC
+                motors paired with an MPU6050 IMU (as discussed in my
+                <a href="../beyond-balance-self-stabilizing-robot/index.html">deep dive on self-stabilizing robots</a>)
+                solve that problem, even though BO motors reveal real limits in
+                torque and backlash as balance demands tighten.
+              </li>
+              <li>
+                <strong>RC vehicles:</strong> Most RC cars use <em>both</em>
+                types at once—a high-speed DC (or brushless) motor drives the
+                rear wheels continuously, while a positional servo turns the
+                front steering knuckles to an exact steering angle.
+              </li>
+              <li>
+                <strong>Automation and industrial machines:</strong> Conveyor
+                belts and fluid pumps rely on continuous-rotation motors tuned
+                for steady speed and efficiency, whereas CNC gantries and
+                pick-and-place arms rely on industrial closed-loop servo systems
+                (with high-resolution optical encoders instead of potentiometers)
+                or precision stepper drives.
+              </li>
+            </ul>
+
+            <h3>When other motor types fit better</h3>
+            <p>
+              Neither hobby servos nor plain brushed DC motors are universal
+              answers. Knowing when to step outside both categories saves hours
+              of frustration:
+            </p>
+            <ul>
+              <li>
+                <strong>Stepper motors:</strong> Ideal when you need exact
+                incremental angular steps across unlimited rotations without
+                potentiometer limits—such as 3D printers, CNC routers, and
+                camera sliders. They hold position well at rest, though they are
+                heavier, draw current continuously, and can skip steps if
+                overloaded without feedback.
+              </li>
+              <li>
+                <strong>Brushless DC (BLDC) motors:</strong> Essential when
+                power-to-weight ratio, efficiency, and long brush-free lifespan
+                matter—such as quadcopter propellers, electric vehicles, or
+                silent camera gimbals (when driven with Field-Oriented Control).
+              </li>
+              <li>
+                <strong>DC motors with built-in encoders:</strong> The natural
+                upgrade path beyond basic BO motors when building mobile robots
+                or self-balancing platforms—giving you continuous 360&deg;
+                rotation <em>plus</em> precise velocity and odometry feedback
+                for PID loops.
+              </li>
+            </ul>
+
+            <h2>9. Engineering insights and lessons from experimentation</h2>
+            <p>
+              Textbooks make motor control look like clean diagrams and smooth
+              equations. Wiring physical hardware on a desk with an Arduino UNO
+              R4 WiFi, an ESP32, an L298N, and a handful of servos teaches a set
+              of practical lessons you only respect once you run into them:
+            </p>
+            <ol>
+              <li>
+                <strong>Power supply design causes more headaches than code:</strong>
+                A microcontroller resets mysteriously, an ESP32 drops serial logs,
+                or an MPU6050 stops responding on I2C—often it looks like a
+                firmware crash, yet the real culprit is an MG996R or a pair of DC
+                motors pulling a momentary current spike off a shared logic rail.
+                Powering motors from a dedicated external supply while tying all
+                <strong>grounds (<code>GND</code>) together</strong> keeps logic
+                voltages clean and signal references consistent.
+              </li>
+              <li>
+                <strong>Motor drivers are not lossless wires:</strong> The L298N
+                is rugged and convenient for learning H-bridge direction and PWM
+                control, yet its older bipolar transistor design drops roughly
+                1.8 V to 2.5 V across the driver before power ever reaches the
+                motor. On low battery packs, that voltage drop noticeably saps
+                speed and torque—and at low PWM duty cycles, static friction in
+                the BO motor's plastic gears creates a deadband where the motor
+                hums before suddenly breaking free.
+              </li>
+              <li>
+                <strong>Logic voltage levels matter across boards:</strong>
+                Switching between an <strong>Arduino UNO R4 WiFi</strong> (5V
+                GPIO logic) and an <strong>ESP32</strong> (3.3V GPIO logic)
+                requires paying attention to pin voltage expectations. While
+                3.3V logic triggers many driver inputs cleanly, some 5V servo
+                control inputs and sensor breakouts behave differently near
+                threshold boundaries—checking datasheets and level compatibility
+                early prevents subtle signal glitches.
+              </li>
+              <li>
+                <strong>Mechanical bottlenecks show up immediately in closed loops:</strong>
+                In open-loop bench tests, a 100 RPM BO motor turning a 65mm
+                wheel looks plenty responsive. Put that exact motor inside a
+                self-balancing prototype driven by an MPU6050, however, and every
+                millisecond of gearbox backlash, low-PWM deadband, and wheel
+                slip immediately fights your PID loop. Actuators that feel "fine"
+                for driving forward can easily become the limiting factor in
+                high-speed stabilization.
+              </li>
+              <li>
+                <strong>Never skip mechanical reality when sizing wheels and horns:</strong>
+                A 65mm wheel acts as a lever arm against the motor shaft: larger
+                wheels travel farther per revolution, yet deliver less pushing
+                force where rubber meets floor. Likewise, mounting long arms onto
+                an SG90 multiplies torque demand faster than most beginners
+                expect.
+              </li>
+            </ol>
+
+            <h2>10. Conclusion: The right motor depends on the problem</h2>
+            <p>
+              So how do machines know exactly where to move? They don't—unless
+              something measures position and closes the loop.
+            </p>
+            <p>
+              In a positional servo like the <strong>SG90</strong> or
+              <strong>MG996R</strong>, the manufacturer packaged that entire
+              feedback loop—DC core, reduction gearbox, potentiometer, and
+              comparator—inside one compact housing so your Arduino UNO R4 WiFi
+              or ESP32 can simply ask for an angle. In a conventional DC setup
+              like <strong>100 RPM BO geared motors</strong> driven by an
+              <strong>L298N</strong>, you trade away built-in position awareness
+              in exchange for endless rotation, direct speed/direction control,
+              and mechanical flexibility—and if the task demands positional or
+              orientation awareness, like balancing upright with an
+              <strong>MPU6050</strong>, you build that feedback loop yourself in
+              sensors and software.
+            </p>
+            <p>
+              Once you stop treating motors as interchangeable spinning cans and
+              start asking <em>"Do I need continuous motion, repeatable angles, or
+              closed-loop torque under load?"</em>, choosing between a servo, a
+              DC motor, a stepper, or a brushless drive stops being guesswork—and
+              becomes clear engineering.
+            </p>
+          </div>
+          <aside class="blog-post-aside" aria-label="Article navigation">
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-list-nested me-2" aria-hidden="true"></i>
+                In this article
+              </h2>
+              <ul class="blog-toc" id="blog-table-of-contents"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-bookmarks me-2" aria-hidden="true"></i>
+                Suggested reading
+              </h2>
+              <ul class="blog-related-list" id="blog-related-list"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <button
+                class="blog-share-button"
+                id="blog-share-button"
+                type="button"
+              >
+                <i class="bi bi-share me-2" aria-hidden="true"></i>
+                <span id="blog-share-label">Share article</span>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </main>
+
+    <footer id="blog-post-footer" class="blog-site-footer"></footer>
+
+    <script src="../../posts.js"></script>
+    <script src="../../../assets/js/blog-post.js"></script>
+  </body>
+</html>

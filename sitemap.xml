@@ -7,8 +7,13 @@
   </url>
   <url>
     <loc>https://jesjesti.github.io/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jesjesti.github.io/blog/posts/servo-vs-dc-motors-how-machines-move/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jesjesti.github.io/blog/posts/beyond-the-plumber-escape-hatch-ai-economics/</loc>

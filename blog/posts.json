@@ -3,6 +3,32 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Servo vs DC Motors: How Do Machines Know Exactly Where to Move?",
+      "description": "How do some motors stop cleanly at 45 degrees while others spin endlessly? A hands-on engineering breakdown of servo vs DC motors, PWM control, L298N drivers, MG996R, SG90, BO geared motors, and closed-loop feedback.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Robotics",
+        "Motor Control",
+        "Embedded Systems",
+        "PWM"
+      ],
+      "image": "posts/servo-vs-dc-motors-how-machines-move/title-card.jpg",
+      "imageAlt": "Minimalist dark technical illustration comparing a continuous-rotation DC motor, a microcontroller PWM stage, and a closed-loop positional servo horn sweeping an angular arc",
+      "readingTime": 14,
+      "section": "Robotics & Control",
+      "featured": false,
+      "published": true,
+      "slug": "servo-vs-dc-motors-how-machines-move",
+      "url": "posts/servo-vs-dc-motors-how-machines-move/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Why \"Just Become a Plumber\" Is Not an Escape Plan from AI",
       "description": "An economic analysis of why retraining into manual trades is not a systemic shelter from AI—covering labor supply shocks, second-order demand effects, and durable career moats.",
       "datePublished": "2026-12-04",
