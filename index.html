@@ -270,7 +270,7 @@
         font-weight: 700;
       }
       .skills-core-heading p {
-        max-width: 530px;
+        max-width: none;
         margin: 0;
         color: #607181;
         font-size: 14px;
@@ -401,6 +401,76 @@
       .snapshot-chip-link:focus-visible {
         outline: 3px solid rgba(20, 157, 221, 0.3);
         outline-offset: 2px;
+      }
+      .company-logo-collage {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+      .company-logo-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 calc(20% - 12px);
+        min-width: 175px;
+        height: 88px;
+        padding: 18px 22px;
+        border: 1px solid #e0e8ef;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(27, 55, 76, 0.035);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .company-logo-tile:hover {
+        transform: translateY(-3px);
+        border-color: #c6dce9;
+        box-shadow: 0 12px 28px rgba(27, 55, 76, 0.08);
+      }
+      .company-logo-tile:focus-visible {
+        outline: 3px solid rgba(20, 157, 221, 0.3);
+        outline-offset: 2px;
+      }
+      .company-logo-tile img {
+        max-width: 148px;
+        max-height: 42px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: saturate(0.92);
+        opacity: 0.92;
+        transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+      }
+      .company-logo-tile:hover img {
+        transform: scale(1.04);
+        filter: saturate(1);
+        opacity: 1;
+      }
+      @media (max-width: 991.98px) {
+        .company-logo-tile {
+          flex: 0 1 calc(33.333% - 10px);
+          min-width: 150px;
+        }
+      }
+      @media (max-width: 575.98px) {
+        .company-logo-tile {
+          flex: 0 1 calc(50% - 7px);
+          min-width: 0;
+          height: 78px;
+          padding: 14px 16px;
+        }
+        .company-logo-tile img {
+          max-width: 120px;
+          max-height: 34px;
+        }
+      }
+      .company-logo-note {
+        margin: 14px 0 0;
+        color: #6c7a86;
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: center;
       }
       .blog-article-count {
         display: inline-flex;
@@ -1105,8 +1175,8 @@
                   </div>
                 </div>
                 <p class="snapshot-card-desc">
-                  Agentic AI, RAG, and cloud microservices across healthcare,
-                  fintech, commerce, retail, and edge.
+                  Agentic AI, RAG, and cloud microservices across pharma,
+                  healthcare, fintech, commerce, retail, and edge.
                 </p>
                 <div class="snapshot-card-footer">
                   <a href="#skills" class="snapshot-chip-link">
@@ -1874,12 +1944,29 @@
         <div class="container section-title" data-aos="fade-up">
           <h2>Domain Expertise</h2>
           <p>
-            Experience delivering secure, scalable software across healthcare,
-            financial services, retail, commerce, AI, and edge computing.
+            Experience delivering secure, scalable software across
+            pharmaceuticals, healthcare, financial services, retail, commerce, AI,
+            and edge computing.
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center g-4">
+            <div class="col">
+              <article class="expertise-card">
+                <div class="expertise-card-heading">
+                  <span class="expertise-card-icon" aria-hidden="true">
+                    <i class="bi bi-capsule"></i>
+                  </span>
+                  <h3 class="expertise-card-title">Pharmaceutical</h3>
+                </div>
+                <p>
+                  End-to-end AI and enterprise solutions supporting
+                  pharmaceutical manufacturing units, translating operational
+                  challenges into reliable, compliant, and scalable digital
+                  workflows.
+                </p>
+              </article>
+            </div>
             <div class="col">
               <article class="expertise-card">
                 <div class="expertise-card-heading">
@@ -1988,6 +2075,165 @@
           </p>
         </div>
         <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="skills-core-heading">
+            <div>
+              <span>Career &amp; Engagements</span>
+              <h3>Organizations I&rsquo;ve Worked With</h3>
+              <p>
+                Companies and product teams I&rsquo;ve contributed to as an
+                employee, consultant, or contractor.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="company-logo-collage"
+            aria-label="Organizations worked with"
+          >
+            <a
+              class="company-logo-tile"
+              href="https://www.brillio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Brillio"
+              title="Brillio"
+            >
+              <img
+                src="assets/img/custom/company/brillio-logo.svg"
+                alt="Brillio"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://www.ebay.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="eBay"
+              title="eBay"
+            >
+              <img
+                src="assets/img/custom/company/ebay-logo.png"
+                alt="eBay"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://www.pfizer.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pfizer"
+              title="Pfizer"
+            >
+              <img
+                src="assets/img/custom/company/pfizer-log.png"
+                alt="Pfizer"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://www.armada.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Armada"
+              title="Armada"
+            >
+              <img
+                src="assets/img/custom/company/armada-logo.png"
+                alt="Armada"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://www.qburst.com/en-in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="QBurst"
+              title="QBurst"
+            >
+              <img
+                src="assets/img/custom/company/qburst-logo.png"
+                alt="QBurst"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://lifetrenz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Lifetrenz"
+              title="Lifetrenz"
+            >
+              <img
+                src="assets/img/custom/company/lifetrenz-logo.png"
+                alt="Lifetrenz"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://www.ospyn.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ospyn"
+              title="Ospyn"
+            >
+              <img
+                src="assets/img/custom/company/ospyn-logo.png"
+                alt="Ospyn"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://saasvaap.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Saasvaap"
+              title="Saasvaap"
+            >
+              <img
+                src="assets/img/custom/company/saasvaap_logo.png"
+                alt="Saasvaap"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="company-logo-tile"
+              href="https://esalepos.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="eSalePOS"
+              title="eSalePOS"
+            >
+              <img
+                src="assets/img/custom/company/eSalePos-logo.png"
+                alt="eSalePOS"
+                loading="lazy"
+              />
+            </a>
+          </div>
+          <p class="company-logo-note">
+            Company names and logos are used solely to identify prior employment
+            and consulting engagements; all trademarks belong to their
+            respective owners.
+          </p>
+
+          <div class="skills-core-heading">
+            <div>
+              <span>Selected Engagements</span>
+              <h3>Featured Enterprise Projects</h3>
+              <p>
+                Key production platforms and systems delivered with
+                cross-functional teams.
+              </p>
+            </div>
+          </div>
+
           <div class="row g-3">
             <div class="col-lg-6">
               <article class="experience-project-card">
