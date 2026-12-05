@@ -1460,6 +1460,122 @@
           grid-template-columns: 1fr;
         }
       }
+      .github-projects-section .section-title {
+        padding-bottom: 28px;
+      }
+      .github-projects-intro {
+        flex: 1 1 420px;
+        min-width: 0;
+        max-width: 740px;
+      }
+      .github-repo-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 22px 24px;
+        border: 1px solid #e0e8ef;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(27, 55, 76, 0.035);
+        transition: transform 0.2s ease, border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .github-repo-card:hover {
+        transform: translateY(-3px);
+        border-color: #b7dced;
+        box-shadow: 0 12px 28px rgba(27, 55, 76, 0.08);
+      }
+      .github-repo-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .github-repo-icon {
+        display: inline-grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border-radius: 11px;
+        background: #eaf6fb;
+        color: #0c78a7;
+        font-size: 18px;
+      }
+      .github-repo-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border: 1px solid #e4ebf1;
+        border-radius: 999px;
+        background: #f8fbfd;
+        color: #536271;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .github-repo-title {
+        margin: 0 0 3px;
+        color: #17212b;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .github-repo-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .github-repo-card:hover .github-repo-title a {
+        color: #0c78a7;
+      }
+      .github-repo-slug {
+        display: block;
+        margin-bottom: 12px;
+        color: #70808f;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        font-size: 12px;
+      }
+      .github-repo-desc {
+        margin: 0 0 16px;
+        color: #536271;
+        font-size: 14px;
+        line-height: 1.62;
+      }
+      .github-repo-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .github-repo-tag {
+        display: inline-flex;
+        padding: 4px 9px;
+        border: 1px solid #e3eaf0;
+        border-radius: 999px;
+        background: #f8fafc;
+        color: #435361;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      .github-repo-footer {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        color: #0c78a7;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .github-repo-footer .bi-arrow-up-right {
+        font-size: 12px;
+        transition: transform 0.2s ease;
+      }
+      .github-repo-card:hover .github-repo-footer .bi-arrow-up-right {
+        transform: translate(2px, -2px);
+      }
       #footer.footer {
         padding: 26px 0;
       }
@@ -4016,165 +4132,236 @@
         </div>
       </section>
       <!-- /Major Projects Section -->
-      <!-- Services Section -->
-      <section id="github-projects" class="services section light-background">
+      <!-- GitHub Projects Section -->
+      <section
+        id="github-projects"
+        class="github-projects-section section light-background"
+      >
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
-          <h2>GitHub Projects</h2>
-          <p>
-            Personal projects and experiments I build out of curiosity,
-            independent of my enterprise work. Explore ideas across full-stack
-            development, infrastructure, and emerging technologies.
-          </p>
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div class="github-projects-intro">
+              <h2>GitHub Projects</h2>
+              <p>
+                Personal projects and experiments I build out of curiosity,
+                independent of my enterprise work. Explore ideas across
+                full-stack development, infrastructure, and emerging
+                technologies.
+              </p>
+            </div>
+            <a
+              class="blog-article-count"
+              href="https://github.com/jesjesti"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Jesjesti on GitHub"
+            >
+              <i class="bi bi-github" aria-hidden="true"></i>
+              <span>@jesjesti on GitHub</span>
+              <i
+                class="bi bi-arrow-up-right blog-article-count-arrow"
+                aria-hidden="true"
+              ></i>
+            </a>
+          </div>
         </div>
         <!-- End Section Title -->
 
-        <div class="container">
-          <div class="row gy-4">
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-router"></i>
-              </div>
-              <div>
-                <h4 class="title">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-6 service-item">
+              <article class="github-repo-card">
+                <div class="github-repo-top">
+                  <span class="github-repo-icon" aria-hidden="true">
+                    <i class="bi bi-router"></i>
+                  </span>
+                  <span class="github-repo-badge">Offline-First</span>
+                </div>
+                <h3 class="github-repo-title">
                   <a
                     href="https://github.com/jesjesti/dropzone"
                     class="stretched-link"
                     target="_blank"
-                    >Dropzone
+                    rel="noopener noreferrer"
+                  >
+                    Dropzone
                   </a>
-                </h4>
-                <p class="description">
-                  Dropzone is a lightweight, offline-first file sharing
-                  application built with React (Vite) and Node.js (Express). It
-                  enables seamless file uploads, previews, and downloads across
-                  devices connected to the same local network, eliminating the
-                  need for internet connectivity.
+                </h3>
+                <span class="github-repo-slug">jesjesti/dropzone</span>
+                <p class="github-repo-desc">
+                  A lightweight, offline-first file sharing application built
+                  with React (Vite) and Node.js (Express) for seamless uploads,
+                  previews, and downloads across devices on the same local
+                  network without internet connectivity.
                 </p>
-              </div>
-            </div>
-            <!-- End of an item-->
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-magic"></i>
-              </div>
-              <div>
-                <h4 class="title">
-                  <a
-                    href="https://github.com/jesjesti/catalyst"
-                    class="stretched-link"
-                    target="_blank"
-                    >Catalyst
-                  </a>
-                </h4>
-                <p class="description">
-                  This repo serves as a creative playground to explore concepts,
-                  test new technologies, and craft modular utilities that can
-                  later evolve into production-ready tools or open-source
-                  contributions.
-                </p>
-              </div>
+                <div class="github-repo-tags">
+                  <span class="github-repo-tag">React</span>
+                  <span class="github-repo-tag">Vite</span>
+                  <span class="github-repo-tag">Node.js</span>
+                  <span class="github-repo-tag">Express</span>
+                </div>
+                <span class="github-repo-footer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>View repository</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </span>
+              </article>
             </div>
 
-            <!-- End of an item-->
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-cpu"></i>
-              </div>
-              <div>
-                <h4 class="title">
-                  <a
-                    href="https://github.com/jesjesti/IOT-X"
-                    class="stretched-link"
-                    target="_blank"
-                    >IOT-X
-                  </a>
-                </h4>
-                <p class="description">
-                  This repository contains R&D code for Internet of Things
-                  (IoT), robotics, and related embedded systems projects. It
-                  provides a collection of client applications, device firmware,
-                  reference implementations, and practical examples to support
-                  hardware prototyping and user interface integrations across
-                  various platforms and use cases.
-                </p>
-              </div>
-            </div>
-
-            <!-- End of an item-->
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-filetype-java"></i>
-              </div>
-              <div>
-                <h4 class="title">
-                  <a
-                    href="https://github.com/jesjesti/spring-security"
-                    class="stretched-link"
-                    target="_blank"
-                    >Spring Security JWT Example
-                  </a>
-                </h4>
-                <p class="description">
-                  Micro moduled projects for spring boot security
-                  implementation. This project is an experimental implementation
-                  of docker and JWT in Spring Boot, Not suitable for production
-                  use.
-                </p>
-              </div>
-            </div>
-
-            <!-- End of an item-->
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-rocket"></i>
-              </div>
-              <div>
-                <h4 class="title">
+            <div class="col-md-6 col-lg-6 service-item">
+              <article class="github-repo-card">
+                <div class="github-repo-top">
+                  <span class="github-repo-icon" aria-hidden="true">
+                    <i class="bi bi-rocket"></i>
+                  </span>
+                  <span class="github-repo-badge">Cloud-Native</span>
+                </div>
+                <h3 class="github-repo-title">
                   <a
                     href="https://github.com/jesjesti/controlplane"
                     class="stretched-link"
                     target="_blank"
-                    >ControlPlane
+                    rel="noopener noreferrer"
+                  >
+                    ControlPlane
                   </a>
-                </h4>
-                <p class="description">
-                  ControlPlane is a learning and experimentation environment
-                  built to explore Kubernetes from scratch to advanced, using a
-                  real-world full-stack application (Spring Boot backend + React
-                  frontend). It acts as a personal cloud-native playground for
-                  understanding deployments, scaling, load testing,
-                  observability, CI/CD, and more — all running locally on
-                  Minikube.
+                </h3>
+                <span class="github-repo-slug">jesjesti/controlplane</span>
+                <p class="github-repo-desc">
+                  A local Kubernetes playground built on Minikube with a Spring
+                  Boot backend and React frontend to explore deployments,
+                  scaling, load testing, observability, and CI/CD workflows from
+                  scratch to advanced.
                 </p>
-              </div>
+                <div class="github-repo-tags">
+                  <span class="github-repo-tag">Kubernetes</span>
+                  <span class="github-repo-tag">Minikube</span>
+                  <span class="github-repo-tag">Spring Boot</span>
+                  <span class="github-repo-tag">React</span>
+                </div>
+                <span class="github-repo-footer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>View repository</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </span>
+              </article>
             </div>
 
-            <!-- Add more github projects here-->
+            <div class="col-md-6 col-lg-4 service-item">
+              <article class="github-repo-card">
+                <div class="github-repo-top">
+                  <span class="github-repo-icon" aria-hidden="true">
+                    <i class="bi bi-cpu"></i>
+                  </span>
+                  <span class="github-repo-badge">Robotics &amp; IoT</span>
+                </div>
+                <h3 class="github-repo-title">
+                  <a
+                    href="https://github.com/jesjesti/IOT-X"
+                    class="stretched-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    IOT-X
+                  </a>
+                </h3>
+                <span class="github-repo-slug">jesjesti/IOT-X</span>
+                <p class="github-repo-desc">
+                  R&amp;D codebase for IoT, robotics, and embedded systems
+                  featuring device firmware, client apps, reference
+                  implementations, and practical hardware prototyping examples.
+                </p>
+                <div class="github-repo-tags">
+                  <span class="github-repo-tag">IoT</span>
+                  <span class="github-repo-tag">Robotics</span>
+                  <span class="github-repo-tag">Embedded Firmware</span>
+                </div>
+                <span class="github-repo-footer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>View repository</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </span>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 service-item">
+              <article class="github-repo-card">
+                <div class="github-repo-top">
+                  <span class="github-repo-icon" aria-hidden="true">
+                    <i class="bi bi-magic"></i>
+                  </span>
+                  <span class="github-repo-badge">R&amp;D Lab</span>
+                </div>
+                <h3 class="github-repo-title">
+                  <a
+                    href="https://github.com/jesjesti/catalyst"
+                    class="stretched-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Catalyst
+                  </a>
+                </h3>
+                <span class="github-repo-slug">jesjesti/catalyst</span>
+                <p class="github-repo-desc">
+                  A creative experimentation playground to explore concepts,
+                  test emerging technologies, and craft modular utilities that
+                  can evolve into production tools or open-source packages.
+                </p>
+                <div class="github-repo-tags">
+                  <span class="github-repo-tag">Prototyping</span>
+                  <span class="github-repo-tag">Modular Utilities</span>
+                  <span class="github-repo-tag">Open Source</span>
+                </div>
+                <span class="github-repo-footer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>View repository</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </span>
+              </article>
+            </div>
+
+            <div class="col-md-12 col-lg-4 service-item">
+              <article class="github-repo-card">
+                <div class="github-repo-top">
+                  <span class="github-repo-icon" aria-hidden="true">
+                    <i class="bi bi-filetype-java"></i>
+                  </span>
+                  <span class="github-repo-badge">Security</span>
+                </div>
+                <h3 class="github-repo-title">
+                  <a
+                    href="https://github.com/jesjesti/spring-security"
+                    class="stretched-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Spring Security JWT Example
+                  </a>
+                </h3>
+                <span class="github-repo-slug">jesjesti/spring-security</span>
+                <p class="github-repo-desc">
+                  Multi-module Spring Boot security reference project
+                  demonstrating experimental Docker and JWT authentication
+                  patterns for learning and prototyping (not for production).
+                </p>
+                <div class="github-repo-tags">
+                  <span class="github-repo-tag">Java</span>
+                  <span class="github-repo-tag">Spring Boot</span>
+                  <span class="github-repo-tag">JWT</span>
+                  <span class="github-repo-tag">Docker</span>
+                </div>
+                <span class="github-repo-footer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>View repository</span>
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </span>
+              </article>
+            </div>
           </div>
         </div>
       </section>
-      <!-- /Services Section -->
+      <!-- /GitHub Projects Section -->
 
 
       <!-- Blog & Notes Section -->
