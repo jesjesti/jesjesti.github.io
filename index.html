@@ -152,6 +152,8 @@
         display: none;
       }
       .experience-project-card {
+        display: flex;
+        flex-direction: column;
         height: 100%;
         padding: 26px;
         border: 1px solid #e6ebf0;
@@ -169,11 +171,13 @@
         font-weight: 600;
       }
       .experience-project-card .card-text {
-        margin-bottom: 14px;
+        margin-bottom: 18px;
         color: #536271;
         line-height: 1.65;
       }
       .experience-project-card .view-project {
+        align-self: flex-start;
+        margin-top: auto;
         padding: 0;
         border: 0;
         background: transparent;
@@ -388,9 +392,10 @@
       }
       .skills-core-heading {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
+        gap: 16px 20px;
         margin: 38px 0 18px;
         padding-bottom: 18px;
         border-bottom: 1px solid #dfe7ed;
@@ -977,9 +982,40 @@
         outline: 3px solid rgba(20, 157, 221, 0.3);
         outline-offset: 3px;
       }
-      .blog-carousel-indicator[aria-pressed="true"] {
+      .blog-carousel-indicator[aria-pressed="true"],
+      .blog-carousel-indicator.is-active {
         border-color: var(--accent-color);
         background: var(--accent-color);
+      }
+      .projects-range-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border: 1px solid #dfe9f0;
+        border-radius: 999px;
+        background: #f8fbfd;
+        color: #536271;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .projects-range-badge i {
+        color: #0c78a7;
+      }
+      .projects-swiper {
+        padding: 4px 2px 10px;
+      }
+      .projects-swiper .swiper-slide {
+        height: auto;
+      }
+      .projects-carousel-controls {
+        width: min(100%, 520px);
+      }
+      .projects-carousel-controls .projects-carousel-indicators {
+        position: static;
+        width: auto;
+        flex-wrap: wrap;
       }
       .blog-catalog-error {
         padding: 18px;
@@ -2266,9 +2302,9 @@
         <div class="container section-title" data-aos="fade-up">
           <h2>Enterprise Experience</h2>
           <p>
-            Selected enterprise and client engagements across analytics,
-            e-commerce, healthcare, and retail. For personal experiments and
-            independent work, see
+            Selected enterprise and client engagements across generative AI, edge
+            computing, analytics, e-commerce, healthcare, and retail. For
+            personal experiments and independent work, see
             <a href="#github-projects">GitHub projects</a>.
           </p>
         </div>
@@ -2416,18 +2452,33 @@
                 cross-functional teams.
               </p>
             </div>
+            <div
+              class="projects-range-badge"
+              id="projects-range-badge"
+              aria-live="polite"
+            >
+              <i class="bi bi-layers" aria-hidden="true"></i>
+              <strong id="projects-range-text">1–2 of 8</strong>
+            </div>
           </div>
 
-          <div class="row g-3">
-            <div class="col-lg-6">
+          <div
+            class="swiper projects-swiper"
+            id="enterprise-projects-swiper"
+            aria-roledescription="carousel"
+            aria-label="Featured Enterprise Projects"
+          >
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
               <article class="experience-project-card">
-                <h3 class="card-title">Telescope</h3>
+                <h3 class="card-title">Intelligent Document Management Solution</h3>
                   <p class="card-text">
-                    A web portal designed to explore and analyze data through
-                    multiple methods, combining structured databases, file-based
-                    search, and advanced AI-driven natural language processing.
-                    The platform provides seamless integration with third-party
-                    services and ensures secure, scalable, and efficient
+                    An enterprise web portal designed to organize, search, and
+                    analyze organizational documents and structured datasets
+                    through multiple retrieval modes—combining ElasticSearch
+                    full-text indexing, AI-driven natural language exploration,
+                    and seamless cloud workspace integration. Built for high
+                    availability, fine-grained access control, and scalable
                     performance across the stack.
                   </p>
                 <button
@@ -2443,21 +2494,21 @@
                   <!-- Hidden full details shown in modal -->
                   <div class="project-extra">
                     <p>
-                      <strong>Domain:</strong> Marketing Analytics, Data
-                      Exploration
+                      <strong>Domain:</strong> Enterprise Document Intelligence,
+                      Knowledge Management &amp; Data Exploration
                     </p>
                     <p><strong>Technologies:</strong></p>
                     <ul>
                       <li>
                         <strong>Backend:</strong> Spring Boot with JWT-based
-                        authentication & authorization
+                        authentication &amp; authorization
                       </li>
                       <li>
                         <strong>Frontend:</strong> React (latest standards and
                         best practices)
                       </li>
                       <li>
-                        <strong>Database & Storage:</strong> MySQL (AWS RDS),
+                        <strong>Database &amp; Storage:</strong> MySQL (AWS RDS),
                         AWS S3
                       </li>
                       <li>
@@ -2469,7 +2520,8 @@
                       </li>
                       <li>
                         <strong>AI &amp; NLP:</strong> LangChain, OpenAI GPT-4o,
-                        LangSmith monitoring, SQL Agents for database queries
+                        LangSmith monitoring, Natural-Language Document &amp;
+                        Metadata Querying
                       </li>
                       <li>
                         <strong>Third-party Integrations:</strong> Google Drive
@@ -2480,7 +2532,7 @@
                         documentation, Jira for project tracking
                       </li>
                     </ul>
-                    <p><strong>Roles & Responsibilities:</strong></p>
+                    <p><strong>Roles &amp; Responsibilities:</strong></p>
                     <ul>
                       <li>
                         Designed the overall system architecture ensuring
@@ -2488,11 +2540,11 @@
                       </li>
                       <li>
                         Implemented authentication and authorization mechanisms
-                        using JWT
+                        using JWT and role-based access controls
                       </li>
                       <li>
-                        Integrated ElasticSearch for file-based data search and
-                        LangChain + OpenAI for NLP-based database queries
+                        Integrated ElasticSearch for high-speed document indexing
+                        and LangChain + OpenAI for AI-assisted content discovery
                       </li>
                       <li>
                         Led deployment strategy on AWS using Docker and Jenkins
@@ -2500,22 +2552,345 @@
                       </li>
                       <li>
                         Managed integration with Google Drive and Slides API for
-                        file creation and management
+                        automated document creation, export, and management
                       </li>
                       <li>
                         Coordinated with the development team to enforce best
-                        practices, code quality, and documentation
+                        practices, code quality, and API documentation
                       </li>
                       <li>
                         Oversaw project lifecycle from planning to delivery
-                        while ensuring alignment with business requirements
+                        while ensuring alignment with enterprise requirements
                       </li>
                     </ul>
                   </div>
               </article>
             </div>
 
-            <div class="col-lg-6">
+            <div class="swiper-slide">
+              <article class="experience-project-card">
+                <h3 class="card-title">API-Driven Agentic Data Mutation Platform</h3>
+                  <p class="card-text">
+                    A secure conversational AI workflow enabling authorized users
+                    to create and update database records strictly through
+                    governed REST APIs rather than direct database connections.
+                    Enforces schema validation, role-based access control, and
+                    human-in-the-loop confirmation before executing mutations.
+                  </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+
+                  <div class="project-extra">
+                    <p>
+                      <strong>Domain:</strong> Generative AI, Workflow
+                      Automation &amp; Governed Enterprise APIs
+                    </p>
+                    <p><strong>Technologies:</strong></p>
+                    <ul>
+                      <li>
+                        <strong>AI &amp; Orchestration:</strong> LangGraph,
+                        LangChain, OpenAI / Anthropic Claude (Tool &amp; Function
+                        Calling), Structured JSON Schema Validation
+                      </li>
+                      <li>
+                        <strong>Backend &amp; APIs:</strong> Java (Spring Boot),
+                        Python (FastAPI), RESTful APIs, Swagger / OpenAPI
+                      </li>
+                      <li>
+                        <strong>Security &amp; Guardrails:</strong> OAuth 2.0,
+                        JWT, Role-Based Access Control (RBAC), Human-in-the-Loop
+                        Approval Gates
+                      </li>
+                      <li>
+                        <strong>Database &amp; State:</strong> PostgreSQL, Redis
+                        (Idempotency &amp; Session State), Audit Trail Logging
+                      </li>
+                      <li>
+                        <strong>Observability &amp; CI/CD:</strong> Langfuse,
+                        LangSmith, Docker, Kubernetes, GitHub Actions
+                      </li>
+                    </ul>
+                    <p><strong>Roles &amp; Responsibilities:</strong></p>
+                    <ul>
+                      <li>
+                        Architected a zero-direct-DB-write agent pattern where
+                        all LLM-initiated mutations route exclusively through
+                        validated enterprise REST APIs
+                      </li>
+                      <li>
+                        Built stateful LangGraph tool-calling workflows that
+                        extract, normalize, and validate payload fields against
+                        OpenAPI contracts
+                      </li>
+                      <li>
+                        Implemented human-in-the-loop confirmation previews,
+                        idempotency safeguards, and full audit logging for
+                        every write operation
+                      </li>
+                      <li>
+                        Enforced user-scoped OAuth 2.0 / JWT permissions so the
+                        agent can only invoke endpoints authorized for the active
+                        caller
+                      </li>
+                      <li>
+                        Instrumented prompt execution, tool latency, and error
+                        recovery with Langfuse and LangSmith tracing
+                      </li>
+                    </ul>
+                  </div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="experience-project-card">
+                <h3 class="card-title">RAG-Powered Training &amp; User Support Agent</h3>
+                  <p class="card-text">
+                    An intelligent support assistant grounded in vectorized
+                    training manuals, standard operating procedures, and product
+                    documentation. Delivers accurate, citation-backed onboarding
+                    guidance and real-time troubleshooting through hybrid
+                    semantic retrieval and conversational workflows.
+                  </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+
+                  <div class="project-extra">
+                    <p>
+                      <strong>Domain:</strong> Generative AI, Knowledge Systems
+                      &amp; Enterprise User Enablement
+                    </p>
+                    <p><strong>Technologies:</strong></p>
+                    <ul>
+                      <li>
+                        <strong>AI &amp; RAG:</strong> LangChain, LangGraph,
+                        OpenAI / Google Gemini Embeddings, Semantic &amp; Hybrid
+                        Search, Context Engineering
+                      </li>
+                      <li>
+                        <strong>Vector &amp; Document Storage:</strong>
+                        PostgreSQL (pgvector), AWS S3, Automated Document
+                        Chunking &amp; Ingestion Pipelines
+                      </li>
+                      <li>
+                        <strong>Backend &amp; Frontend:</strong> Python, Spring
+                        Boot, React, TypeScript, Server-Sent Events (SSE)
+                      </li>
+                      <li>
+                        <strong>Observability &amp; Quality:</strong> Langfuse,
+                        LangSmith, Prompt Evaluation, Grounded Citation
+                        Guardrails
+                      </li>
+                      <li>
+                        <strong>Deployment &amp; CI/CD:</strong> AWS, Docker,
+                        GitHub Actions
+                      </li>
+                    </ul>
+                    <p><strong>Roles &amp; Responsibilities:</strong></p>
+                    <ul>
+                      <li>
+                        Designed automated document ingestion and chunking
+                        pipelines to index training handbooks, SOPs, and guides
+                        into PostgreSQL pgvector
+                      </li>
+                      <li>
+                        Implemented hybrid retrieval (vector similarity +
+                        keyword filtering) with strict source citations to
+                        prevent ungrounded answers
+                      </li>
+                      <li>
+                        Built streaming conversational UI flows using React and
+                        Server-Sent Events for responsive step-by-step user
+                        support
+                      </li>
+                      <li>
+                        Added multi-turn memory, fallback escalation paths, and
+                        guardrails for out-of-scope or ambiguous queries
+                      </li>
+                      <li>
+                        Established continuous prompt and retrieval evaluation
+                        workflows using Langfuse and LangSmith
+                      </li>
+                    </ul>
+                  </div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="experience-project-card">
+                <h3 class="card-title">Advanced Enterprise NL-to-SQL Analytics Agent</h3>
+                  <p class="card-text">
+                    An advanced conversational analytics agent that translates
+                    complex business questions into multi-table SQL queries,
+                    validates execution safety, self-corrects query errors, and
+                    surfaces executive-ready insights across enterprise
+                    operational databases.
+                  </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+
+                  <div class="project-extra">
+                    <p>
+                      <strong>Domain:</strong> Generative AI, Conversational
+                      Analytics &amp; Decision Support
+                    </p>
+                    <p><strong>Technologies:</strong></p>
+                    <ul>
+                      <li>
+                        <strong>AI &amp; SQL Agents:</strong> LangGraph,
+                        LangChain, OpenAI GPT-4o / Anthropic Claude, Schema
+                        Linking &amp; Few-Shot Context Engineering
+                      </li>
+                      <li>
+                        <strong>Query Safety &amp; Governance:</strong> Read-Only
+                        SQL AST Validation, Row/Tenant-Level Access Filters,
+                        Query Timeout &amp; Row-Limit Guardrails
+                      </li>
+                      <li>
+                        <strong>Backend &amp; Frontend:</strong> Python, Spring
+                        Boot, React, TypeScript, Interactive Visual Summaries
+                      </li>
+                      <li>
+                        <strong>Databases &amp; Caching:</strong> PostgreSQL,
+                        MySQL, Redis (Schema &amp; Query Result Caching)
+                      </li>
+                      <li>
+                        <strong>Observability &amp; Optimization:</strong>
+                        LangSmith, Langfuse, Token &amp; Latency Optimization
+                      </li>
+                    </ul>
+                    <p><strong>Roles &amp; Responsibilities:</strong></p>
+                    <ul>
+                      <li>
+                        Engineered a multi-step LangGraph SQL agent capable of
+                        schema disambiguation, complex aggregations, and
+                        automated SQL error self-correction
+                      </li>
+                      <li>
+                        Implemented strict SQL validation and read-only
+                        execution sandboxes with tenant-scoped security filters
+                      </li>
+                      <li>
+                        Designed dynamic schema retrieval and semantic caching
+                        in Redis to cut token usage and improve response latency
+                      </li>
+                      <li>
+                        Built natural-language summary generation paired with
+                        structured tables and exportable analytics views
+                      </li>
+                      <li>
+                        Monitored accuracy, hallucination rates, and query
+                        performance through LangSmith and Langfuse evaluations
+                      </li>
+                    </ul>
+                  </div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="experience-project-card">
+                <h3 class="card-title">Air-Gapped Edge AI &amp; GitOps Platform</h3>
+                  <p class="card-text">
+                    A self-contained edge computing and local AI platform
+                    architected for airtight, zero-internet environments.
+                    Combines Spring Boot microservices, GitOps-driven Kubernetes
+                    (K8s) delivery via GitHub and Argo CD, and locally hosted AI
+                    models running completely offline.
+                  </p>
+                <button
+                  class="view-project"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="projectDetailModal"
+                >
+                  View project details
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+
+                  <div class="project-extra">
+                    <p>
+                      <strong>Domain:</strong> Edge Computing, Disconnected /
+                      Air-Gapped AI Infrastructure
+                    </p>
+                    <p><strong>Technologies:</strong></p>
+                    <ul>
+                      <li>
+                        <strong>Edge &amp; Local AI:</strong> Ollama,
+                        Self-Hosted Quantized Open-Weights LLMs, Offline
+                        Embeddings &amp; Local Model Serving
+                      </li>
+                      <li>
+                        <strong>Backend &amp; Security:</strong> Java, Spring
+                        Boot, Spring Security (JWT / RBAC), RESTful
+                        Microservices
+                      </li>
+                      <li>
+                        <strong>GitOps &amp; Container Orchestration:</strong>
+                        Kubernetes (K8s), Argo CD, Helm, Docker, Private
+                        Container Registry
+                      </li>
+                      <li>
+                        <strong>CI/CD &amp; Source Control:</strong> GitHub,
+                        GitHub Actions (Offline Artifact &amp; Image Mirroring)
+                      </li>
+                      <li>
+                        <strong>Data &amp; Offline Observability:</strong>
+                        PostgreSQL (pgvector), Prometheus, Grafana, Elastic
+                        Stack (ELK)
+                      </li>
+                    </ul>
+                    <p><strong>Roles &amp; Responsibilities:</strong></p>
+                    <ul>
+                      <li>
+                        Architected an airtight, disconnected deployment model
+                        operating reliably with zero external internet
+                        connectivity
+                      </li>
+                      <li>
+                        Implemented GitOps release automation using GitHub and
+                        Argo CD to synchronize Helm charts and mirrored
+                        container images to air-gapped Kubernetes (K8s) clusters
+                      </li>
+                      <li>
+                        Developed Spring Boot services integrated with locally
+                        served Ollama models for private, low-latency AI
+                        inference at the edge
+                      </li>
+                      <li>
+                        Packaged local model weights, offline vector stores, and
+                        dependency artifacts into reproducible deployment
+                        bundles
+                      </li>
+                      <li>
+                        Configured on-cluster observability and hardening using
+                        Prometheus, Grafana, ELK Stack, TLS, and RBAC policies
+                      </li>
+                    </ul>
+                  </div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
               <article class="experience-project-card">
                 <h3 class="card-title">eBay buyer experience platform</h3>
                   <p class="card-text">
@@ -2590,7 +2965,7 @@
               </article>
             </div>
 
-            <div class="col-lg-6">
+            <div class="swiper-slide">
               <article class="experience-project-card">
                 <h3 class="card-title">Integrated Health Care Solution</h3>
                   <p class="card-text">
@@ -2677,7 +3052,7 @@
               </article>
             </div>
 
-            <div class="col-lg-6">
+            <div class="swiper-slide">
               <article class="experience-project-card">
                 <h3 class="card-title">eSale POS</h3>
                   <p class="card-text">
@@ -2750,6 +3125,30 @@
                 </div>
 
             <!-- Add more projects here-->
+            </div>
+          </div>
+
+          <div class="blog-carousel-controls projects-carousel-controls">
+            <button
+              type="button"
+              class="blog-carousel-control"
+              id="projects-prev"
+              aria-label="Previous featured projects"
+            >
+              <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Previous
+            </button>
+            <div
+              class="blog-carousel-indicators projects-carousel-indicators"
+              id="projects-pagination"
+            ></div>
+            <button
+              type="button"
+              class="blog-carousel-control"
+              id="projects-next"
+              aria-label="Next featured projects"
+            >
+              Next<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -3602,6 +4001,73 @@
       });
 
       document.addEventListener("DOMContentLoaded", function () {
+        const projectsCarouselEl = document.getElementById(
+          "enterprise-projects-swiper"
+        );
+        if (projectsCarouselEl && typeof Swiper !== "undefined") {
+          const rangeTextEl = document.getElementById("projects-range-text");
+          const paginationEl = document.getElementById("projects-pagination");
+
+          const syncProjectCarouselUI = (swiper) => {
+            const total = swiper.slides.length;
+            const perView = Math.max(1, Math.round(swiper.params.slidesPerView));
+            const start = swiper.activeIndex + 1;
+            const end = Math.min(total, swiper.activeIndex + perView);
+            if (rangeTextEl) {
+              rangeTextEl.textContent =
+                start === end ? `${start} of ${total}` : `${start}–${end} of ${total}`;
+            }
+            if (paginationEl) {
+              paginationEl
+                .querySelectorAll(".blog-carousel-indicator")
+                .forEach((dot) => {
+                  dot.setAttribute(
+                    "aria-pressed",
+                    String(dot.classList.contains("is-active"))
+                  );
+                });
+            }
+          };
+
+          new Swiper(projectsCarouselEl, {
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+            spaceBetween: 16,
+            speed: 450,
+            rewind: true,
+            watchOverflow: true,
+            keyboard: { enabled: true },
+            navigation: {
+              prevEl: "#projects-prev",
+              nextEl: "#projects-next",
+            },
+            pagination: {
+              el: "#projects-pagination",
+              clickable: true,
+              bulletClass: "blog-carousel-indicator",
+              bulletActiveClass: "is-active",
+              renderBullet: function (index, className) {
+                return `<button type="button" class="${className}" aria-label="Show featured projects page ${
+                  index + 1
+                }"></button>`;
+              },
+            },
+            breakpoints: {
+              992: {
+                slidesPerView: 2,
+                slidesPerGroup: 2,
+                spaceBetween: 16,
+              },
+            },
+            on: {
+              init: syncProjectCarouselUI,
+              slideChange: syncProjectCarouselUI,
+              breakpoint: syncProjectCarouselUI,
+              paginationUpdate: syncProjectCarouselUI,
+            },
+          });
+        }
+
         document.querySelectorAll(".view-project").forEach((btn) => {
           btn.addEventListener("click", () => {
             const projectCard = btn.closest(".experience-project-card");
