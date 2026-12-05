@@ -523,14 +523,6 @@ section,
   z-index: 3;
 }
 
-.hero .hero-intro {
-  max-width: 640px;
-  margin: 18px 0 0;
-  color: color-mix(in srgb, var(--default-color), transparent 12%);
-  font-size: 18px;
-  line-height: 1.6;
-}
-
 .hero .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -588,10 +580,6 @@ section,
 
   .hero p {
     font-size: 18px;
-  }
-
-  .hero .hero-intro {
-    font-size: 16px;
   }
 
   .hero .hero-actions {
