@@ -542,14 +542,14 @@
       }
       @media (max-width: 767.98px) {
         .hero {
-          min-height: 84vh;
-          min-height: 84svh;
+          min-height: 100vh;
+          min-height: 100svh;
           padding: 72px 0 88px;
         }
         .hero-scroll-hint {
           position: absolute;
           left: 50%;
-          bottom: 18px;
+          bottom: max(20px, env(safe-area-inset-bottom));
           z-index: 3;
           display: inline-flex;
           align-items: center;
