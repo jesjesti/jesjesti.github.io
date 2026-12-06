@@ -60,7 +60,7 @@
         "keywords": ["Robotics", "Control Systems", "Embedded Systems", "PID"],
         "image": "title-card.jpg",
         "imageAlt": "Illustration of a tall self-balancing robot chassis connected through an IMU and PID feedback loop to a damped stabilization telemetry curve",
-        "readingTime": 14,
+        "readingTime": 6,
         "section": "Robotics & Control",
         "featured": true,
         "published": true
@@ -103,619 +103,179 @@
         <header class="blog-post-header" id="blog-post-header"></header>
         <div class="blog-post-columns">
           <div class="blog-post-content" id="blog-article-content">
-            <h2>1. The original idea</h2>
+            <h2>1. Why is standing up so hard for a machine?</h2>
             <p>
-              Every robotics project begins with a deceptively simple question.
-              Mine started with a mental picture: imagine a tall, narrow,
-              square-shaped structure resting on a relatively small base. Left
-              alone on a level table, it can stand upright. Yet the moment a
-              draft blows past it, someone bumps the desk, or the floor vibrates,
-              that narrow margin disappears—it tips past its edge and falls.
+              Try this quick experiment right now: stand a wooden broomstick
+              upright on the flat palm of your hand and let go. Within half a
+              second, it tips and clatters to the floor. Yet if you slide your
+              hand underneath the falling stick—chasing whichever way it leans—you
+              can keep it balanced almost indefinitely.
             </p>
             <p>
-              What if that structure didn't have to surrender to gravity? What
-              if it could sense its own lean and actively fight to stay upright?
+              That simple trick is the exact problem that pulled me into
+              exploring self-stabilizing robots. Imagine a tall, narrow
+              structure sitting on a tiny footprint. Left untouched on a flat
+              table, it stands. The moment a breeze hits it or someone bumps the
+              desk, gravity grabs it and pulls it down. What if that machine
+              could feel itself tipping and actively fight to stay upright?
             </p>
             <p>
-              On paper, the goal sounds straightforward. An active stabilization
-              system needs to:
-            </p>
-            <ul>
-              <li>Continuously monitor its physical orientation in space.</li>
-              <li>Detect subtle tilting and external disturbances before a fall becomes unrecoverable.</li>
-              <li>Calculate the exact corrective movement required to recover equilibrium.</li>
-              <li>Drive actuators or motors fast enough to counteract the tilt.</li>
-              <li>Repeat that loop hundreds of times per second to stay upright.</li>
-            </ul>
-            <p>
-              As I dug deeper into the problem, I realized that this tall,
-              narrow-base structure is a classic variation of an
-              <strong>inverted pendulum</strong>. It is important to distinguish
-              that original tall-structure concept from a conventional
-              <strong>two-wheel self-balancing robot</strong>. A freestanding
-              tall structure might try to stabilize via a shifting internal
-              counterweight, reaction wheels, or articulated feet, whereas a
-              two-wheel robot drives its wheels horizontally underneath its
-              center of mass—just like balancing a broomstick on the palm of
-              your hand.
-            </p>
-            <p>
-              Even though the mechanical packaging differs, a two-wheel
-              self-balancing chassis turns out to be an ideal experimental
-              platform. It strips the control problem down to a clean single
-              pitch axis, letting us study the physics, sensors, control theory,
-              and actuator bottlenecks without getting buried in multi-axis
-              mechanical complexity on day one. What follows is my engineering
-              exploration of why keeping something upright is far harder—and far
-              more interesting—than simply bolting motors onto a frame.
+              In the robotics world, this is called an
+              <strong>inverted pendulum</strong>. Whether you balance a tall
+              frame with an internal shifting counterweight or drive a
+              <strong>two-wheeled self-balancing robot</strong> underneath its
+              weight like your hand under a broomstick, the core rule is the
+              same: <strong>balance is never stillness—it is constant, tiny
+              motion</strong>.
             </p>
 
-            <h2>2. Understanding the physics of balance</h2>
+            <h2>2. Why just bolting on motors fails immediately</h2>
             <p>
-              Before writing a single line of firmware or ordering components, we
-              have to respect the physics we are trying to outrun. An upright
-              tall robot behaves as an <strong>inverted pendulum</strong>: a
-              body whose <strong>center of mass (CoM)</strong> sits above its
-              pivot point.
+              When you first picture a balancing robot, it sounds easy:
+              <em>"Put a tilt sensor on top, add two motors at the bottom, and
+              tell the wheels to spin whenever it leans."</em>
             </p>
             <p>
-              Why is that configuration inherently unstable? Compare a hanging
-              pendulum with an inverted one. When a hanging pendulum is nudged,
-              gravity pulls it back toward the bottom—that is <strong>passive
-              stability</strong>. When an upright structure with a tiny footprint
-              is nudged by even a fraction of a degree, its <strong>center of
-              gravity (CoG)</strong> shifts away from the pivot line and gravity
-              produces a torque that pulls it <em>further</em> away from
-              vertical. The more it tilts, the faster it accelerates toward the
-              floor.
+              Here is why that simple plan breaks down in the real world. When a
+              hanging playground swing is pushed, gravity gently pulls it back
+              to center. When an upright robot leans even 2 degrees, gravity
+              does the opposite—it accelerates the lean faster and faster toward
+              the floor.
             </p>
-
-            <div class="p-3 my-4 rounded-3 border bg-light font-monospace text-center">
-              &tau;<sub>gravity</sub> = m &middot; g &middot; L &middot; sin(&theta;)
-              &nbsp;&nbsp;|&nbsp;&nbsp;
-              &alpha; = d&omega;/dt &approx; (g / L) &middot; &theta; &nbsp;(for small &theta;)
-            </div>
-
             <p>
-              That single relationship reveals several critical dynamics:
+              Worse, knowing the tilt angle alone is not enough. Imagine the
+              robot is tilted 2 degrees forward:
             </p>
             <ul>
               <li>
-                <strong>Angular displacement (&theta;) vs. angular velocity (&omega;):</strong>
-                Knowing the tilt angle &theta; is not enough. If the robot is
-                tilted 2&deg; forward and moving <em>backward</em> toward
-                vertical, it needs a completely different motor command than if
-                it is tilted 2&deg; forward and accelerating <em>forward</em>
-                toward the ground.
+                If it is <strong>falling forward</strong>, the wheels need a
+                strong push forward right now to catch it.
               </li>
               <li>
-                <strong>Height vs. base dimensions:</strong> A wider base raises
-                the angle threshold required before the CoG crosses the support
-                polygon, buying passive margin. Paradoxically, making a pendulum
-                <em>taller</em> (increasing <em>L</em>) actually lowers its
-                initial angular acceleration (<em>g / L</em>), giving the
-                controller slightly more reaction time—at the cost of requiring
-                larger horizontal base travel and higher corrective torque once
-                the tilt grows.
-              </li>
-              <li>
-                <strong>Why attaching motors alone fails:</strong> Simply
-                mounting motors and commanding them to "move when tilted" creates
-                an open-loop or reactive push with no awareness of inertia,
-                delay, or overshoot. Without continuous closed-loop feedback that
-                modulates torque proportionally to both angle and rotational
-                speed, the motors either react too late or fling the robot over
-                in the opposite direction.
+                If it is <strong>already swinging backward</strong> toward
+                upright, pushing forward again will fling it straight over onto
+                its back!
               </li>
             </ul>
-
-            <h2>3. Choosing the hardware</h2>
             <p>
-              One trap I wanted to avoid in this exploration is treating a parts
-              list like a universal recipe. Component selection depends heavily
-              on the chosen mechanical architecture—whether you are driving
-              wheels underneath a chassis, spinning a reaction flywheel, or
-              shifting an internal mass. Not every component discussed below
-              fits every version of the robot, and each introduces clear
-              engineering trade-offs.
+              To stay standing, the robot has to know both <em>which way it is
+              leaning</em> and <em>how fast that lean is changing</em>—hundreds
+              of times every second.
             </p>
 
-            <h3>Microcontrollers: Real-time determinism vs. connectivity</h3>
+            <h2>3. Picking the parts (and the hidden trade-offs)</h2>
             <p>
-              A balancing loop needs deterministic timing. If sensor reads and
-              PWM updates run at irregular intervals, the derivative and
-              integral math breaks down. Two strong contenders for an
-              experimental platform are the <strong>Arduino UNO R4 WiFi</strong>
-              and <strong>ESP32-based development boards</strong>.
-            </p>
-
-            <div class="table-responsive my-4">
-              <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Arduino UNO R4 WiFi</th>
-                    <th>ESP32 Development Board</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Core &amp; Clock</strong></td>
-                    <td>Renesas RA4M1 (Arm Cortex-M4, 48 MHz) + ESP32-S3 radio</td>
-                    <td>Dual-core Xtensa LX6 / LX7 or RISC-V (up to 240 MHz)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Memory</strong></td>
-                    <td>32 KB SRAM / 256 KB Flash</td>
-                    <td>~520 KB SRAM / 4+ MB Flash (typical dev kits)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Real-Time Control</strong></td>
-                    <td>Single-core predictable bare-metal timing; 5V GPIO logic</td>
-                    <td>Hardware timers &amp; FreeRTOS task pinning; 3.3V GPIO logic</td>
-                  </tr>
-                  <tr>
-                    <td><strong>PWM &amp; I/O</strong></td>
-                    <td>Standard timers; 14 digital I/O, built-in DAC &amp; CAN</td>
-                    <td>Flexible LEDC high-resolution PWM on most GPIOs</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Telemetry Trade-off</strong></td>
-                    <td>Wi-Fi handled via bridge MCU (serial overhead if abused)</td>
-                    <td>Core 0 handles Wi-Fi/WebSockets; Core 1 dedicated to PID loop</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p>
-              The UNO R4 WiFi offers familiar 5V tolerance and a clean Cortex-M4
-              FPU for floating-point filter math, whereas an ESP32 gives
-              substantially higher clock headroom, higher-resolution PWM, and
-              dual-core isolation so Wi-Fi telemetry does not stall the balancing
-              interrupt.
-            </p>
-
-            <h3>IMU sensors: Measuring motion cleanly</h3>
-            <p>
-              The Inertial Measurement Unit (IMU) is the robot's inner ear. Two
-              widely available options illustrate the generational trade-offs in
-              MEMS sensors: the classic 6-axis <strong>MPU6050</strong> and the
-              9-axis <strong>ICM-20948</strong>.
-            </p>
-
-            <div class="table-responsive my-4">
-              <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                  <tr>
-                    <th>Characteristic</th>
-                    <th>MPU6050 (Legacy 6-Axis)</th>
-                    <th>ICM-20948 (Modern 9-Axis)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Axes</strong></td>
-                    <td>3-axis Accelerometer + 3-axis Gyroscope</td>
-                    <td>3-axis Accel + 3-axis Gyro + 3-axis Magnetometer</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Bus &amp; Sampling</strong></td>
-                    <td>I2C (up to 400 kHz); Gyro up to 8 kHz internal</td>
-                    <td>SPI (up to 7 MHz) or I2C; fast burst reads</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Noise &amp; Drift</strong></td>
-                    <td>Higher zero-rate drift; many clone modules on market</td>
-                    <td>Significantly lower noise floor and better thermal stability</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Logic Level</strong></td>
-                    <td>3.3V core (often paired with 5V breakout regulator)</td>
-                    <td>1.8V core (requires level-shifted 3.3V breakout board)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p>
-              For single-axis balancing, a 200 Hz to 500 Hz sampling loop is a
-              practical baseline target—fast enough to observe rapid tilts
-              without saturating I2C bandwidth. While the MPU6050 works well for
-              initial bench experiments, the ICM-20948's SPI support and cleaner
-              gyroscope noise characteristics reduce downstream filtering pain.
-            </p>
-
-            <h3>Motors, servos, and motor drivers</h3>
-            <p>
-              Actuator choice is where mechanical intent meets electrical
-              reality:
+              Choosing hardware for a balancing concept is full of surprises. A
+              part that works fine for a toy rover can completely sabotage a
+              balancing loop:
             </p>
             <ul>
               <li>
-                <strong>DC geared motors:</strong> For a two-wheel balancing
-                base, bidirectional DC geared motors (ideally with quadrature
-                encoders) provide continuous 360&deg; rotation, rapid direction
-                reversal, and enough torque to accelerate the wheelbase beneath a
-                falling chassis. High gear ratios add torque but reduce top wheel
-                speed—if the robot tilts faster than the wheels can sprint
-                underneath it, it falls.
+                <strong>The Brain (Arduino UNO R4 WiFi vs. ESP32):</strong>
+                A balancing robot runs a tight stopwatch loop. If the processor
+                pauses for even a split second to send Wi-Fi updates, the robot
+                hits the floor. The <strong>Arduino UNO R4 WiFi</strong> brings
+                friendly 5V compatibility and steady timing, while an
+                <strong>ESP32</strong> offers higher speed and two processor
+                cores—one can run the balancing loop undisturbed while the other
+                streams live graphs over Wi-Fi.
               </li>
               <li>
-                <strong>MG996R and SG90 servos:</strong> Standard hobby servos
-                are position-controlled actuators designed for limited angular
-                sweeps (typically 0&deg;–180&deg;), not high-speed wheel drive.
-                A micro <strong>SG90</strong> lacks the torque to move a heavy
-                chassis, while a metal-gear <strong>MG996R</strong> is far more
-                relevant if your design uses a shifting counterweight arm or
-                stabilizing linkage rather than wheels. Even then, standard
-                servo gearboxes introduce latency and backlash that must be
-                factored into the control loop.
+                <strong>The Inner Ear (MPU6050):</strong> Just like the fluid in
+                your inner ear, an Inertial Measurement Unit (IMU) such as the
+                <strong>MPU6050</strong> (or newer sensors like the ICM-20948)
+                senses motion and tilt across three axes.
               </li>
               <li>
-                <strong>L298N motor driver:</strong> The L298N dual H-bridge is
-                inexpensive and rugged for early bench testing with PWM speed
-                control, yet it relies on older bipolar transistor architecture
-                that drops roughly 1.8V to 2.5V across the driver—wasting battery
-                energy as heat and starving motors of peak voltage. For a
-                refined build, modern MOSFET drivers (such as TB6612FNG or
-                DRV8871) deliver cooler operation and crisper low-voltage
-                response.
+                <strong>The Muscles (DC Motors vs. Servos &amp; L298N):</strong>
+                A two-wheeled balancer needs continuous 360-degree spinning
+                wheels, which is why DC geared motors (paired with an H-bridge
+                driver like the <strong>L298N</strong>) fit wheel bases, whereas
+                positional servos like the <strong>MG996R</strong> or
+                <strong>SG90</strong> make more sense if you are swinging a
+                counterweight arm instead of spinning wheels.
+              </li>
+              <li>
+                <strong>Power (The silent troublemaker):</strong> Every time a
+                robot slams its motors from forward to reverse to catch a fall,
+                they gulp a huge burst of electricity. Weak batteries (like a
+                standard 9V block) sag instantly, resetting the microcontroller
+                mid-balance. Giving motors their own battery supply (such as a
+                2S/3S LiPo pack) while regulating a clean 5V rail (for example
+                with an <strong>LM2596</strong> buck converter) keeps the brain
+                from fainting when the muscles work hard.
               </li>
             </ul>
 
-            <h3>Power management</h3>
+            <h2>4. The sensor dilemma: Two sensors telling opposite lies</h2>
             <p>
-              Power issues masquerade as software bugs more often than almost
-              anything else in robotics. A balancing robot experiences sharp
-              current spikes whenever both motors slam from forward to reverse to
-              catch a fall.
+              Even with an MPU6050 bolted cleanly onto the frame, reading the
+              "true" angle is trickier than it looks. Inside the chip sit two
+              helpers that disagree whenever the robot moves:
             </p>
             <ul>
               <li>
-                <strong>Battery selection:</strong> Standard 9V or AA alkaline
-                cells sag catastrophically under motor stall currents. A 2S
-                (7.4V) or 3S (11.1V) LiPo or high-discharge 18650 Li-ion pack
-                provides the current headroom needed for sudden torque reversals.
+                <strong>The Accelerometer</strong> tracks Earth's gravity. When
+                the robot sits still, it knows upright accurately—but the second
+                the wheels vibrate or dart forward, horizontal shaking tricks it
+                into thinking the robot just tipped sideways.
               </li>
               <li>
-                <strong>Voltage regulation (LM2596):</strong> Stepping battery
-                voltage down to a clean 5V rail via an <strong>LM2596</strong>
-                buck converter is far more efficient than linear regulators,
-                though bulk decoupling capacitors are still essential near both
-                the motor driver and microcontroller.
-              </li>
-              <li>
-                <strong>Electrical noise and grounding:</strong> Motor brushes
-                and H-bridge PWM switching inject high-frequency noise onto
-                shared supply lines. Routing high-current motor power separately
-                from sensitive IMU/microcontroller traces—joined cleanly at a
-                single star-ground point—prevents brownouts and corrupted sensor
-                reads.
+                <strong>The Gyroscope</strong> measures how fast the robot is
+                spinning. It ignores wheel bumps completely, giving smooth,
+                instant tilt changes—yet tiny calibration errors slowly pile up
+                over time, making the robot "drift" and think straight up is
+                somewhere crooked.
               </li>
             </ul>
-
-            <h2>4. The sensor challenge: Understanding actual orientation</h2>
             <p>
-              Even with an IMU bolted squarely to the frame, knowing the robot's
-              <em>true</em> angle is surprisingly tricky. Both sensors inside an
-              IMU tell partial truths—and different lies.
-            </p>
-            <p>
-              A 3-axis <strong>accelerometer</strong> measures linear
-              acceleration plus Earth's gravity vector. When the robot is
-              stationary, simple trigonometry reveals the tilt angle:
-            </p>
-            <div class="p-3 my-4 rounded-3 border bg-light font-monospace text-center">
-              &theta;<sub>acc</sub> = atan2(a<sub>x</sub>, &radic;(a<sub>y</sub>&sup2; + a<sub>z</sub>&sup2;))
-            </div>
-            <p>
-              The moment the robot accelerates forward or vibrates on its wheels,
-              however, horizontal acceleration mixes with gravity, tricking the
-              accelerometer into thinking the robot just tilted sharply.
-            </p>
-            <p>
-              A 3-axis <strong>gyroscope</strong> measures angular velocity
-              (&omega; in degrees/sec) and shrugs off linear wheel acceleration.
-              Integrating angular rate over each sample interval &Delta;t gives a
-              smooth, responsive angle estimate:
-            </p>
-            <div class="p-3 my-4 rounded-3 border bg-light font-monospace text-center">
-              &theta;<sub>gyro</sub>(t) = &theta;(t &minus; &Delta;t) + &omega;<sub>measured</sub> &middot; &Delta;t
-            </div>
-            <p>
-              Unfortunately, every real gyroscope has a tiny nonzero bias offset.
-              Integrating even a 0.2&deg;/s bias for 30 seconds adds 6&deg; of
-              phantom tilt—meaning the robot confidently drives itself right off
-              balance chasing a drift error.
+              The fix is <strong>sensor fusion</strong>. A lightweight
+              <strong>complementary filter</strong> blends both together—like
+              closing your eyes while spinning in a chair (gyroscope) and
+              opening them every second to check the horizon (accelerometer).
+              More advanced builds use a <strong>Kalman filter</strong> to weigh
+              sensor noise statistically on the fly.
             </p>
 
-            <h3>Sensor calibration and fusion</h3>
+            <h2>5. Teaching the robot how hard to push: PID control</h2>
             <p>
-              To solve this, we first calibrate zero-rate bias offsets at startup
-              while stationary, apply basic low-pass filtering against motor
-              vibration, and combine both sensors using <strong>sensor
-              fusion</strong>:
-            </p>
-
-            <div class="table-responsive my-4">
-              <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                  <tr>
-                    <th>Approach</th>
-                    <th>How It Works</th>
-                    <th>Strengths &amp; Trade-offs</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Complementary Filter</strong></td>
-                    <td>High-pass filters the fast gyroscope integration and low-pass filters the drift-free accelerometer: <code>&theta; = &alpha;(&theta;<sub>prev</sub> + &omega;&Delta;t) + (1&minus;&alpha;)&theta;<sub>acc</sub></code> (e.g. &alpha; = 0.98)</td>
-                    <td>Tiny CPU footprint, deterministic runtime, trivial to tune (&alpha;), ideal starting point for 8-bit/32-bit MCUs.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Kalman Filter</strong></td>
-                    <td>Models system state (angle + gyro bias) and dynamically weighs prediction vs. measurement noise covariances (Q, R) at each step.</td>
-                    <td>Tracks and estimates gyro bias online; superior under variable noise if tuned well, but mathematically heavier and harder to parameterize.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p>
-              If orientation estimation lags behind reality by even 20
-              milliseconds or exaggerates tilt during acceleration, the control
-              loop reacts to yesterday's physics—turning minor vibrations into
-              violent falls.
-            </p>
-
-            <h2>5. The control system: Understanding PID</h2>
-            <p>
-              Once we have a clean estimate of the current angle &theta;, we need
-              a mathematical rule that converts tilt error into motor effort.
-              The classic workhorse here is the <strong>PID controller</strong>
-              (Proportional–Integral–Derivative).
-            </p>
-            <p>
-              First, we compute the error between our target upright angle
-              (typically near 0&deg;, or the true mechanical balance point) and
-              the measured angle:
-            </p>
-            <div class="p-3 my-4 rounded-3 border bg-light font-monospace text-center">
-              e(t) = &theta;<sub>target</sub> &minus; &theta;<sub>measured</sub>
-              &nbsp;&nbsp;|&nbsp;&nbsp;
-              u(t) = K<sub>p</sub>&middot;e(t) + K<sub>i</sub>&middot;&int;e(&tau;)d&tau; + K<sub>d</sub>&middot;(de(t)/dt)
-            </div>
-            <ul>
-              <li>
-                <strong>Proportional (K<sub>p</sub>):</strong> Pushes harder the
-                farther the robot leans from upright. Too little K<sub>p</sub>
-                and the robot slowly tips over; too much and it violently
-                overshoots past vertical.
-              </li>
-              <li>
-                <strong>Integral (K<sub>i</sub>):</strong> Accumulates lingering
-                error over time to eliminate steady-state lean (for example, if
-                the battery is mounted slightly off-center). Left unchecked,
-                integral windup causes slow, creeping oscillations.
-              </li>
-              <li>
-                <strong>Derivative (K<sub>d</sub>):</strong> Responds to how
-                <em>fast</em> the angle is changing—acting as electronic damping
-                that slows the swing as the robot approaches upright. In practice,
-                using the gyroscope's angular rate directly (&minus;K<sub>d</sub>&middot;&omega;)
-                avoids noisy numerical differentiation of the fused angle.
-              </li>
-            </ul>
-
-            <h3>Why PID tuning is harder than the formula looks</h3>
-            <p>
-              In textbooks, PID looks effortless. On physical hardware, three
-              frustrations emerge immediately:
+              Once the robot knows its true tilt angle, it needs a rule to turn
+              that lean into wheel speed. Engineers usually start with a
+              <strong>PID controller</strong>—three simple ideas working
+              together like a human driver:
             </p>
             <ul>
               <li>
-                <strong>Oscillation and overshoot:</strong> Because a tall
-                chassis has inertia, driving wheels back under the CoM leaves
-                the robot carrying momentum as it passes 0&deg;. Without enough
-                damping (K<sub>d</sub>), it overshoots backward, corrects
-                again, and enters a growing wobble.
+                <strong>Proportional (P — React to now):</strong> The farther
+                you lean, the harder the wheels push back. Too gentle and you
+                topple; too aggressive and you rocket past upright.
               </li>
               <li>
-                <strong>Sensor noise amplification in D-term:</strong> High-frequency
-                gearbox vibration shows up as jagged jumps in error. Multiplying
-                those tiny jumps by K<sub>d</sub> causes motors to jitter
-                audibly and waste power.
+                <strong>Integral (I — Fix lingering bias):</strong> If the
+                battery sits slightly off-center, the robot keeps drifting one
+                way. The integral term notices that stubborn lean and gently
+                trims it out.
               </li>
               <li>
-                <strong>The empirical tuning loop:</strong> You cannot compute
-                perfect gains purely from a spreadsheet when friction, tire
-                flex, and battery voltage vary. Tuning usually proceeds
-                experimentally: zero out K<sub>i</sub> and K<sub>d</sub>, raise
-                K<sub>p</sub> until the robot starts oscillating around balance,
-                introduce K<sub>d</sub> to damp out the swing, and finally add
-                just enough K<sub>i</sub> to hold position without drift.
+                <strong>Derivative (D — Look ahead and brake):</strong> Watches
+                how fast the robot is swinging toward vertical and eases off the
+                throttle just in time—acting like shock absorbers so it stops
+                smoothly instead of rocking back and forth.
               </li>
             </ul>
-
-            <h2>6. The motor control challenge</h2>
             <p>
-              Even a mathematically spotless PID output <code>u(t)</code> faces
-              a rude awakening when converted into PWM duty cycles for physical
-              DC motors:
-            </p>
-            <ul>
-              <li>
-                <strong>Mapping sign and magnitude:</strong> The sign of
-                <code>u(t)</code> sets the H-bridge direction pins (forward vs.
-                reverse), while its clamped magnitude maps to an 8-bit or
-                12-bit PWM duty cycle.
-              </li>
-              <li>
-                <strong>The dead zone (stiction):</strong> Real geared motors
-                have static friction. Sending a 10% or 15% PWM signal often just
-                makes the windings hum without turning the wheel at all. Around
-                vertical—where tiny 0.5&deg; corrections matter most—the robot
-                drifts silently through the dead band until the error grows big
-                enough to break stiction all at once, triggering an abrupt lurch.
-                Adding a minimum PWM feedforward offset helps bypass this dead
-                zone.
-              </li>
-              <li>
-                <strong>Response delay and torque limits:</strong> Motor
-                inductance, gear backlash, and rotor inertia mean wheels do not
-                reach commanded speed instantaneously. If the tilt exceeds the
-                motor's maximum stall-torque recovery envelope, no software
-                tuning can save it.
-              </li>
-              <li>
-                <strong>Asymmetric left/right motors:</strong> Two "identical"
-                off-the-shelf DC gearmotors rarely spin at the exact same speed
-                for a given PWM value due to brush friction and manufacturing
-                tolerances—causing the robot to yaw or drift sideways unless
-                closed-loop wheel encoders equalize their velocity.
-              </li>
-            </ul>
-
-            <h2>7. Mechanical design and stability</h2>
-            <p>
-              Software cannot out-compute bad mechanics. Several physical design
-              choices dictate whether a controller has a fighting chance:
-            </p>
-            <ul>
-              <li>
-                <strong>Center of gravity placement:</strong> Counterintuitively,
-                placing the heaviest mass (like the battery pack) <em>too
-                low</em> right between the axles makes the chassis behave like a
-                short broomstick—it falls faster angularly and demands ultra-fast
-                motor response. Placing mass slightly higher increases rotational
-                inertia and slows the initial tip-over rate, provided the motors
-                have enough torque to move it.
-              </li>
-              <li>
-                <strong>Structural rigidity:</strong> If the frame flexes,
-                plastic mounts bend, or the IMU is glued onto a vibrating
-                standoff, the sensor measures chassis wobble rather than true
-                body tilt—adding phase lag that breaks PID stability.
-              </li>
-              <li>
-                <strong>Wheel diameter and traction:</strong> Larger wheels
-                cover more ground per motor revolution and absorb small floor
-                imperfections, while reducing effective torque at the contact
-                patch. Slippery tires or loose couplings between motor shafts
-                and hubs ruin control authority instantly.
-              </li>
-            </ul>
-
-            <h2>8. Real-world engineering challenges</h2>
-            <p>
-              Because this exploration focuses on system design prior to
-              completing full bench-tested hardware integration, it is important
-              to distinguish <strong>anticipated engineering failure modes</strong>
-              (derived from control theory and embedded systems physics) from
-              <strong>experimentally verified field bugs</strong>. Every item
-              below represents an anticipated bottleneck that must be
-              systematically isolated during prototyping:
+              Even with clean PID math, physical motors fight back. Cheap plastic
+              gearboxes have a <strong>dead zone</strong>: send a tiny 10% power
+              signal and the gears just hum without turning, meaning tiny
+              corrections near upright get ignored until the robot suddenly
+              lurches.
             </p>
 
-            <div class="table-responsive my-4">
-              <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                  <tr>
-                    <th>Anticipated Challenge</th>
-                    <th>Why It Happens</th>
-                    <th>Impact on Balancing</th>
-                    <th>Investigation / Mitigation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Sensor noise &amp; vibration</strong></td>
-                    <td>Gearbox chatter and wheel bumps excite the MEMS accelerometer.</td>
-                    <td>Corrupts tilt angle and triggers violent D-term jitter.</td>
-                    <td>Vibration-damped IMU mounting; hardware DLPF + software low-pass filter.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Incorrect angle estimation</strong></td>
-                    <td>Poor filter weighting or misaligned IMU axes on the chassis.</td>
-                    <td>Robot chases false vertical and drives steadily in one direction.</td>
-                    <td>Log raw vs. fused angles at rest and during hand-tilting; measure mechanical offset.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Gyroscope drift</strong></td>
-                    <td>Thermal shifts and uncalibrated zero-rate bias accumulate over time.</td>
-                    <td>Gradual lean creep until actuators saturate.</td>
-                    <td>Startup stationary bias averaging; fuse with accelerometer or Kalman bias state.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>PID oscillation</strong></td>
-                    <td>Excessive K<sub>p</sub>, insufficient K<sub>d</sub>, or integral windup.</td>
-                    <td>Self-sustaining back-and-forth rocking that grows until collapse.</td>
-                    <td>Reduce K<sub>p</sub>, add derivative damping on gyro rate, clamp integral accumulator.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Motor response latency</strong></td>
-                    <td>Gearbox backlash, winding inductance, and PWM frequency mismatch.</td>
-                    <td>Phase lag turns corrective forces into destabilizing pushes.</td>
-                    <td>Use higher-frequency PWM, low-backlash gears, and tighten mechanical couplings.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Insufficient motor torque</strong></td>
-                    <td>Chassis mass/height exceeds gearmotor stall recovery capacity.</td>
-                    <td>Robot recovers tiny tilts but collapses immediately under real bumps.</td>
-                    <td>Calculate worst-case recovery torque; shorten moment arm or upgrade motors.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Battery voltage fluctuations</strong></td>
-                    <td>As LiPo cells discharge (e.g. 8.4V &rarr; 6.6V), same PWM produces less torque.</td>
-                    <td>Controller tuned on a full battery becomes sluggish 15 minutes later.</td>
-                    <td>Measure pack voltage via ADC and scale PID output inversely with V<sub>batt</sub>.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Power supply instability</strong></td>
-                    <td>Sudden motor reversal draws multi-amp spikes, sagging shared rails.</td>
-                    <td>Brownout resets the MCU or freezes the I2C bus mid-balance.</td>
-                    <td>Separate motor supply from regulated logic rail; add bulk electrolytic + ceramic caps.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Electrical interference (EMI)</strong></td>
-                    <td>Unshielded motor wires run right beside I2C sensor jumpers.</td>
-                    <td>Dropped IMU packets or garbled reads freeze orientation updates.</td>
-                    <td>Twist motor leads, shorten I2C wires with strong pull-ups, or switch to SPI.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>MCU processing delays</strong></td>
-                    <td>Blocking <code>Serial.print()</code>, <code>delay()</code>, or Wi-Fi callbacks stall the loop.</td>
-                    <td>Variable &Delta;t breaks integration and derivative timing assumptions.</td>
-                    <td>Pin control loop to fixed hardware timer interrupt; defer logging asynchronously.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Unbalanced weight distribution</strong></td>
-                    <td>Asymmetric battery or wiring shifts CoG away from geometric center.</td>
-                    <td>Robot must constantly accelerate forward or backward just to stay upright.</td>
-                    <td>Re-balance physical mass symmetrically; trim target angle offset carefully.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Surface sensitivity</strong></td>
-                    <td>Carpet adds rolling resistance and cushions wheels; tile risks wheel slip.</td>
-                    <td>Gains tuned on wood fail or chatter on carpet.</td>
-                    <td>Use high-grip rubber tires and test adaptive or gain-scheduled profiles per surface.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Calibration difficulties</strong></td>
-                    <td>Holding a narrow robot perfectly vertical during startup calibration is error-prone.</td>
-                    <td>Incorrect zero reference introduces permanent directional drift.</td>
-                    <td>Store factory calibration in non-volatile flash; build a repeatable alignment jig.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2>9. The proposed control architecture</h2>
+            <h2>6. How the whole loop talks together</h2>
             <p>
-              Pulling these pieces together yields a strict, deterministic
-              closed-loop feedback pipeline. Every iteration executes on a fixed
-              timing tick (for example, every 2–5 ms):
+              Put every piece together and a self-balancing robot turns into one
+              fast, never-ending conversation between physics, sensors, and
+              motors—repeating hundreds of times a second:
             </p>
 
             <figure class="my-4 p-3 rounded-3 border bg-white text-center">
@@ -805,124 +365,67 @@
                 <text x="430" y="295" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#647381">Continuous deterministic control cycle (200–500 Hz fixed timer loop)</text>
               </svg>
               <figcaption class="small text-muted mt-2">
-                Conceptual closed-loop feedback architecture separating high-frequency stabilization from asynchronous telemetry.
+                The balancing loop never rests: read the sensor, blend out noise, compute the error, and nudge the motors—hundreds of times per second.
               </figcaption>
             </figure>
 
-            <ol>
-              <li>The IMU continuously samples raw 3-axis acceleration and angular velocity.</li>
-              <li>The microcontroller reads those values over I2C or SPI on a fixed timer tick.</li>
-              <li>A sensor fusion filter estimates the true pitch angle (&theta;) and angular rate (&omega;).</li>
-              <li>The controller computes deviation from the target balance angle.</li>
-              <li>The PID controller calculates corrective effort with anti-windup clamping.</li>
-              <li>Motor mapping compensates for dead zones and drives H-bridge PWM and direction pins.</li>
-              <li>Motors accelerate the base beneath the center of mass to restore equilibrium.</li>
-              <li>The IMU immediately observes the resulting physical angle change.</li>
-              <li>The cycle repeats continuously without blocking delays.</li>
-            </ol>
-
-            <h2>10. Beyond the initial prototype</h2>
+            <h2>7. Anticipated real-world roadblocks</h2>
             <p>
-              Once a baseline prototype stabilizes reliably on a flat floor, the
-              platform turns into a rich sandbox for higher-level systems work:
+              Before wiring everything onto a frame and hoping for magic, it
+              helps to separate <strong>anticipated engineering failure modes</strong>
+              (predicted from physics and electronics) from bugs you only uncover
+              once hardware hits the floor. Here are the top bottlenecks to
+              isolate step by step:
             </p>
-            <ul>
-              <li>
-                <strong>Wi-Fi telemetry &amp; web dashboards:</strong> Using the
-                ESP32 or UNO R4 WiFi radio to stream non-blocking UDP/WebSocket
-                packets to a browser UI—plotting live tilt angle, angular
-                velocity, individual P/I/D contributions, and motor PWM in real
-                time. Without live telemetry, PID tuning feels like debugging in
-                the dark.
-              </li>
-              <li>
-                <strong>Live gain tuning &amp; web controls:</strong> Adjusting
-                gains and driving directional waypoints over a web dashboard
-                without reflashing firmware every 30 seconds.
-              </li>
-              <li>
-                <strong>Digital twins &amp; simulation:</strong> Modeling the
-                chassis mass, inertia, and motor curves in simulation tools
-                (such as Gazebo or MuJoCo) lets you test disturbance scenarios
-                safely before risking real hardware crashes.
-              </li>
-              <li>
-                <strong>Advanced control beyond PID:</strong> Comparing
-                classical PID against state-space <strong>Linear Quadratic
-                Regulators (LQR)</strong>, adaptive gain scheduling, or
-                reinforcement learning policies trained in simulation.
-              </li>
-            </ul>
 
             <div class="table-responsive my-4">
               <table class="table table-bordered align-middle">
                 <thead class="table-light">
                   <tr>
-                    <th>Control Approach</th>
-                    <th>Key Strengths</th>
-                    <th>Key Limitations</th>
+                    <th>What Goes Wrong</th>
+                    <th>Why It Happens</th>
+                    <th>How to Tackle It</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Classical PID</strong></td>
-                    <td>Intuitive, lightweight, requires no exact physical CAD model to start experimenting.</td>
-                    <td>Struggles when handling multiple coupled states (angle + wheel position + yaw) simultaneously.</td>
+                    <td><strong>Shaky sensor readings</strong></td>
+                    <td>Motor and gear vibrations confuse the accelerometer.</td>
+                    <td>Mount the IMU firmly away from vibration and blend with the gyroscope.</td>
                   </tr>
                   <tr>
-                    <td><strong>LQR (State-Space)</strong></td>
-                    <td>Balances angle and wheel position in one mathematically optimal gain matrix.</td>
-                    <td>Requires reasonably accurate estimates of chassis inertia, mass, and motor constants.</td>
+                    <td><strong>Gradual lean &amp; drift</strong></td>
+                    <td>Unbalanced weight or tiny gyro drift fools the robot about "zero."</td>
+                    <td>Calibrate while still at startup and balance the battery near the center.</td>
                   </tr>
                   <tr>
-                    <td><strong>Adaptive / Auto-Tuning</strong></td>
-                    <td>Adjusts gains dynamically as battery voltage drops or payload mass changes.</td>
-                    <td>More complex validation; unstable adaptation rules can diverge rapidly.</td>
+                    <td><strong>Rocking back and forth</strong></td>
+                    <td>PID gains are too aggressive or lack derivative braking.</td>
+                    <td>Tune one knob at a time (start with P, damp with D, finish with I) using live Wi-Fi telemetry.</td>
                   </tr>
                   <tr>
-                    <td><strong>ML / Reinforcement Learning</strong></td>
-                    <td>Learns nonlinear recovery behaviors across rough surfaces in simulation.</td>
-                    <td>Sim-to-real transfer gaps and higher compute demands on tiny microcontrollers.</td>
+                    <td><strong>Power brownouts &amp; lag</strong></td>
+                    <td>Sudden motor reversals dip battery voltage, or print logs stall the loop.</td>
+                    <td>Separate motor and logic power rails, keep loop timing fixed, and test on one axis before adding carpet or bumps.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h2>11. Experimental roadmap</h2>
-            <p>
-              Trying to wire every component and run a full balancing loop on
-              day one almost guarantees confusion when something fails. A
-              phased experimental roadmap isolates one variable at a time:
-            </p>
-            <ol>
-              <li><strong>Phase 1 — Inverted pendulum physics:</strong> Model chassis dimensions, mass, CoG height, and minimum required motor torque before purchasing parts.</li>
-              <li><strong>Phase 2 — IMU characterization:</strong> Connect the IMU alone, verify bus stability, measure raw noise floor, and implement stationary calibration.</li>
-              <li><strong>Phase 3 — Orientation estimation:</strong> Implement a complementary filter (and optionally Kalman filter) and validate clean angle tracking against physical hand tilts and linear shakes.</li>
-              <li><strong>Phase 4 — Individual motor bench testing:</strong> Characterize dead zones, direction switching, voltage drop, and asymmetric left/right speed curves with wheels lifted off the ground.</li>
-              <li><strong>Phase 5 — PID controller logic:</strong> Build the fixed-interval timer loop, anti-windup clamping, and dead-band compensation in isolation.</li>
-              <li><strong>Phase 6 — Full loop integration:</strong> Combine IMU fusion, PID output, and motor drivers on the physical frame with a safety tether to prevent hard crashes.</li>
-              <li><strong>Phase 7 — Mechanical refinement:</strong> Adjust battery placement, stiffen frame joints, and eliminate sensor vibration or wheel slip.</li>
-              <li><strong>Phase 8 — Disturbance recovery testing:</strong> Introduce gentle nudges, different floor surfaces, and declining battery states to evaluate robustness.</li>
-              <li><strong>Phase 9 — Telemetry &amp; advanced control:</strong> Stream real-time graphs over Wi-Fi, enable live gain tuning, and explore LQR or alternative tall-structure mechanics.</li>
-            </ol>
-
-            <h2>12. Conclusion</h2>
+            <h2>8. Conclusion: Balance is a conversation</h2>
             <p>
               From across a room, a self-balancing robot looks effortless—almost
-              ordinary. Yet the moment you try to design one from first
-              principles, you discover that balance is not a static state at
-              all. It is a continuous negotiation between gravity, inertia,
-              sensor noise, electrical limits, and microsecond software timing.
+              boring. Yet the moment you try to design one from scratch, you
+              discover that standing upright is never a static pose. It is a
+              non-stop conversation between gravity, sensor noise, battery
+              headroom, and split-second software timing.
             </p>
             <p>
-              This exploration was never just about assembling a checklist of
-              microcontrollers, IMUs, and motor drivers. The deeper engineering
-              challenge lies in building a system capable of observing its own
-              physical state, separating real motion from measurement noise,
-              computing physically realistic corrections, and adapting relentlessly
-              to an unpredictable world. That closed-loop dialogue between math
-              and physics is what makes autonomous stabilization one of the most
-              rewarding problems in engineering.
+              If you want to peek inside the math that makes that sensor loop
+              tick, check out my companion note on
+              <a href="../mathematics-of-robotics-sense-of-direction/index.html">the mathematics of robotics</a>.
+              Once you build a machine that can sense a fall and catch itself,
+              every ordinary wheeled robot starts looking a little too simple.
             </p>
           </div>
           <aside class="blog-post-aside" aria-label="Article navigation">

@@ -60,7 +60,7 @@
         "keywords": ["Spring Boot", "Observability", "Logging", "ELK"],
         "image": "title-card.jpg",
         "imageAlt": "Illustration of a Spring Boot service streaming structured JSON logs through a Logstash pipeline into an Elasticsearch cluster and Kibana dashboard",
-        "readingTime": 7,
+        "readingTime": 5,
         "section": "Observability",
         "featured": true,
         "published": true
@@ -103,55 +103,60 @@
         <header class="blog-post-header" id="blog-post-header"></header>
         <div class="blog-post-columns">
           <div class="blog-post-content" id="blog-article-content">
-          <h2>Overview</h2>
+          <h2>Imagine hunting for a lost receipt across five kitchens</h2>
           <p>
-            The ELK stack (Elasticsearch, Logstash, Kibana) is a common solution
-            for centralized logging. When paired with Spring Boot it enables
-            structured application logs (JSON), powerful searching and
-            aggregation, and rich dashboards for troubleshooting and analytics.
+            Suppose you run five busy restaurant kitchens and a customer calls
+            about a missing order. If every chef writes orders on tiny sticky
+            notes stuffed into different pockets, finding out what went wrong
+            takes forever. Now imagine every ticket automatically stamps an
+            order number and flies onto one central, searchable screen.
           </p>
-
-          <h2>Why use ELK with Spring Boot?</h2>
+          <p>
+            That is the exact problem the <strong>ELK stack</strong> solves for
+            <strong>Spring Boot</strong> apps. When an application grows beyond
+            a single laptop—handling thousands of users across several servers—reading
+            plain text log files by hand stops working. ELK brings three
+            teammates together to turn scattered messages into instant answers:
+          </p>
           <ul>
-            <li>Centralized logs from multiple services and hosts.</li>
             <li>
-              Powerful full-text search and aggregations in Elasticsearch.
+              <strong>Elasticsearch (The Filing Cabinet):</strong> Stores all
+              your logs and searches millions of lines in milliseconds.
             </li>
             <li>
-              Structured JSON logs make filtering and metric extraction
-              reliable.
+              <strong>Logstash / Filebeat (The Delivery Crew):</strong> Picks up
+              logs from your app, cleans them up, and delivers them safely.
             </li>
             <li>
-              Kibana provides dashboards and alerting for operational
-              observability.
+              <strong>Kibana (The Control Screen):</strong> Turns raw logs into
+              charts, error alerts, and searchable dashboards.
             </li>
           </ul>
 
-          <h2>High-level architecture</h2>
+          <h2>How logs travel from your app to your screen</h2>
           <p>
-            Typical flow: <strong>Spring Boot app</strong> → (JSON logs) →
-            <strong>Logstash / Filebeat</strong> →
-            <strong>Elasticsearch</strong> → <strong>Kibana</strong>.
+            Instead of writing messy sentences like
+            <code>"User failed"</code>, we ask Spring Boot to emit neat
+            structured <strong>JSON logs</strong>—like labeled index cards with
+            fields for time, level, and request ID:
           </p>
-          <div class="note">
-            Two common options for shipping logs:
-            <ol>
-              <li>
-                Write JSON logs to files and use Filebeat to forward them to
-                Logstash/Elasticsearch.
-              </li>
-              <li>
-                Let application send logs directly to Logstash over TCP/HTTP
-                (less common in production because of buffering/reliability
-                reasons).
-              </li>
-            </ol>
-          </div>
-
-          <h2>Quick start with Docker Compose (ELK)</h2>
           <p>
-            Run a local ELK for testing. This
-            <strong>is not</strong> production-ready but great for development.
+            <strong>Spring Boot app</strong> &rarr; (JSON log file) &rarr;
+            <strong>Filebeat / Logstash</strong> &rarr;
+            <strong>Elasticsearch</strong> &rarr; <strong>Kibana</strong>.
+          </p>
+          <p>
+            Writing JSON logs to a rotating local file and letting Filebeat ship
+            them in the background is usually safer than blasting logs straight
+            over the network—if the logging server restarts, your app keeps
+            running without dropping a beat.
+          </p>
+
+          <h2>Quick local playground with Docker Compose</h2>
+          <p>
+            Want to see it working on your own machine in minutes? Spin up a
+            local test stack with Docker Compose (great for experimenting, though
+            not meant for production):
           </p>
           <pre><code class="language-yaml"># docker-compose.yml
 version: '3.8'
@@ -186,15 +191,14 @@ volumes:
   esdata:
 </code></pre>
 
-          <h2>Configure Spring Boot to emit JSON logs</h2>
+          <h2>Teaching Spring Boot to speak JSON</h2>
           <p>
-            Structured JSON logs are essential — they simplify parsing and
-            queries later in Kibana. Use
-            <code>logstash-logback-encoder</code> or <code>log4j2</code> JSON
-            layouts.
+            To make logs easy for Kibana to filter, add the Logstash Logback
+            encoder to your <code>pom.xml</code> and point
+            <code>logback-spring.xml</code> at it:
           </p>
 
-          <h3>Maven dependency (logback encoder)</h3>
+          <h3>Maven dependency</h3>
           <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;net.logstash.logback&lt;/groupId&gt;
   &lt;artifactId&gt;logstash-logback-encoder&lt;/artifactId&gt;
@@ -226,14 +230,14 @@ volumes:
   &lt;/root&gt;
 &lt;/configuration&gt;</code></pre>
 
-          <h2>Ship logs: Filebeat &amp; Logstash pipeline</h2>
+          <h2>Shipping logs with Filebeat &amp; Logstash</h2>
           <p>
-            Write to a rotating log file. Filebeat tails it and sends events to
-            Logstash where you parse, enrich, and forward to Elasticsearch.
+            Once Spring Boot writes to a rotating file (for example via
+            <code>logging.file.name: ./logs/app.log</code>), Filebeat watches
+            that file and hands new lines to Logstash:
           </p>
-
-          <h3>Example Logstash pipeline (logstash/pipeline/logstash.conf)</h3>
-          <pre><code class="language-plain">input {
+          <pre><code class="language-plain"># logstash/pipeline/logstash.conf
+input {
   beats { port => 5044 }
 }
 
@@ -250,26 +254,15 @@ output {
 }
 </code></pre>
 
-          <h2>Spring Boot example properties (logging)</h2>
-          <pre><code class="language-properties"># application.yml (or application.properties)
-logging:
-  file:
-    name: ./logs/app.log
-  level:
-    root: INFO
-    com.example: DEBUG
-
-# If you want to include MDC fields in logs, set them in your code before logging
-</code></pre>
-
-          <h2>Adding contextual information (MDC)</h2>
+          <h2>The secret weapon: Stamping a Request ID (MDC)</h2>
           <p>
-            Use <code>org.slf4j.MDC</code> to add request-specific fields such
-            as <code>requestId</code>, <code>userId</code>, or
-            <code>traceId</code>. These fields will appear in the JSON and can
-            be used as filters or terms in Kibana.
+            Remember the order ticket number from the restaurant example? In
+            Spring Boot, <strong>MDC (Mapped Diagnostic Context)</strong> is
+            how you stamp a unique <code>requestId</code> onto every log line
+            for a single user request—so you can trace one click from start to
+            finish in Kibana without drowning in everyone else's logs:
           </p>
-          <pre><code class="language-java">// Example filter that sets MDC values
+          <pre><code class="language-java">// Stamps a unique requestId on every log line during one HTTP call
 public class MdcFilter extends OncePerRequestFilter {
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -278,64 +271,27 @@ public class MdcFilter extends OncePerRequestFilter {
       MDC.put("requestId", UUID.randomUUID().toString());
       filterChain.doFilter(request, response);
     } finally {
-      MDC.clear();
+      MDC.clear(); // Always clean up when the request ends
     }
   }
 }
 </code></pre>
 
-          <h2>Searching and visualizing in Kibana</h2>
-          <p>
-            Once logs land in Elasticsearch, use Kibana to create index patterns
-            (e.g., <code>spring-logs-*</code>), discover logs, create
-            visualizations, and build dashboards for SLOs, error rates, or slow
-            endpoints.
-          </p>
-
-          <h2>Best practices</h2>
+          <h2>Four habits that save headaches later</h2>
           <ul>
-            <li>Always emit structured logs (JSON) for ease of parsing.</li>
-            <li>Use MDC for contextual fields — traceId, requestId, userId.</li>
-            <li>
-              Avoid logging sensitive data (PII, secrets) — filter them out in
-              Logstash if necessary.
-            </li>
-            <li>
-              Use rolling files and retention policies for Elasticsearch indices
-              (curator or ILM policies).
-            </li>
-            <li>
-              Monitor Elasticsearch health and resource usage: memory and disk
-              are critical.
-            </li>
-            <li>
-              Use log levels carefully: DEBUG in development, INFO/WARN/ERROR in
-              production.
-            </li>
-          </ul>
-
-          <h2>Troubleshooting tips</h2>
-          <ul>
-            <li>
-              If logs are missing, check Filebeat or Logstash pipelines’ parsing
-              errors and dead-letter queues.
-            </li>
-            <li>
-              Validate JSON by printing a few lines from the log file and
-              running <code>jq .</code>.
-            </li>
-            <li>
-              Check Elasticsearch index templates and mappings; adjust mappings
-              for long-term storage.
-            </li>
+            <li><strong>Always log structured JSON</strong> so you can filter by field instead of guessing with Ctrl+F.</li>
+            <li><strong>Never log passwords, tokens, or personal secrets</strong>—keep sensitive data out of logs from day one.</li>
+            <li><strong>Rotate and expire old logs</strong> so Elasticsearch does not silently fill up your disk.</li>
+            <li><strong>Keep noisy <code>DEBUG</code> logs off in production</strong> and lean on <code>INFO</code>, <code>WARN</code>, and <code>ERROR</code>.</li>
           </ul>
 
           <h2>Conclusion</h2>
           <p>
-            Integrating ELK with Spring Boot provides a robust logging and
-            observability platform. Start small (local Docker stack),
-            standardize on JSON logs, add contextual MDC fields, and iterate —
-            tune index lifecycles and monitoring before scaling to production.
+            Centralized logging turns troubleshooting from guesswork into calm
+            detective work. Start small with a local Docker setup, switch your
+            Spring Boot logs to JSON, stamp a <code>requestId</code> with MDC,
+            and suddenly tracking down a tricky bug feels like searching a tidy
+            inbox instead of digging through five separate drawers.
           </p>
           </div>
           <aside class="blog-post-aside" aria-label="Article navigation">
