@@ -3,6 +3,32 @@ window.BLOG_CATALOG = {
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "headline": "Mathematics of Robotics: How Do Numbers, Angles and Vectors Give Machines a Sense of Direction?",
+      "description": "How does a robot know if it is leaning forward or falling backward? An engineering exploration of coordinate systems, trigonometry, vectors, MPU6050 sensor math, inverted pendulum physics, PID control, and transformation matrices.",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@type": "Person",
+        "name": "Jestin T Wilson"
+      },
+      "keywords": [
+        "Robotics",
+        "Mathematics",
+        "Control Systems",
+        "PID"
+      ],
+      "image": "posts/mathematics-of-robotics-sense-of-direction/title-card.jpg",
+      "imageAlt": "Minimalist dark technical illustration showing 3D coordinate axes with vector arcs, a central IMU unit circle with trigonometric waves, and a tilted two-wheeled self-balancing robot silhouette with restoring motion arrows",
+      "readingTime": 16,
+      "section": "Robotics & Control",
+      "featured": false,
+      "published": true,
+      "slug": "mathematics-of-robotics-sense-of-direction",
+      "url": "posts/mathematics-of-robotics-sense-of-direction/index.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
       "headline": "Servo vs DC Motors: How Do Machines Know Exactly Where to Move?",
       "description": "How do some motors stop cleanly at 45 degrees while others spin endlessly? A hands-on engineering breakdown of servo vs DC motors, PWM control, L298N drivers, MG996R, SG90, BO geared motors, and closed-loop feedback.",
       "datePublished": "2026-12-05",

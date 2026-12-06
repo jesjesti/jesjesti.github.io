@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mathematics of Robotics: How Do Numbers, Angles and Vectors Give Machines a Sense of Direction? | Jestin T Wilson</title>
+    <meta
+      name="description"
+      content="How does a robot know if it is leaning forward or falling backward? An engineering exploration of coordinate systems, trigonometry, vectors, MPU6050 sensor math, inverted pendulum physics, PID control, and transformation matrices."
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://jesjesti.github.io/blog/posts/mathematics-of-robotics-sense-of-direction/"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Jestin T Wilson" />
+    <meta
+      property="og:title"
+      content="Mathematics of Robotics: How Do Numbers, Angles and Vectors Give Machines a Sense of Direction?"
+    />
+    <meta
+      property="og:description"
+      content="How does a machine know whether it is leaning forward, falling backward, or moving in the wrong direction? Exploring the mathematics behind orientation, MPU6050 sensors, self-balancing physics, and PID control."
+    />
+    <meta
+      property="og:url"
+      content="https://jesjesti.github.io/blog/posts/mathematics-of-robotics-sense-of-direction/"
+    />
+    <meta
+      property="og:image"
+      content="https://jesjesti.github.io/blog/posts/mathematics-of-robotics-sense-of-direction/title-card.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@_jestin_wilson" />
+    <meta
+      name="twitter:title"
+      content="Mathematics of Robotics: How Do Numbers, Angles and Vectors Give Machines a Sense of Direction?"
+    />
+    <meta
+      name="twitter:description"
+      content="How does a machine know whether it is leaning forward, falling backward, or moving in the wrong direction? Exploring the mathematics behind orientation, MPU6050 sensors, self-balancing physics, and PID control."
+    />
+    <meta
+      name="twitter:image"
+      content="https://jesjesti.github.io/blog/posts/mathematics-of-robotics-sense-of-direction/title-card.jpg"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-GQB506EJ1N"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-GQB506EJ1N");
+    </script>
+    <link href="../../../assets/img/custom/favicon.png" rel="icon" />
+    <link
+      href="../../../assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../../../assets/css/blog.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(document.getElementById("blog-article-content"), {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\(", right: "\\)", display: false },
+            ],
+            throwOnError: false,
+          });
+        }
+      });
+    </script>
+    <script id="blog-metadata" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Mathematics of Robotics: How Do Numbers, Angles and Vectors Give Machines a Sense of Direction?",
+        "description": "How does a robot know if it is leaning forward or falling backward? An engineering exploration of coordinate systems, trigonometry, vectors, MPU6050 sensor math, inverted pendulum physics, PID control, and transformation matrices.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": {
+          "@type": "Person",
+          "name": "Jestin T Wilson"
+        },
+        "keywords": ["Robotics", "Mathematics", "Control Systems", "PID"],
+        "image": "title-card.jpg",
+        "imageAlt": "Minimalist dark technical illustration showing 3D coordinate axes with vector arcs, a central IMU unit circle with trigonometric waves, and a tilted two-wheeled self-balancing robot silhouette with restoring motion arrows",
+        "readingTime": 16,
+        "section": "Robotics & Control",
+        "featured": false,
+        "published": true
+      }
+    </script>
+  </head>
+  <body class="blog-post-page">
+    <header class="blog-site-nav">
+      <nav class="container blog-nav-inner" aria-label="Main navigation">
+        <a class="blog-brand" href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>Blog &amp; Notes
+        </a>
+        <div class="blog-nav-links">
+          <a class="blog-nav-link" href="../../index.html">
+            <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+            <span>All articles</span>
+          </a>
+          <a class="blog-nav-link" href="../../../index.html">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <span>Portfolio</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="blog-post-layout">
+      <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span>Blog &amp; Notes</span>
+        </a>
+        <i
+          class="bi bi-chevron-right breadcrumb-separator"
+          aria-hidden="true"
+        ></i>
+        <span class="breadcrumb-current" aria-current="page">Article</span>
+      </nav>
+
+      <article>
+        <header class="blog-post-header" id="blog-post-header"></header>
+        <div class="blog-post-columns">
+          <div class="blog-post-content" id="blog-article-content">
+            <p class="lead">
+              <strong>How does a machine know whether it is leaning forward, falling backward, or moving in the wrong direction? Behind every movement lies mathematics.</strong>
+            </p>
+            <p>
+              Humans rarely think about the calculations keeping them upright. When
+              you stand on a moving bus and it suddenly brakes, your inner ear
+              senses tilt, your eyes confirm the horizon shifting, and your ankles
+              flex within milliseconds to keep your body centered over your feet.
+              You do not stop to compute an inverse tangent or integrate angular
+              velocity—your nervous system handles that geometry effortlessly.
+            </p>
+            <p>
+              A robot has no biological intuition. To a microcontroller like an
+              <strong>Arduino UNO R4 WiFi</strong> or an <strong>ESP32</strong>,
+              a chassis sitting on two <strong>100 RPM BO geared DC motors</strong>
+              driven through an <strong>L298N</strong> motor driver is blind silicon
+              wired to copper coils. Even when you bolt on an
+              <strong>MPU6050</strong> accelerometer and gyroscope, the sensor does
+              not whisper, <em>"Careful, we are tipping 8 degrees forward!"</em> It
+              merely sends streams of raw signed integers across an I2C bus.
+            </p>
+            <p>
+              In my earlier notes on
+              <a href="../beyond-balance-self-stabilizing-robot/index.html">the engineering challenges of self-stabilizing robots</a>
+              and
+              <a href="../servo-vs-dc-motors-how-machines-move/index.html">how servo and DC motors know where to move</a>,
+              I focused on hardware trade-offs, power wiring, and actuator limits.
+              This article steps one layer deeper—into the mathematical foundation
+              that turns raw electrical measurements into spatial awareness,
+              orientation, balance, and physical motion.
+            </p>
+
+            <h2>1. Why Does Robotics Need Mathematics?</h2>
+            <p>
+              Imagine opening a serial monitor connected to an MPU6050 sensor for
+              the very first time. Instead of seeing tidy words like
+              <code>upright</code>, <code>leaning left</code>, or
+              <code>falling forward</code>, your screen fills with numbers such as
+              <code>ax = 1420</code>, <code>ay = -310</code>,
+              <code>az = 16290</code>, and <code>gx = 115</code>.
+            </p>
+            <p>
+              Why do sensors output cryptic numbers rather than meaningful
+              directions? Because physical sensors measure analog quantities—tiny
+              deflections of microscopic silicon springs inside a MEMS accelerometer
+              or Coriolis forces inside a vibrating MEMS gyroscope—and convert
+              those tiny voltages into 16-bit signed integers via an Analog-to-Digital
+              Converter (ADC). A silicon chip has no concept of "floor," "sky,"
+              "forward," or "tipping over." It only measures physical change along
+              its own tiny package axes.
+            </p>
+            <p>
+              Mathematics is the translation layer between raw silicon numbers and
+              physical reality. Without mathematics, a microcontroller cannot answer
+              four essential questions required for autonomous motion:
+            </p>
+            <ul>
+              <li>
+                <strong>Where am I?</strong> Defining position in space using
+                coordinate systems and position vectors.
+              </li>
+              <li>
+                <strong>Which way am I tilted or facing?</strong> Converting raw
+                gravity and rotation-rate numbers into angles (pitch, roll, and yaw).
+              </li>
+              <li>
+                <strong>How fast am I moving or falling?</strong> Describing motion
+                with magnitude and direction through velocity and acceleration vectors.
+              </li>
+              <li>
+                <strong>What should my motors do next?</strong> Turning error into
+                smooth corrective wheel torque through control equations such as PID.
+              </li>
+            </ul>
+            <p>
+              In short, sensors give a robot raw numbers; mathematics gives those
+              numbers <em>meaning</em>.
+            </p>
+
+            <h2>2. Understanding Coordinate Systems</h2>
+            <p>
+              Before a single number from a sensor can tell us anything useful,
+              everyone—the sensor, the microcontroller firmware, and the motors—must
+              agree on which direction is positive and which direction is negative.
+              That shared agreement is a <strong>coordinate system</strong>.
+            </p>
+
+            <h3>Cartesian coordinates: X, Y, and Z</h3>
+            <p>
+              Most mobile and balancing robots use a three-dimensional
+              <strong>Cartesian coordinate system</strong> made of three mutually
+              perpendicular axes—<strong>X</strong>, <strong>Y</strong>, and
+              <strong>Z</strong>—meeting at a single origin point \((0, 0, 0)\).
+              To keep directions consistent, engineers follow the
+              <strong>right-hand rule</strong>: point your right index finger along
+              positive <strong>+X</strong> (often forward), curl your middle finger
+              toward positive <strong>+Y</strong> (left, in standard robotics
+              conventions), and your thumb points straight up along positive
+              <strong>+Z</strong>.
+            </p>
+            <p>
+              In 3D space, a rigid robot needs six numbers to describe its complete
+              state—known as <strong>six degrees of freedom (6-DOF)</strong>:
+            </p>
+            <ul>
+              <li>
+                <strong>Three positional coordinates \((x, y, z)\):</strong> Where
+                the robot sits in space (forward/backward, left/right, up/down).
+              </li>
+              <li>
+                <strong>Three rotational angles (roll, pitch, yaw):</strong> How
+                the robot is tilted or turned around each of those three axes.
+              </li>
+            </ul>
+
+            <h3>Local (body) frame vs. global (world) frame</h3>
+            <p>
+              One of the subtlest traps in robotics is forgetting that there are
+              always <em>two</em> coordinate systems in play at the same time:
+            </p>
+            <ul>
+              <li>
+                <strong>The global (world) coordinate frame:</strong> Fixed to the
+                room or floor. In this frame, gravity always points straight down
+                along the world vertical axis, and "forward" might point toward the
+                north wall.
+              </li>
+              <li>
+                <strong>The local (body) coordinate frame:</strong> Bolted directly
+                to the robot's chassis (and to the PCB of the MPU6050). As the
+                robot leans forward by 15&deg; or turns 90&deg; in the room, its
+                local X, Y, and Z axes tilt and rotate <em>with</em> the robot.
+              </li>
+            </ul>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 320"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Comparison of a fixed global world coordinate frame (X_w, Y_w, Z_w) and a tilted local body coordinate frame (X_b, Y_b, Z_b) attached to a self-balancing robot chassis"
+              >
+                <defs>
+                  <marker id="coordBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="coordTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#0c78a7" />
+                  </marker>
+                  <marker id="coordDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#17212b" />
+                  </marker>
+                  <marker id="coordAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#d97706" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="320" rx="12" fill="#f8fbfd" />
+
+                <!-- Left Panel: Global World Frame -->
+                <rect x="20" y="20" width="390" height="280" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="215" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Global (World) Frame</text>
+                <text x="215" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Fixed to the floor &amp; gravity</text>
+
+                <!-- Floor grid hint -->
+                <line x1="75" y1="245" x2="355" y2="245" stroke="#e4ebf1" stroke-width="1.5" />
+                <line x1="115" y1="215" x2="335" y2="215" stroke="#eef3f6" stroke-width="1" />
+
+                <!-- World Axes -->
+                <circle cx="170" cy="230" r="4" fill="#17212b" />
+                <!-- +Z_w (Up) -->
+                <line x1="170" y1="230" x2="170" y2="100" stroke="#149ddd" stroke-width="2.5" marker-end="url(#coordBlue)" />
+                <text x="170" y="88" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#149ddd">+Z (World Up)</text>
+                <!-- +X_w (Forward) -->
+                <line x1="170" y1="230" x2="310" y2="230" stroke="#17212b" stroke-width="2.5" marker-end="url(#coordDark)" />
+                <text x="326" y="234" text-anchor="start" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">+X</text>
+                <!-- +Y_w (Depth/Left) -->
+                <line x1="170" y1="230" x2="105" y2="270" stroke="#0c78a7" stroke-width="2.5" marker-end="url(#coordTeal)" />
+                <text x="90" y="280" text-anchor="end" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0c78a7">+Y</text>
+
+                <!-- Gravity arrow -->
+                <line x1="315" y1="110" x2="315" y2="175" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#coordAmber)" />
+                <text x="315" y="100" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b45309">Gravity (g)</text>
+                <text x="315" y="192" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#647381">Always straight down</text>
+
+                <!-- Right Panel: Local Body Frame -->
+                <rect x="450" y="20" width="390" height="280" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="645" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Local (Body) Frame on Tilted Robot</text>
+                <text x="645" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Axes rotate together with the chassis</text>
+
+                <!-- Ground line -->
+                <line x1="510" y1="262" x2="780" y2="262" stroke="#cbd8e2" stroke-width="2" />
+
+                <!-- Tilted Robot Body (tilted ~20 deg right/forward) -->
+                <g transform="translate(635, 240) rotate(20)">
+                  <rect x="-18" y="-128" width="36" height="120" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="2" />
+                  <!-- MPU6050 chip inside -->
+                  <rect x="-10" y="-82" width="20" height="16" rx="3" fill="#eaf6fb" stroke="#149ddd" stroke-width="1.4" />
+                  <!-- Local +Z_b -->
+                  <line x1="0" y1="-74" x2="0" y2="-155" stroke="#149ddd" stroke-width="2.4" marker-end="url(#coordBlue)" />
+                  <text x="6" y="-158" font-family="sans-serif" font-size="12" font-weight="700" fill="#149ddd">+Z_body</text>
+                  <!-- Local +X_b -->
+                  <line x1="0" y1="-74" x2="88" y2="-74" stroke="#17212b" stroke-width="2.4" marker-end="url(#coordDark)" />
+                  <text x="94" y="-70" font-family="sans-serif" font-size="12" font-weight="700" fill="#17212b">+X_body</text>
+                </g>
+
+                <!-- Wheel at (635, 240) -->
+                <circle cx="635" cy="240" r="22" fill="#eaf6fb" stroke="#17212b" stroke-width="2.5" />
+                <circle cx="635" cy="240" r="7" fill="#149ddd" />
+
+                <!-- Vertical reference dashed line -->
+                <line x1="635" y1="240" x2="635" y2="92" stroke="#9aa8b4" stroke-width="1.5" stroke-dasharray="4 4" />
+                <text x="588" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">World Vertical</text>
+
+                <!-- Tilt Angle Arc -->
+                <path d="M 635 130 A 110 110 0 0 1 672 136" fill="none" stroke="#d97706" stroke-width="2.2" />
+                <text x="660" y="122" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">&theta;</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                Global coordinates stay anchored to the floor and Earth's gravity, while the MPU6050's local body axes tilt along with the robot chassis.
+              </figcaption>
+            </figure>
+
+            <p>
+              Think about what happens when your robot leans forward by angle
+              \(\theta\). Gravity still pulls straight down in the <em>global</em>
+              frame—yet from the MPU6050's <em>local</em> perspective, part of
+              that downward gravity vector now spills onto the sensor's local
+              X-axis! That single geometric insight is how a stationary robot
+              detects tilt.
+            </p>
+
+            <h2>3. Understanding Angles and Trigonometry</h2>
+            <p>
+              Coordinates tell a robot <em>where</em> it is. Angles tell it
+              <em>which way it is leaning or pointing</em>. In robotics, we move
+              constantly between two angular units and three core trigonometric
+              ratios.
+            </p>
+
+            <h3>Degrees vs. radians</h3>
+            <p>
+              Humans love <strong>degrees</strong>: a full circle is \(360^\circ\),
+              a right angle is \(90^\circ\), and a slight lean might be
+              \(4^\circ\). Microcontrollers and C/C++ standard math libraries
+              (<code>sin()</code>, <code>cos()</code>, <code>atan2()</code>),
+              however, speak <strong>radians</strong>.
+            </p>
+            <p>
+              One radian is the angle formed when you wrap a radius length along
+              the edge of a circle. Because a full circumference is \(2\pi r\),
+              a complete \(360^\circ\) turn equals \(2\pi\) radians (roughly
+              \(6.283\text{ rad}\)), and half a turn (\(180^\circ\)) equals
+              \(\pi\) radians:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\theta_{\text{rad}} = \theta_{\text{deg}} \times \frac{\pi}{180}, \qquad \theta_{\text{deg}} = \theta_{\text{rad}} \times \frac{180}{\pi}$$
+            </div>
+            <ul>
+              <li>\(\theta_{\text{rad}}\): Angle measured in radians (dimensionless ratio of arc length to radius).</li>
+              <li>\(\theta_{\text{deg}}\): Angle measured in degrees (\(0^\circ\) to \(360^\circ\) per full rotation).</li>
+              <li>\(\pi\): The circle constant, approximately \(3.14159\).</li>
+            </ul>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4">
+              <strong>Worked Example — Converting Degrees into Radians:</strong><br />
+              Suppose an illustrative self-balancing chassis is tilted forward by
+              \(\theta_{\text{deg}} = 15^\circ\). What is that angle in radians
+              for a C++ trigonometric function?
+              <div class="mt-2">
+                $$\theta_{\text{rad}} = 15^\circ \times \frac{\pi}{180^\circ} = \frac{\pi}{12} \approx 0.2618\text{ rad}$$
+              </div>
+              Passing <code>15</code> directly into <code>sin(15)</code> on an
+              Arduino without converting first is one of the most common early
+              bugs in robotics code—the microcontroller assumes you meant
+              15 radians (over two full circles!) instead of \(15^\circ\).
+            </blockquote>
+
+            <h3>Sine, cosine, and tangent in robotics</h3>
+            <p>
+              Why do trigonometry functions appear everywhere in robotics firmware?
+              Because whenever a robot tilts or drives at an angle, a single
+              slanted measurement must be split into perpendicular X and Z (or X
+              and Y) components:
+            </p>
+            <ul>
+              <li>
+                <strong>Sine (\(\sin\theta\)):</strong> Gives the side
+                <em>opposite</em> the angle relative to the hypotenuse. On a tilted
+                robot, \(\sin\theta\) measures how much of gravity tries to pull
+                the chassis over sideways.
+              </li>
+              <li>
+                <strong>Cosine (\(\cos\theta\)):</strong> Gives the side
+                <em>adjacent</em> to the angle relative to the hypotenuse. When
+                \(\theta = 0^\circ\), \(\cos(0^\circ) = 1\) and
+                \(\sin(0^\circ) = 0\)—meaning 100% of gravity points straight down
+                through the wheels with zero tipping pull.
+              </li>
+              <li>
+                <strong>Tangent (\(\tan\theta = \sin\theta / \cos\theta\)) and
+                <code>atan2(y, x)</code>:</strong> When a sensor gives you two
+                perpendicular components (such as horizontal and vertical
+                acceleration), the inverse tangent recovers the angle \(\theta\).
+                In embedded code, engineers strongly prefer
+                <code>atan2(y, x)</code> over single-argument <code>atan(y / x)</code>
+                because <code>atan2</code> inspects the signs of both inputs to
+                cover the full \(-180^\circ\) to \(+180^\circ\) circle and safely
+                handles division by zero when \(x = 0\).
+              </li>
+            </ul>
+
+            <h3>Pitch, roll, and yaw</h3>
+            <p>
+              To describe 3D orientation without ambiguity, robotics borrows three
+              aerospace rotation names—each tied to one local axis of the chassis:
+            </p>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 280"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Three diagrams showing Roll around the X axis, Pitch around the Y axis for a two-wheeled self-balancing robot, and Yaw around the vertical Z axis"
+              >
+                <defs>
+                  <marker id="rpyBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="rpyAmber" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#d97706" />
+                  </marker>
+                  <marker id="rpyTeal" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#0c78a7" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="280" rx="12" fill="#f8fbfd" />
+
+                <!-- Card 1: Roll -->
+                <rect x="20" y="20" width="260" height="240" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="150" y="48" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#17212b">Roll (&phi;)</text>
+                <text x="150" y="67" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Tilt side-to-side around X-axis</text>
+                <!-- Front view of chassis -->
+                <rect x="92" y="110" width="116" height="60" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" transform="rotate(-12 150 140)" />
+                <!-- Wheels -->
+                <rect x="74" y="138" width="16" height="44" rx="4" fill="#34495a" transform="rotate(-12 150 140)" />
+                <rect x="210" y="138" width="16" height="44" rx="4" fill="#34495a" transform="rotate(-12 150 140)" />
+                <!-- Roll arc -->
+                <path d="M 105 95 A 60 60 0 0 1 195 95" fill="none" stroke="#0c78a7" stroke-width="2.2" marker-end="url(#rpyTeal)" />
+                <circle cx="150" cy="140" r="5" fill="#149ddd" />
+                <text x="150" y="228" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#445565">Sideways banking / uneven wheel lift</text>
+
+                <!-- Card 2: Pitch (Highlighted for self-balancing) -->
+                <rect x="300" y="20" width="260" height="240" rx="10" fill="#eaf6fb" stroke="#149ddd" stroke-width="2" />
+                <text x="430" y="48" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#17212b">Pitch (&theta;) — Key Balance Axis</text>
+                <text x="430" y="67" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#176786">Lean forward/backward around Y-axis</text>
+                <!-- Ground -->
+                <line x1="340" y1="200" x2="520" y2="200" stroke="#b7dced" stroke-width="2" />
+                <!-- Side view of balancing robot -->
+                <g transform="translate(430, 182) rotate(18)">
+                  <rect x="-14" y="-86" width="28" height="82" rx="6" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" />
+                </g>
+                <circle cx="430" cy="182" r="18" fill="#ffffff" stroke="#17212b" stroke-width="2.4" />
+                <circle cx="430" cy="182" r="5" fill="#d97706" />
+                <!-- Pitch arc -->
+                <path d="M 385 102 A 78 78 0 0 1 478 102" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#rpyAmber)" />
+                <text x="430" y="228" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#176786">Primary axis controlled by wheel PID</text>
+
+                <!-- Card 3: Yaw -->
+                <rect x="580" y="20" width="260" height="240" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="710" y="48" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#17212b">Yaw (&psi;)</text>
+                <text x="710" y="67" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">Turn left/right around Z-axis</text>
+                <!-- Top-down view of robot -->
+                <g transform="translate(710, 145) rotate(-25)">
+                  <rect x="-32" y="-22" width="64" height="44" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" />
+                  <rect x="-24" y="-32" width="48" height="8" rx="3" fill="#34495a" />
+                  <rect x="-24" y="24" width="48" height="8" rx="3" fill="#34495a" />
+                  <line x1="0" y1="0" x2="45" y2="0" stroke="#149ddd" stroke-width="2.2" marker-end="url(#rpyBlue)" />
+                </g>
+                <!-- Yaw arc -->
+                <path d="M 665 110 A 56 56 0 0 1 755 110" fill="none" stroke="#149ddd" stroke-width="2.2" marker-end="url(#rpyBlue)" />
+                <text x="710" y="228" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#445565">Heading / steering on the floor</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                Roll, pitch, and yaw describe rotation around the X, Y, and Z axes. On a two-wheeled self-balancing chassis, pitch (&theta;) is the critical forward/backward lean angle.
+              </figcaption>
+            </figure>
+
+            <p>
+              For a two-wheeled self-balancing robot built with 100 RPM BO motors
+              along a shared axle (the Y-axis), <strong>pitch</strong> is the star
+              of the show: leaning forward or backward around the wheel axle.
+              <strong>Yaw</strong> represents turning left or right on the floor
+              when one wheel spins slightly faster than the other, while
+              <strong>roll</strong> stays near zero unless one wheel rolls over a
+              bump or cable.
+            </p>
+
+            <h2>4. Vectors: Giving Direction and Magnitude to Movement</h2>
+            <p>
+              A single number—a <strong>scalar</strong>—only tells you <em>how much</em>:
+              "100 RPM," "5 meters," or "9.81 m/s&sup2;." In robotics, "how much"
+              without "which way" is dangerously incomplete. Knowing a robot is
+              accelerating at \(2\text{ m/s}^2\) does not tell you whether it is
+              speeding forward toward a wall, backing away from a drop-off, or
+              sliding sideways.
+            </p>
+            <p>
+              A <strong>vector</strong> solves this by bundling
+              <strong>magnitude</strong> (size) and <strong>direction</strong>
+              together into one mathematical object:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\vec{r} = \begin{bmatrix} x \\ y \\ z \end{bmatrix}, \qquad \vec{v} = \begin{bmatrix} v_x \\ v_y \\ v_z \end{bmatrix}, \qquad \vec{a} = \begin{bmatrix} a_x \\ a_y \\ a_z \end{bmatrix}$$
+            </div>
+            <ul>
+              <li>\(\vec{r}\): <strong>Position vector</strong> — points from the coordinate origin to the robot's current location \((x, y, z)\).</li>
+              <li>\(\vec{v}\): <strong>Velocity vector</strong> — describes both how fast the robot moves (speed) and in which direction.</li>
+              <li>\(\vec{a}\): <strong>Acceleration vector</strong> — describes how quickly velocity is changing in each axis (including Earth's gravitational pull).</li>
+            </ul>
+
+            <h3>Vector addition, subtraction, and 2D motion</h3>
+            <p>
+              Vectors let machines combine multiple movements or forces cleanly by
+              adding or subtracting matching components. For instance, if a rover
+              drives forward at \(\vec{v}_{\text{wheel}}\) across a floor while a
+              slope or crosswind nudges it sideways with \(\vec{v}_{\text{drift}}\),
+              its net ground velocity is simply \(\vec{v}_{\text{net}} = \vec{v}_{\text{wheel}} + \vec{v}_{\text{drift}}\).
+              Likewise, subtracting two position vectors (\(\vec{r}_{\text{goal}} - \vec{r}_{\text{robot}}\))
+              gives the exact displacement arrow pointing from where the robot is
+              to where it needs to go.
+            </p>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 280"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Two panels illustrating vector magnitude and angle decomposition on the left, and tip-to-tail vector addition of two movement vectors on the right"
+              >
+                <defs>
+                  <marker id="vecBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="vecDark" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#17212b" />
+                  </marker>
+                  <marker id="vecTeal" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#0c78a7" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="280" rx="12" fill="#f8fbfd" />
+
+                <!-- Left Panel: Magnitude and Direction -->
+                <rect x="20" y="20" width="400" height="240" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="220" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Vector Components, Magnitude &amp; Angle</text>
+
+                <!-- Axes -->
+                <line x1="75" y1="220" x2="375" y2="220" stroke="#9aa8b4" stroke-width="1.5" />
+                <line x1="75" y1="220" x2="75" y2="75" stroke="#9aa8b4" stroke-width="1.5" />
+                <text x="382" y="224" font-family="sans-serif" font-size="11.5" fill="#647381">X</text>
+                <text x="71" y="68" font-family="sans-serif" font-size="11.5" fill="#647381">Y</text>
+
+                <!-- Component dashed lines -->
+                <line x1="75" y1="220" x2="315" y2="220" stroke="#0c78a7" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="195" y="238" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0c78a7">v_x = |v| cos(&theta;)</text>
+
+                <line x1="315" y1="220" x2="315" y2="100" stroke="#0c78a7" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="324" y="160" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0c78a7">v_y = |v| sin(&theta;)</text>
+
+                <!-- Vector arrow -->
+                <line x1="75" y1="220" x2="310" y2="103" stroke="#149ddd" stroke-width="3" marker-end="url(#vecBlue)" />
+                <text x="180" y="145" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b" transform="rotate(-26 180 145)">Magnitude ||v||</text>
+
+                <!-- Angle arc -->
+                <path d="M 135 220 A 60 60 0 0 0 128 193" fill="none" stroke="#d97706" stroke-width="2" />
+                <text x="148" y="206" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">&theta;</text>
+
+                <!-- Right Panel: Vector Addition -->
+                <rect x="440" y="20" width="400" height="240" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="640" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Vector Addition (Tip-to-Tail)</text>
+
+                <!-- Axes -->
+                <line x1="490" y1="220" x2="800" y2="220" stroke="#9aa8b4" stroke-width="1.5" />
+                <line x1="490" y1="220" x2="490" y2="75" stroke="#9aa8b4" stroke-width="1.5" />
+
+                <!-- Vector A: (3, 1) scaled -->
+                <line x1="490" y1="220" x2="645" y2="175" stroke="#0c78a7" stroke-width="2.6" marker-end="url(#vecTeal)" />
+                <text x="570" y="210" font-family="sans-serif" font-size="12" font-weight="700" fill="#0c78a7">d&#x2081; = [0.30, 0.10] m</text>
+
+                <!-- Vector B: (1, 2) from tip of A -->
+                <line x1="650" y1="173" x2="700" y2="95" stroke="#17212b" stroke-width="2.6" marker-end="url(#vecDark)" />
+                <text x="712" y="135" font-family="sans-serif" font-size="12" font-weight="700" fill="#17212b">d&#x2082; = [0.10, 0.20] m</text>
+
+                <!-- Resultant Vector A + B -->
+                <line x1="490" y1="220" x2="698" y2="92" stroke="#149ddd" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#vecBlue)" />
+                <text x="572" y="128" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#149ddd" transform="rotate(-31 572 128)">d_total = [0.40, 0.30] m</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                A vector combines magnitude and heading. Breaking vectors into X and Y components lets a robot add multiple movements with straightforward arithmetic.
+              </figcaption>
+            </figure>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4">
+              <strong>Worked Example — Representing and Adding Movement Vectors:</strong><br />
+              Suppose a wheeled robot executes two consecutive floor movements in a
+              global 2D plane: first \(\vec{d}_1 = [0.30,\ 0.10]^T\text{ m}\),
+              then \(\vec{d}_2 = [0.10,\ 0.20]^T\text{ m}\). What is the total
+              displacement vector, total straight-line distance, and heading?
+              <div class="mt-2">
+                $$\vec{d}_{\text{total}} = \vec{d}_1 + \vec{d}_2 = \begin{bmatrix} 0.30 + 0.10 \\ 0.10 + 0.20 \end{bmatrix} = \begin{bmatrix} 0.40 \\ 0.30 \end{bmatrix}\text{ m}$$
+              </div>
+              Using the Pythagorean theorem for magnitude and <code>atan2</code> for heading:
+              <div class="mt-2">
+                $$\|\vec{d}_{\text{total}}\| = \sqrt{0.40^2 + 0.30^2} = \sqrt{0.16 + 0.09} = \sqrt{0.25} = 0.50\text{ m}$$
+                $$\theta_{\text{heading}} = \operatorname{atan2}(0.30,\ 0.40) \approx 0.6435\text{ rad} \approx 36.87^\circ$$
+              </div>
+              <ul>
+                <li>\(\vec{d}_1, \vec{d}_2\): Individual 2D displacement vectors along X (forward) and Y (left) in meters.</li>
+                <li>\(\|\vec{d}_{\text{total}}\|\): Euclidean distance from the starting point to the final position.</li>
+                <li>\(\theta_{\text{heading}}\): Final angle of the robot's net displacement relative to the +X axis.</li>
+              </ul>
+            </blockquote>
+
+            <h2>5. Understanding the Mathematics Behind MPU6050</h2>
+            <p>
+              In a self-balancing project using an Arduino UNO R4 WiFi or ESP32,
+              the <strong>MPU6050</strong> is the robot's inner ear. Inside a
+              4 mm &times; 4 mm package sit two completely different sensing
+              mechanisms—a 3-axis <strong>accelerometer</strong> and a 3-axis
+              <strong>gyroscope</strong>—each speaking its own mathematical
+              language.
+            </p>
+
+            <h3>What the accelerometer actually measures</h3>
+            <p>
+              An accelerometer measures <strong>proper acceleration</strong> along
+              three perpendicular sensor axes: \((a_x, a_y, a_z)\). When the chip
+              sits completely still on your desk, it does <em>not</em> read zero—it
+              reads Earth's upward reaction force opposing gravity: a vector with
+              magnitude \(1g \approx 9.81\text{ m/s}^2\) pointing straight up in
+              the world frame.
+            </p>
+            <p>
+              At the default \(\pm 2g\) sensitivity setting, the MPU6050 represents
+              \(1g\) as roughly \(16{,}384\) raw LSB counts. Divide the raw integer
+              by \(16{,}384\) and you get acceleration in units of \(g\).
+            </p>
+
+            <h3>What the gyroscope actually measures</h3>
+            <p>
+              A gyroscope ignores linear gravity completely and instead measures
+              <strong>angular velocity</strong> (\(\omega_x, \omega_y, \omega_z\))—how
+              many degrees per second (or radians per second) the robot is rotating
+              around each axis. At the default \(\pm 250^\circ/\text{s}\) range,
+              \(131\) raw LSB counts correspond to \(1^\circ/\text{s}\).
+            </p>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 300"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="MPU6050 sensor axes diagram showing linear acceleration axes a_x, a_y, a_z, angular velocity axes omega_x, omega_y, omega_z, and gravity projection onto a_x and a_z during forward pitch tilt"
+              >
+                <defs>
+                  <marker id="imuBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="imuDark" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#17212b" />
+                  </marker>
+                  <marker id="imuTeal" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#0c78a7" />
+                  </marker>
+                  <marker id="imuAmber" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#d97706" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="300" rx="12" fill="#f8fbfd" />
+
+                <!-- Left Panel: MPU6050 Chip Axes -->
+                <rect x="20" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="220" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">MPU6050 Measurement Axes</text>
+                <text x="220" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">3-Axis Accel (a) + 3-Axis Gyro (&omega;)</text>
+
+                <!-- Breakout board -->
+                <rect x="135" y="135" width="150" height="90" rx="8" fill="#eaf6fb" stroke="#0c78a7" stroke-width="1.8" />
+                <rect x="190" y="160" width="40" height="40" rx="4" fill="#0b1220" stroke="#149ddd" stroke-width="1.5" />
+                <text x="210" y="184" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#9fd6f0">6050</text>
+
+                <!-- Z axis up -->
+                <line x1="210" y1="160" x2="210" y2="85" stroke="#149ddd" stroke-width="2.4" marker-end="url(#imuBlue)" />
+                <text x="222" y="96" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#149ddd">a_z, &omega;_z</text>
+
+                <!-- X axis right -->
+                <line x1="230" y1="180" x2="345" y2="180" stroke="#17212b" stroke-width="2.4" marker-end="url(#imuDark)" />
+                <text x="352" y="184" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#17212b">a_x, &omega;_x</text>
+
+                <!-- Y axis diagonal -->
+                <line x1="194" y1="194" x2="112" y2="245" stroke="#0c78a7" stroke-width="2.4" marker-end="url(#imuTeal)" />
+                <text x="106" y="256" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">a_y, &omega;_y</text>
+
+                <!-- Rotation loop around Y -->
+                <path d="M 135 215 A 18 10 0 1 1 155 230" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#imuAmber)" />
+                <text x="210" y="264" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Pitch rate &omega;_y rotates around the wheel axle</text>
+
+                <!-- Right Panel: Gravity Decomposition -->
+                <rect x="440" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="640" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Gravity Projection During Pitch Tilt</text>
+                <text x="640" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#647381">How atan2(a_x, &radic;(a_y&sup2; + a_z&sup2;)) recovers tilt</text>
+
+                <!-- Origin at (585, 195) -->
+                <circle cx="585" cy="195" r="4" fill="#17212b" />
+                <!-- True upward normal reaction vector (1g straight up) -->
+                <line x1="585" y1="195" x2="585" y2="95" stroke="#d97706" stroke-width="2.8" marker-end="url(#imuAmber)" />
+                <text x="577" y="112" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">1g (Reaction)</text>
+
+                <!-- Tilted local Z_body (rotated 25 deg clockwise from vertical) -->
+                <line x1="585" y1="195" x2="642" y2="75" stroke="#149ddd" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#imuBlue)" />
+                <text x="652" y="88" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#149ddd">+Z_body</text>
+
+                <!-- Tilted local X_body -->
+                <line x1="585" y1="195" x2="735" y2="262" stroke="#17212b" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#imuDark)" />
+                <text x="742" y="264" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#17212b">+X_body</text>
+
+                <!-- Projection onto Z_body and X_body -->
+                <line x1="585" y1="100" x2="626" y2="118" stroke="#0c78a7" stroke-width="1.8" stroke-dasharray="3 3" />
+                <text x="635" y="132" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0c78a7">a_z = g cos(&theta;)</text>
+                <text x="695" y="195" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#17212b">a_x = g sin(&theta;)</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                When the MPU6050 tilts forward by angle &theta;, Earth's 1g reaction vector splits into components along the sensor's local X and Z axes.
+              </figcaption>
+            </figure>
+
+            <h3>Calculating tilt angles from accelerometer readings</h3>
+            <p>
+              Because the upward \(1g\) vector splits into \(a_x = g\sin\theta\)
+              and \(a_z = g\cos\theta\) (assuming roll is near zero, or more
+              generally combining \(a_y\) and \(a_z\) in the denominator), we can
+              solve for the pitch angle directly with trigonometry:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\theta_{\text{acc}} = \operatorname{atan2}\!\left(a_x,\ \sqrt{a_y^2 + a_z^2}\right)$$
+            </div>
+            <ul>
+              <li>\(\theta_{\text{acc}}\): Estimated pitch tilt angle in radians (which we multiply by \(180 / \pi\) for degrees).</li>
+              <li>\(a_x, a_y, a_z\): Normalized accelerometer readings along the local X, Y, and Z axes (in \(g\) or raw counts, since the scale factor cancels inside the ratio).</li>
+            </ul>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4">
+              <strong>Worked Example — Computing Tilt Angle from Illustrative MPU6050 Data:</strong><br />
+              Suppose a stationary MPU6050 configured at \(\pm 2g\) reports normalized
+              readings of \(a_x = 0.2588\,g\), \(a_y = 0.0000\,g\), and
+              \(a_z = 0.9659\,g\). What tilt angle does that represent?
+              <div class="mt-2">
+                $$\theta_{\text{acc}} = \operatorname{atan2}\!\left(0.2588,\ \sqrt{0.0000^2 + 0.9659^2}\right) = \operatorname{atan2}(0.2588,\ 0.9659) \approx 0.2618\text{ rad}$$
+                $$\theta_{\text{acc, deg}} = 0.2618 \times \frac{180}{\pi} \approx 15.0^\circ$$
+              </div>
+              Notice that \(\sqrt{0.2588^2 + 0.9659^2} \approx 1.0000\,g\): the
+              total length of the gravity vector stays \(1g\), while its angle
+              reveals a \(15^\circ\) lean.
+            </blockquote>
+
+            <h3>Estimating orientation from angular velocity</h3>
+            <p>
+              If the accelerometer already gives us \(\theta_{\text{acc}}\), why
+              do we need the gyroscope at all? Because the moment the BO motors
+              spin up and vibrate the chassis—or accelerate the wheels horizontally
+              to catch a fall—that horizontal motor acceleration mixes with gravity
+              and tricks the accelerometer into reporting fake tilts.
+            </p>
+            <p>
+              The gyroscope ignores horizontal wheel acceleration. By taking its
+              angular velocity \(\omega\) and multiplying by the elapsed loop time
+              \(\Delta t\), we track angle changes smoothly step by step:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\theta_{\text{gyro}}(t) = \theta(t - \Delta t) + \omega_y \cdot \Delta t$$
+            </div>
+            <ul>
+              <li>\(\theta_{\text{gyro}}(t)\): Updated angle estimate at the current time step \(t\).</li>
+              <li>\(\theta(t - \Delta t)\): Best known angle from the previous loop cycle.</li>
+              <li>\(\omega_y\): Measured pitch angular velocity around the wheel axle (in \(^\circ/\text{s}\) or \(\text{rad/s}\)).</li>
+              <li>\(\Delta t\): Fixed time interval between sensor reads (in seconds).</li>
+            </ul>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4">
+              <strong>Worked Example — Integrating Angular Velocity:</strong><br />
+              Suppose our balancing loop runs at \(200\text{ Hz}\) (\(\Delta t = 0.005\text{ s}\)),
+              the previous tilt estimate was \(\theta(t - \Delta t) = 2.40^\circ\),
+              and the gyroscope currently reports \(\omega_y = 40.0^\circ/\text{s}\).
+              <div class="mt-2">
+                $$\theta_{\text{gyro}}(t) = 2.40^\circ + (40.0^\circ/\text{s} \times 0.005\text{ s}) = 2.40^\circ + 0.20^\circ = 2.60^\circ$$
+              </div>
+            </blockquote>
+
+            <h3>Noise, drift, and why sensor fusion is necessary</h3>
+            <p>
+              Each sensor has an opposite flaw:
+            </p>
+            <ul>
+              <li>
+                <strong>The accelerometer is noisy in the short term, accurate in the long term:</strong>
+                Vibration from plastic gearboxes shakes \(a_x, a_y, a_z\) wildly,
+                yet its average over several seconds never drifts away from true
+                Earth vertical.
+              </li>
+              <li>
+                <strong>The gyroscope is clean in the short term, drifts in the long term:</strong>
+                Even after startup bias calibration, a tiny residual error—say
+                \(0.1^\circ/\text{s}\)—adds \(6^\circ\) of phantom tilt every
+                minute when integrated continuously.
+              </li>
+            </ul>
+            <p>
+              <strong>Sensor fusion</strong> marries both strengths in one compact
+              formula—most commonly a <strong>complementary filter</strong> on
+              lightweight microcontrollers:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\theta(t) = \alpha \cdot \bigl(\theta(t - \Delta t) + \omega_y \cdot \Delta t\bigr) + (1 - \alpha) \cdot \theta_{\text{acc}}(t)$$
+            </div>
+            <ul>
+              <li>\(\theta(t)\): Fused, clean tilt angle sent to the controller.</li>
+              <li>\(\alpha\): Blending weight close to \(1\) (typically \(0.96\) to \(0.99\)), trusting the fast gyroscope for short-term changes.</li>
+              <li>\(1 - \alpha\): Small correction weight (such as \(0.02\)), gently nudging the angle back toward the drift-free accelerometer reference on every loop tick.</li>
+            </ul>
+            <p>
+              (More advanced builds use a <strong>Kalman filter</strong>, which
+              models measurement noise and gyroscope bias statistically rather
+              than relying on a fixed \(\alpha\).)
+            </p>
+
+            <h2>6. The Mathematics Behind a Self-Balancing Robot</h2>
+            <p>
+              Once the MPU6050 and sensor fusion deliver a clean tilt angle, we
+              face the physical geometry of the robot itself. A two-wheeled
+              self-balancing robot is a textbook <strong>inverted pendulum</strong>:
+              a body whose <strong>centre of gravity (CoG)</strong> sits directly
+              above a narrow wheel axle.
+            </p>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 300"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="Inverted pendulum diagram of a self-balancing robot showing centre of gravity at length L above the wheel axle, tilt angle theta, downward weight m*g, and tipping tangential component m*g*sin(theta)"
+              >
+                <defs>
+                  <marker id="pendAmber" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#d97706" />
+                  </marker>
+                  <marker id="pendRed" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#dc3545" />
+                  </marker>
+                  <marker id="pendBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#149ddd" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="300" rx="12" fill="#f8fbfd" />
+
+                <!-- Left Panel: Inverted Pendulum Physics -->
+                <rect x="20" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="220" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Inverted Pendulum &amp; Centre of Gravity</text>
+
+                <!-- Floor -->
+                <line x1="65" y1="252" x2="375" y2="252" stroke="#cbd8e2" stroke-width="2" />
+                <!-- Vertical reference -->
+                <line x1="185" y1="230" x2="185" y2="70" stroke="#9aa8b4" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                <!-- Tilted chassis rod at 22 deg -->
+                <g transform="translate(185, 230) rotate(22)">
+                  <rect x="-14" y="-145" width="28" height="140" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" />
+                  <text x="-22" y="-75" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#17212b">L</text>
+                </g>
+
+                <!-- Wheel -->
+                <circle cx="185" cy="230" r="22" fill="#eaf6fb" stroke="#17212b" stroke-width="2.5" />
+                <circle cx="185" cy="230" r="6" fill="#149ddd" />
+
+                <!-- CoG Point at (185 + 115*sin(22), 230 - 115*cos(22)) = (228, 123) -->
+                <circle cx="228" cy="123" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+                <text x="244" y="114" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">CoG (mass m)</text>
+
+                <!-- Gravity force down: mg -->
+                <line x1="228" y1="132" x2="228" y2="208" stroke="#d97706" stroke-width="2.4" marker-end="url(#pendAmber)" />
+                <text x="236" y="205" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b45309">m &middot; g</text>
+
+                <!-- Tangential tipping force: mg sin(theta) -->
+                <line x1="228" y1="123" x2="290" y2="148" stroke="#dc3545" stroke-width="2.4" marker-end="url(#pendRed)" />
+                <text x="294" y="152" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b02a37">m &middot; g &middot; sin(&theta;)</text>
+
+                <!-- Tilt Arc -->
+                <path d="M 185 118 A 112 112 0 0 1 223 125" fill="none" stroke="#149ddd" stroke-width="2.2" />
+                <text x="200" y="106" font-family="sans-serif" font-size="12" font-weight="700" fill="#0c78a7">&theta;</text>
+
+                <!-- Right Panel: Forward vs Backward Recovery -->
+                <rect x="440" y="20" width="400" height="260" rx="10" fill="#ffffff" stroke="#d5e0e8" stroke-width="1.5" />
+                <text x="640" y="46" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#17212b">Sign of Tilt &rarr; Wheel Correction</text>
+
+                <!-- Subcase A: Leaning Forward -->
+                <line x1="470" y1="240" x2="620" y2="240" stroke="#cbd8e2" stroke-width="2" />
+                <g transform="translate(530, 222) rotate(18)">
+                  <rect x="-10" y="-95" width="20" height="90" rx="6" fill="#0b1220" stroke="#149ddd" stroke-width="1.6" />
+                </g>
+                <circle cx="530" cy="222" r="18" fill="#eaf6fb" stroke="#17212b" stroke-width="2.2" />
+                <line x1="555" y1="222" x2="608" y2="222" stroke="#149ddd" stroke-width="2.6" marker-end="url(#pendBlue)" />
+                <text x="545" y="92" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0c78a7">&theta; &gt; 0 (Leaning Forward)</text>
+                <text x="545" y="264" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#445565">Drive wheels forward (+)</text>
+
+                <!-- Divider -->
+                <line x1="640" y1="75" x2="640" y2="262" stroke="#e4ebf1" stroke-width="1.5" />
+
+                <!-- Subcase B: Leaning Backward -->
+                <line x1="660" y1="240" x2="810" y2="240" stroke="#cbd8e2" stroke-width="2" />
+                <g transform="translate(750, 222) rotate(-18)">
+                  <rect x="-10" y="-95" width="20" height="90" rx="6" fill="#0b1220" stroke="#149ddd" stroke-width="1.6" />
+                </g>
+                <circle cx="750" cy="222" r="18" fill="#eaf6fb" stroke="#17212b" stroke-width="2.2" />
+                <line x1="725" y1="222" x2="672" y2="222" stroke="#d97706" stroke-width="2.6" marker-end="url(#pendAmber)" />
+                <text x="740" y="92" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">&theta; &lt; 0 (Leaning Backward)</text>
+                <text x="740" y="264" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#445565">Drive wheels backward (&minus;)</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                Gravity pulls the centre of gravity sideways with torque proportional to sin(&theta;). To stay upright, the wheels must accelerate underneath the falling mass.
+              </figcaption>
+            </figure>
+
+            <p>
+              When the chassis tilts by angular displacement \(\theta\) away from
+              vertical, gravity pulls down on mass \(m\) at height \(L\) above the
+              axle, generating a rotational tipping torque:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$\tau_{\text{gravity}} = m \cdot g \cdot L \cdot \sin(\theta), \qquad \alpha = \frac{d\omega}{dt} \approx \frac{g}{L} \cdot \theta \quad (\text{for small }\theta\text{ in radians})$$
+            </div>
+            <ul>
+              <li>\(\tau_{\text{gravity}}\): Rotational tipping torque pulling the chassis toward the floor (in \(\text{N}\cdot\text{m}\)).</li>
+              <li>\(m\): Total mass of the robot body above the wheels (in \(\text{kg}\)).</li>
+              <li>\(g\): Acceleration due to gravity (\(9.81\text{ m/s}^2\)).</li>
+              <li>\(L\): Distance from the wheel axle up to the centre of gravity (in meters).</li>
+              <li>\(\theta\): Angular displacement from upright vertical.</li>
+              <li>\(\alpha\): Angular acceleration—how rapidly the falling speed itself speeds up.</li>
+            </ul>
+
+            <h3>How a robot knows if it is leaning forward or falling back</h3>
+            <p>
+              A machine determines lean direction from the <strong>sign</strong> of
+              its fused pitch angle \(\theta\)—for example, \(\theta &gt; 0\) when
+              leaning forward and \(\theta &lt; 0\) when leaning backward. Yet
+              knowing \(\theta\) alone is only half the story. Suppose the robot
+              is at \(\theta = +3^\circ\):
+            </p>
+            <ul>
+              <li>
+                If \(\omega_y &gt; 0\) (say \(+35^\circ/\text{s}\)), it is leaning
+                forward <em>and actively falling farther forward</em>—the motors
+                must sprint forward aggressively to catch up under the centre of
+                gravity.
+              </li>
+              <li>
+                If \(\omega_y &lt; 0\) (say \(-35^\circ/\text{s}\)), it is leaning
+                forward <em>while already swinging back toward upright</em>—pushing
+                at full power now would fling it backward past \(0^\circ\)!
+              </li>
+            </ul>
+            <p>
+              That relationship between angular position (\(\theta\)), angular
+              velocity (\(\omega\)), and linear wheel acceleration brings us
+              straight to feedback control.
+            </p>
+
+            <h2>7. PID Controllers: Turning Mathematics into Movement</h2>
+            <p>
+              Once sensor fusion gives us \(\theta_{\text{measured}}\) and
+              \(\omega_y\), we need an equation that decides <em>how hard</em> and
+              <em>in which direction</em> to spin the motors. That is the job of a
+              <strong>PID controller (Proportional–Integral–Derivative)</strong>.
+            </p>
+
+            <h3>Setpoint, measured value, and error</h3>
+            <p>
+              Every control cycle begins by subtracting the measured angle from the
+              desired <strong>setpoint</strong> (\(\theta_{\text{target}}\),
+              usually near \(0^\circ\), or trimmed slightly if a battery pack sits
+              off-center):
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$e(t) = \theta_{\text{target}} - \theta_{\text{measured}}(t)$$
+            </div>
+            <ul>
+              <li>\(e(t)\): Instantaneous tilt error at time \(t\) (in degrees or radians).</li>
+              <li>\(\theta_{\text{target}}\): Desired upright balance setpoint angle.</li>
+              <li>\(\theta_{\text{measured}}(t)\): Live fused pitch angle from the MPU6050.</li>
+            </ul>
+
+            <h3>The P, I, and D terms</h3>
+            <p>
+              The controller turns that error into a signed motor command \(u(t)\)
+              by combining three complementary perspectives—present, past, and
+              future trend:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$u(t) = K_p \cdot e(t) \;+\; K_i \int_0^t e(\tau)\,d\tau \;+\; K_d \cdot \frac{de(t)}{dt}$$
+            </div>
+            <p>
+              In discrete microcontroller code running every \(\Delta t\) seconds,
+              that integral becomes a running sum and the derivative becomes the
+              rate of change (or directly uses the cleaner gyroscope rate
+              \(-\omega_y\)):
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$u_k = K_p \cdot e_k \;+\; K_i \cdot \left(\sum_{j=0}^{k} e_j \Delta t\right) \;+\; K_d \cdot \frac{e_k - e_{k-1}}{\Delta t}$$
+            </div>
+            <ul>
+              <li>\(u_k\): Signed control effort computed on loop iteration \(k\) (mapped to motor direction and PWM duty cycle).</li>
+              <li>\(K_p\) (<strong>Proportional gain</strong>): Scales reaction to <em>current</em> error—larger lean triggers stronger wheel push.</li>
+              <li>\(K_i\) (<strong>Integral gain</strong>): Accumulates <em>lingering</em> past error so minor weight asymmetry does not cause steady drift.</li>
+              <li>\(K_d\) (<strong>Derivative gain</strong>): Responds to how <em>fast</em> error is changing, acting like electronic shock absorbers that damp overshoot.</li>
+            </ul>
+
+            <blockquote class="border-start border-4 border-info ps-3 py-2 my-4">
+              <strong>Worked Example — Calculating PID Error and Motor Command:</strong><br />
+              Consider an illustrative loop step where \(\theta_{\text{target}} = 0.0^\circ\),
+              the fused angle is \(\theta_{\text{measured}} = 2.5^\circ\) (leaning
+              forward, assuming positive \(\theta\) corresponds to forward tilt),
+              the previous error was \(e_{k-1} = -2.0^\circ\), the accumulated
+              integral sum is \(\sum e_j \Delta t = -0.10^\circ\cdot\text{s}\),
+              and \(\Delta t = 0.01\text{ s}\). Suppose gains are set to
+              \(K_p = 18\), \(K_i = 40\), and \(K_d = 0.8\):
+              <div class="mt-2">
+                $$e_k = 0.0^\circ - 2.5^\circ = -2.5^\circ$$
+                $$\frac{e_k - e_{k-1}}{\Delta t} = \frac{-2.5^\circ - (-2.0^\circ)}{0.01\text{ s}} = -50.0^\circ/\text{s}$$
+                $$u_k = (18)(-2.5) + (40)(-0.10) + (0.8)(-50.0) = -45.0 - 4.0 - 40.0 = -89.0$$
+              </div>
+              Here, the sign of \(u_k\) simply encodes direction (for instance,
+              mapping negative \(u_k\) to driving the wheels <em>forward</em> under
+              a forward-leaning chassis via the L298N's <code>IN1</code>/<code>IN2</code>
+              pins—depending on motor wiring polarity), while its clamped magnitude
+              \(89\) maps to the PWM duty cycle on <code>ENA</code>/<code>ENB</code>!
+            </blockquote>
+
+            <figure class="my-4 p-3 rounded-3 border bg-white text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 860 280"
+                style="max-width: 100%; height: auto;"
+                role="img"
+                aria-label="PID closed-loop control diagram connecting Setpoint, error summing node, PID terms, L298N motor driver and 100 RPM BO motors, MPU6050 sensor, and complementary fusion filter"
+              >
+                <defs>
+                  <marker id="pidBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#149ddd" />
+                  </marker>
+                  <marker id="pidDark" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#34495a" />
+                  </marker>
+                  <marker id="pidTeal" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#0c78a7" />
+                  </marker>
+                </defs>
+
+                <rect x="0" y="0" width="860" height="280" rx="12" fill="#f8fbfd" />
+
+                <!-- Setpoint -->
+                <rect x="20" y="42" width="115" height="58" rx="8" fill="#eaf6fb" stroke="#149ddd" stroke-width="1.6" />
+                <text x="77" y="67" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">Setpoint</text>
+                <text x="77" y="85" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#176786">&theta;_target = 0&deg;</text>
+
+                <line x1="135" y1="71" x2="170" y2="71" stroke="#149ddd" stroke-width="2" marker-end="url(#pidBlue)" />
+
+                <!-- Summing junction -->
+                <circle cx="192" cy="71" r="20" fill="#fff" stroke="#149ddd" stroke-width="2" />
+                <text x="192" y="75" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">e(t)</text>
+
+                <line x1="212" y1="71" x2="250" y2="71" stroke="#149ddd" stroke-width="2" marker-end="url(#pidBlue)" />
+
+                <!-- PID block -->
+                <rect x="254" y="38" width="150" height="66" rx="8" fill="#fff" stroke="#17212b" stroke-width="1.8" />
+                <text x="329" y="64" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">PID Math (MCU)</text>
+                <text x="329" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">P + I + D &rarr; u(t)</text>
+
+                <line x1="404" y1="71" x2="444" y2="71" stroke="#34495a" stroke-width="2" marker-end="url(#pidDark)" />
+
+                <!-- L298N Driver -->
+                <rect x="448" y="38" width="150" height="66" rx="8" fill="#fff" stroke="#34495a" stroke-width="1.8" />
+                <text x="523" y="64" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">L298N Driver</text>
+                <text x="523" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">IN1/IN2 Dir + PWM</text>
+
+                <line x1="598" y1="71" x2="638" y2="71" stroke="#34495a" stroke-width="2" marker-end="url(#pidDark)" />
+
+                <!-- BO Motors & Chassis -->
+                <rect x="642" y="34" width="194" height="74" rx="8" fill="#0b1220" stroke="#149ddd" stroke-width="1.8" />
+                <text x="739" y="64" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">100 RPM BO Motors</text>
+                <text x="739" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fd6f0">Moves Wheels Under CoG</text>
+
+                <!-- Feedback return -->
+                <path d="M 739 108 L 739 208 L 620 208" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#pidTeal)" />
+
+                <!-- MPU6050 -->
+                <rect x="454" y="176" width="162" height="62" rx="8" fill="#fff" stroke="#0c78a7" stroke-width="1.8" />
+                <text x="535" y="202" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">MPU6050 Sensor</text>
+                <text x="535" y="222" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#647381">Raw a_x, a_z &amp; &omega;_y</text>
+
+                <line x1="454" y1="208" x2="404" y2="208" stroke="#0c78a7" stroke-width="2" marker-end="url(#pidTeal)" />
+
+                <!-- Sensor Fusion -->
+                <rect x="242" y="176" width="158" height="62" rx="8" fill="#eaf6fb" stroke="#0c78a7" stroke-width="1.8" />
+                <text x="321" y="202" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#17212b">Sensor Fusion</text>
+                <text x="321" y="222" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#176786">Trig + Integration</text>
+
+                <path d="M 242 208 L 192 208 L 192 94" fill="none" stroke="#0c78a7" stroke-width="2" marker-end="url(#pidTeal)" />
+                <text x="136" y="156" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0c78a7">&theta;_measured</text>
+              </svg>
+              <figcaption class="small text-muted mt-2">
+                The closed-loop pipeline turns mathematical error into L298N direction and PWM commands hundreds of times per second.
+              </figcaption>
+            </figure>
+
+            <h3>Converting math into L298N motor signals—and why tuning matters</h3>
+            <p>
+              To drive 100 RPM BO motors through an L298N on an Arduino UNO R4
+              WiFi or ESP32, firmware splits \(u_k\) into two pieces: its
+              <strong>sign</strong> selects forward or reverse on the H-bridge
+              direction pins, and its <strong>absolute magnitude</strong>
+              (clamped to the PWM range, such as \(0\text{–}255\) for 8-bit
+              <code>analogWrite()</code>) sets motor speed—often adding a small
+              minimum PWM offset so the plastic gearboxes break past static
+              friction near zero error.
+            </p>
+            <p>
+              If those three gains (\(K_p, K_i, K_d\)) are mistuned, instability
+              appears immediately:
+            </p>
+            <ul>
+              <li>
+                <strong>\(K_p\) too high or \(K_d\) too low:</strong> The robot
+                races past \(0^\circ\) with leftover momentum, overshoots backward,
+                and enters violent growing oscillations until it topples.
+              </li>
+              <li>
+                <strong>\(K_d\) too high:</strong> Any tiny gearbox vibration on
+                \(\omega_y\) gets multiplied into noisy motor chatter, heating the
+                L298N and draining the battery.
+              </li>
+              <li>
+                <strong>\(K_i\) unchecked (integral windup):</strong> If someone
+                holds the tilted robot in the air, the integral sum grows huge—and
+                the moment wheels touch the floor, the robot launches at full
+                throttle.
+              </li>
+            </ul>
+
+            <h2>8. Beyond Basic Robotics Mathematics</h2>
+            <p>
+              A single-axis balancing robot already uses coordinates, trigonometry,
+              vectors, calculus, and feedback control. Yet as machines grow into
+              multi-joint robotic arms, autonomous rovers, or flying drones,
+              engineers need tools that scale cleanly across dozens of moving parts
+              at once. That is where <strong>linear algebra</strong> steps in.
+            </p>
+
+            <h3>Rotation matrices and coordinate transformations</h3>
+            <p>
+              Suppose a sensor mounted on a robot measures an obstacle in its
+              <em>local</em> frame, and you want to know where that obstacle sits
+              in the <em>global</em> room frame when the robot is rotated by angle
+              \(\theta\). Instead of writing messy trigonometry expressions over
+              and over, a <strong>rotation matrix</strong> packages the geometry
+              into one clean multiplication:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}, \qquad \vec{p}_{\text{world}} = R(\theta)\,\vec{p}_{\text{local}}$$
+            </div>
+            <ul>
+              <li>\(R(\theta)\): A \(2 \times 2\) rotation matrix encoding orientation angle \(\theta\) (in 3D robotics, this expands to a \(3 \times 3\) matrix).</li>
+              <li>\(\vec{p}_{\text{local}}\): Coordinates of a point measured relative to the robot's body.</li>
+              <li>\(\vec{p}_{\text{world}}\): The exact same point expressed in global room coordinates.</li>
+            </ul>
+
+            <h3>Homogeneous transformations</h3>
+            <p>
+              In the real world, a robot does not just rotate in place—it also
+              <em>translates</em> (moves from \((0, 0, 0)\) to \((t_x, t_y, t_z)\)).
+              A <strong>homogeneous transformation matrix</strong> \(T\) combines
+              both rotation \(R\) and translation \(\vec{t}\) into a single
+              \(4 \times 4\) matrix:
+            </p>
+            <div class="p-3 my-4 rounded-3 border bg-light text-center overflow-x-auto">
+              $$T = \begin{bmatrix} R_{3\times 3} & \vec{t}_{3\times 1} \\ \mathbf{0}_{1\times 3} & 1 \end{bmatrix}$$
+            </div>
+            <p>
+              Why is this so powerful? Because chaining ten joints on a robotic arm
+              or linking a camera frame &rarr; chassis frame &rarr; room map
+              becomes as simple as multiplying matrices:
+              \(T_{\text{world}\leftarrow\text{camera}} = T_{\text{world}\leftarrow\text{robot}} \cdot T_{\text{robot}\leftarrow\text{camera}}\).
+            </p>
+
+            <h3>Forward and inverse kinematics</h3>
+            <p>
+              Think back to multi-joint robotic arms built with positional servos
+              like the MG996R:
+            </p>
+            <ul>
+              <li>
+                <strong>Forward kinematics:</strong> Given each joint's servo
+                angle (\(\theta_1, \theta_2, \theta_3, \dots\)), multiply the
+                link transformation matrices to calculate the exact \((x, y, z)\)
+                position and orientation of the gripper.
+              </li>
+              <li>
+                <strong>Inverse kinematics:</strong> The harder reverse question—given
+                a target object sitting at \((x, y, z)\) on a desk, solve for the
+                exact joint angles (\(\theta_1, \theta_2, \dots\)) needed to
+                reach it cleanly without colliding with the table.
+              </li>
+            </ul>
+            <p>
+              Beyond robotic arms, linear algebra powers almost every modern
+              robotics breakthrough: <strong>Kalman filters</strong> track uncertainty
+              using covariance matrices, <strong>LQR controllers</strong> balance
+              coupled angle and wheel-position states with optimal gain matrices,
+              and <strong>SLAM (Simultaneous Localization and Mapping)</strong> solves
+              massive systems of linear equations to map rooms in real time.
+            </p>
+
+            <h2>9. Conclusion: Mathematics Is the Language of Motion</h2>
+            <p>
+              At the start of this exploration, we asked how a machine knows
+              whether it is leaning forward, falling backward, or moving in the
+              wrong direction. Once you follow the data path from an MPU6050 into
+              an Arduino UNO R4 WiFi or ESP32 and back out through an L298N to
+              spinning wheels, the answer becomes unmistakable:
+            </p>
+            <ul>
+              <li><strong>Coordinate systems</strong> give numbers a shared sense of space.</li>
+              <li><strong>Trigonometry</strong> turns raw axis projections into tilt angles.</li>
+              <li><strong>Vectors</strong> capture both how hard and which way things move.</li>
+              <li><strong>Sensor fusion</strong> reconciles noisy acceleration with drifting rotation rates.</li>
+              <li><strong>Calculus and PID</strong> convert angular error into smooth physical torque.</li>
+              <li><strong>Linear algebra</strong> scales those ideas from one balancing axle to complex multi-joint machines.</li>
+            </ul>
+            <p>
+              Mathematics is not just an extra layer pasted onto robotics software.
+              It is the language through which machines interpret gravity, understand
+              orientation, and turn raw electrical numbers into purposeful physical
+              decisions.
+            </p>
+          </div>
+          <aside class="blog-post-aside" aria-label="Article navigation">
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-list-nested me-2" aria-hidden="true"></i>
+                In this article
+              </h2>
+              <ul class="blog-toc" id="blog-table-of-contents"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <h2>
+                <i class="bi bi-bookmarks me-2" aria-hidden="true"></i>
+                Suggested reading
+              </h2>
+              <ul class="blog-related-list" id="blog-related-list"></ul>
+            </section>
+            <section class="blog-post-aside-card">
+              <button
+                class="blog-share-button"
+                id="blog-share-button"
+                type="button"
+              >
+                <i class="bi bi-share me-2" aria-hidden="true"></i>
+                <span id="blog-share-label">Share article</span>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </main>
+
+    <footer id="blog-post-footer" class="blog-site-footer"></footer>
+
+    <script src="../../posts.js"></script>
+    <script src="../../../assets/js/blog-post.js"></script>
+  </body>
+</html>
