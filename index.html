@@ -5180,6 +5180,15 @@
         let nextCometAt = 0;
         let isVisible = true;
         let rafId = null;
+        let scopeState = {
+          angle: -2.42,
+          beamAlpha: 0,
+          headTilt: -0.2,
+          pointX: 0,
+          pointY: 0,
+          sparkle: 0,
+        };
+        let fireflies = [];
 
         const pointer = {
           x: 0,
@@ -5323,6 +5332,19 @@
               boost: 0,
             });
           }
+
+          const fireflyCount = isNarrow ? 5 : 9;
+          fireflies = Array.from({ length: fireflyCount }, (_, idx) => ({
+            offsetX: (Math.random() - 0.5) * 140,
+            offsetY: -8 - Math.random() * 44,
+            phase: idx * 0.9 + Math.random() * 2,
+            speed: 0.0012 + Math.random() * 0.0015,
+            size: 1.1 + Math.random() * 1.2,
+            warm: idx % 3 === 0,
+          }));
+
+          scopeState.pointX = width * 0.52;
+          scopeState.pointY = height * 0.34;
         }
 
         function spawnComet(time) {
@@ -5612,155 +5634,498 @@
 
         function drawStargazers(time) {
           const isNarrow = width < 680;
-          const hillWidth = width * (isNarrow ? 0.36 : 0.28);
-          const hillPeakY = height - (isNarrow ? 34 : 52);
+          const scale = isNarrow ? 0.68 : Math.min(1.08, Math.max(0.88, width / 1280));
+          const ridgeStartX = width * (isNarrow ? 0.42 : 0.50);
+          const ridgePeakX = width * (isNarrow ? 0.79 : 0.81);
+          const ridgePeakY = height - (isNarrow ? 66 : 74);
 
-          // Atmospheric dark hill ridge on the bottom-left
+          // 1. Distant softly faded silhouette ridge behind the observatory hill
           ctx.save();
           ctx.beginPath();
-          ctx.moveTo(0, height);
-          ctx.lineTo(0, hillPeakY + 12);
+          ctx.moveTo(width * (isNarrow ? 0.25 : 0.34), height);
           ctx.quadraticCurveTo(
-            hillWidth * 0.45,
-            hillPeakY - 12,
-            hillWidth,
-            height
+            width * 0.62,
+            ridgePeakY + 26,
+            width,
+            ridgePeakY + 8
           );
+          ctx.lineTo(width, height);
           ctx.closePath();
-          ctx.fillStyle = "#040914";
+          ctx.fillStyle = "rgba(6, 14, 30, 0.72)";
           ctx.fill();
 
-          // Moonlit rim along hill crest
+          // 2. Main sweeping dark hillside on the bottom-right
+          const hillGrad = ctx.createLinearGradient(0, ridgePeakY - 20, 0, height);
+          hillGrad.addColorStop(0, "#071226");
+          hillGrad.addColorStop(0.55, "#040a17");
+          hillGrad.addColorStop(1, "#02050c");
+
           ctx.beginPath();
-          ctx.moveTo(0, hillPeakY + 12);
-          ctx.quadraticCurveTo(
-            hillWidth * 0.45,
-            hillPeakY - 12,
-            hillWidth,
-            height
+          ctx.moveTo(ridgeStartX, height);
+          ctx.bezierCurveTo(
+            ridgeStartX + (ridgePeakX - ridgeStartX) * 0.42,
+            height - 14,
+            ridgePeakX - (isNarrow ? 55 : 95),
+            ridgePeakY - 6,
+            ridgePeakX,
+            ridgePeakY
           );
-          ctx.strokeStyle = "rgba(103, 232, 249, 0.22)";
-          ctx.lineWidth = 1.2;
+          ctx.quadraticCurveTo(
+            ridgePeakX + (width - ridgePeakX) * 0.58,
+            ridgePeakY + 4,
+            width,
+            ridgePeakY + 26
+          );
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fillStyle = hillGrad;
+          ctx.fill();
+
+          // Moonlit cyan-silver rim light along the hill crest
+          ctx.beginPath();
+          ctx.moveTo(ridgeStartX, height);
+          ctx.bezierCurveTo(
+            ridgeStartX + (ridgePeakX - ridgeStartX) * 0.42,
+            height - 14,
+            ridgePeakX - (isNarrow ? 55 : 95),
+            ridgePeakY - 6,
+            ridgePeakX,
+            ridgePeakY
+          );
+          ctx.quadraticCurveTo(
+            ridgePeakX + (width - ridgePeakX) * 0.58,
+            ridgePeakY + 4,
+            width,
+            ridgePeakY + 26
+          );
+          const rimGrad = ctx.createLinearGradient(ridgeStartX, ridgePeakY, width, height);
+          rimGrad.addColorStop(0, "rgba(103, 232, 249, 0)");
+          rimGrad.addColorStop(0.55, "rgba(103, 232, 249, 0.34)");
+          rimGrad.addColorStop(1, "rgba(165, 180, 252, 0.16)");
+          ctx.strokeStyle = rimGrad;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
 
-          // Position stargazers & telescope cleanly on the ridge crest
-          const sceneX = hillWidth * 0.44;
-          const sceneY = hillPeakY + 3;
-          const scale = isNarrow ? 0.62 : 0.92;
+          // Anchor scene near the crest on the bottom-right
+          const sceneX = ridgePeakX + (isNarrow ? 4 : 8);
+          const sceneY = ridgePeakY + 2;
 
+          // Telescope pivot in world canvas coordinates
+          const scopePivotX = sceneX - 18 * scale;
+          const scopePivotY = sceneY - 30 * scale;
+
+          // Smooth telescope angle tracking toward cursor, mobile tilt, or gentle idle scan
+          const idleScan = reducedMotion
+            ? -2.38
+            : -2.42 + Math.sin(time * 0.00045) * 0.28 + Math.cos(time * 0.00027) * 0.12;
+          let desiredAngle = idleScan;
+          let desiredBeam = 0.012;
+          let targetPointX = scopePivotX + Math.cos(idleScan) * 260;
+          let targetPointY = scopePivotY + Math.sin(idleScan) * 260;
+
+          if (pointer.active) {
+            const dx = pointer.x - scopePivotX;
+            const dy = Math.min(-24, pointer.y - scopePivotY);
+            desiredAngle = Math.atan2(dy, dx);
+            // Keep telescope aimed smoothly upward across the sky toward the galaxies & planets
+            desiredAngle = Math.max(-2.92, Math.min(-1.05, desiredAngle));
+            desiredBeam = 0.038;
+            targetPointX = pointer.x;
+            targetPointY = pointer.y;
+          } else if (tilt.active) {
+            desiredAngle = Math.max(
+              -2.85,
+              Math.min(-1.15, -2.35 + tilt.x * 0.45 + tilt.y * 0.28)
+            );
+            desiredBeam = 0.025;
+            targetPointX = scopePivotX + Math.cos(desiredAngle) * 260;
+            targetPointY = scopePivotY + Math.sin(desiredAngle) * 260;
+          }
+
+          if (reducedMotion) {
+            scopeState.angle = desiredAngle;
+            scopeState.beamAlpha = desiredBeam;
+            scopeState.pointX = targetPointX;
+            scopeState.pointY = targetPointY;
+          } else {
+            scopeState.angle += (desiredAngle - scopeState.angle) * 0.085;
+            scopeState.beamAlpha += (desiredBeam - scopeState.beamAlpha) * 0.08;
+            scopeState.pointX += (targetPointX - scopeState.pointX) * 0.1;
+            scopeState.pointY += (targetPointY - scopeState.pointY) * 0.1;
+            scopeState.sparkle *= 0.92;
+          }
+
+          // 3. Whisper-soft translucent stargazing sightline from telescope into the sky
+          const beamLen = Math.min(width * 0.48, 360);
+          const beamTipX = scopePivotX + Math.cos(scopeState.angle) * beamLen;
+          const beamTipY = scopePivotY + Math.sin(scopeState.angle) * beamLen;
+          const perpX = -Math.sin(scopeState.angle);
+          const perpY = Math.cos(scopeState.angle);
+
+          const beamGrad = ctx.createLinearGradient(
+            scopePivotX,
+            scopePivotY,
+            beamTipX,
+            beamTipY
+          );
+          beamGrad.addColorStop(0, `rgba(103, 232, 249, ${(scopeState.beamAlpha * 0.95).toFixed(3)})`);
+          beamGrad.addColorStop(0.38, `rgba(56, 189, 248, ${(scopeState.beamAlpha * 0.28).toFixed(3)})`);
+          beamGrad.addColorStop(0.85, "rgba(99, 102, 241, 0)");
+
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(scopePivotX + perpX * 2.5 * scale, scopePivotY + perpY * 2.5 * scale);
+          ctx.lineTo(beamTipX + perpX * 26 * scale, beamTipY + perpY * 26 * scale);
+          ctx.lineTo(beamTipX - perpX * 26 * scale, beamTipY - perpY * 26 * scale);
+          ctx.lineTo(scopePivotX - perpX * 2.5 * scale, scopePivotY - perpY * 2.5 * scale);
+          ctx.closePath();
+          ctx.fill();
+
+          // Astronomical reticle ring around cursor when active
+          if (pointer.active && !reducedMotion) {
+            const rot = time * 0.0011;
+            ctx.save();
+            ctx.translate(pointer.x, pointer.y);
+            ctx.rotate(rot);
+            ctx.strokeStyle = "rgba(103, 232, 249, 0.36)";
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 5]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 16, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            for (let t = 0; t < 4; t++) {
+              const a = (t * Math.PI) / 2;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a) * 19, Math.sin(a) * 19);
+              ctx.lineTo(Math.cos(a) * 24, Math.sin(a) * 24);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Translate into local ridge scene space
           ctx.translate(sceneX, sceneY);
           ctx.scale(scale, scale);
 
-          // Warm subtle lantern glow on the hill beside the telescope
-          const lanternGlow = ctx.createRadialGradient(-26, -3, 1, -26, -3, 24);
-          lanternGlow.addColorStop(0, "rgba(253, 224, 178, 0.55)");
-          lanternGlow.addColorStop(0.4, "rgba(251, 191, 36, 0.16)");
-          lanternGlow.addColorStop(1, "rgba(251, 191, 36, 0)");
-          ctx.fillStyle = lanternGlow;
-          ctx.beginPath();
-          ctx.arc(-26, -3, 24, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#fde68a";
-          ctx.beginPath();
-          ctx.arc(-26, -3, 2, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Tripod Telescope (tracks toward cursor or phone tilt)
-          let scopeAngle = -0.58;
-          if (pointer.active && pointer.y < height * 0.78) {
-            const targetAngle = Math.atan2(
-              pointer.y - (sceneY - 24 * scale),
-              Math.max(40, pointer.x - sceneX)
+          // Gentle swaying grass blades along the ridge crest
+          const grassSpecs = [
+            { x: -78, h: 9, lean: -2 },
+            { x: -72, h: 12, lean: 1 },
+            { x: -65, h: 8, lean: -1 },
+            { x: -42, h: 10, lean: 2 },
+            { x: 46, h: 11, lean: -2 },
+            { x: 52, h: 14, lean: 1 },
+            { x: 59, h: 9, lean: 3 },
+            { x: 74, h: 10, lean: -1 },
+          ];
+          ctx.strokeStyle = "rgba(103, 232, 249, 0.2)";
+          ctx.lineWidth = 1.1;
+          ctx.lineCap = "round";
+          for (let g = 0; g < grassSpecs.length; g++) {
+            const blade = grassSpecs[g];
+            const sway = reducedMotion ? 0 : Math.sin(time * 0.002 + g * 0.8) * 2.2;
+            const baseY = blade.x > 30 ? 4 : 2;
+            ctx.beginPath();
+            ctx.moveTo(blade.x, baseY);
+            ctx.quadraticCurveTo(
+              blade.x + blade.lean * 0.5,
+              baseY - blade.h * 0.6,
+              blade.x + blade.lean + sway,
+              baseY - blade.h
             );
-            scopeAngle = Math.max(-1.05, Math.min(-0.22, targetAngle));
-          } else if (tilt.active) {
-            scopeAngle = Math.max(
-              -1.05,
-              Math.min(-0.22, -0.58 + tilt.y * 0.32 - tilt.x * 0.18)
-            );
+            ctx.stroke();
           }
 
+          // Floating ambient fireflies / warm dust motes around the hill
+          for (let f = 0; f < fireflies.length; f++) {
+            const ff = fireflies[f];
+            const fx = ff.offsetX + (reducedMotion ? 0 : Math.sin(time * ff.speed + ff.phase) * 9);
+            const fy = ff.offsetY + (reducedMotion ? 0 : Math.cos(time * ff.speed * 1.3 + ff.phase) * 6);
+            const pulse = reducedMotion ? 0.55 : 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(time * 0.003 + ff.phase));
+            ctx.fillStyle = ff.warm
+              ? `rgba(253, 224, 178, ${pulse.toFixed(2)})`
+              : `rgba(103, 232, 249, ${(pulse * 0.85).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(fx, fy, ff.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 4. Warm flickering camp lantern between the companions
+          const lanternFlicker = reducedMotion ? 1 : 0.88 + 0.12 * Math.sin(time * 0.011);
+          const lanternX = 28;
+          const lanternY = -3;
+          const lanternHalo = ctx.createRadialGradient(
+            lanternX,
+            lanternY - 4,
+            1,
+            lanternX,
+            lanternY - 4,
+            34 * lanternFlicker
+          );
+          lanternHalo.addColorStop(0, "rgba(253, 224, 178, 0.55)");
+          lanternHalo.addColorStop(0.35, "rgba(251, 191, 36, 0.18)");
+          lanternHalo.addColorStop(1, "rgba(251, 191, 36, 0)");
+          ctx.fillStyle = lanternHalo;
+          ctx.beginPath();
+          ctx.arc(lanternX, lanternY - 4, 34, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lantern housing & warm glass core
+          ctx.fillStyle = "#0b1528";
+          ctx.strokeStyle = "rgba(253, 224, 178, 0.45)";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          roundedRect(lanternX - 3.5, lanternY - 8, 7, 9, 1.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fde68a";
+          ctx.beginPath();
+          ctx.arc(lanternX, lanternY - 3.5, 2.1 * lanternFlicker, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 5. Tripod + Detailed Refracting Observatory Telescope
+          const pivotLocalX = -18;
+          const pivotLocalY = -30;
+
           // Tripod legs
-          ctx.strokeStyle = "#0e1a2f";
-          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#12213d";
+          ctx.lineWidth = 2.4;
           ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(8, -22);
-          ctx.lineTo(-1, 2);
-          ctx.moveTo(8, -22);
-          ctx.lineTo(17, 3);
-          ctx.moveTo(8, -22);
-          ctx.lineTo(8, 2);
+          ctx.moveTo(pivotLocalX, pivotLocalY + 2);
+          ctx.lineTo(pivotLocalX - 11, 4);
+          ctx.moveTo(pivotLocalX, pivotLocalY + 2);
+          ctx.lineTo(pivotLocalX + 11, 4);
+          ctx.moveTo(pivotLocalX, pivotLocalY + 2);
+          ctx.lineTo(pivotLocalX, 5);
           ctx.stroke();
 
-          // Telescope optical tube + cyan objective glint
-          ctx.save();
-          ctx.translate(8, -23);
-          ctx.rotate(scopeAngle);
-          ctx.fillStyle = "#162642";
-          ctx.strokeStyle = "rgba(148, 197, 233, 0.45)";
-          ctx.lineWidth = 0.9;
+          // Cyan rim highlights on tripod
+          ctx.strokeStyle = "rgba(103, 232, 249, 0.28)";
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
-          roundedRect(-10, -3.2, 26, 6.4, 2);
+          ctx.moveTo(pivotLocalX, pivotLocalY + 2);
+          ctx.lineTo(pivotLocalX - 11, 4);
+          ctx.stroke();
+
+          // Mount head
+          ctx.fillStyle = "#1e3a5f";
+          ctx.beginPath();
+          ctx.arc(pivotLocalX, pivotLocalY, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rotating optical tube assembly
+          ctx.save();
+          ctx.translate(pivotLocalX, pivotLocalY);
+          ctx.rotate(scopeState.angle);
+
+          // Main optical barrel + wider front dew shield
+          ctx.fillStyle = "#162a48";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.55)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          roundedRect(-14, -3.1, 30, 6.2, 2);
           ctx.fill();
           ctx.stroke();
 
-          // Objective lens glint
-          ctx.fillStyle = "#67e8f9";
+          // Dew shield cap at front
+          ctx.fillStyle = "#1e3a5f";
           ctx.beginPath();
-          ctx.arc(16, 0, 2.2, 0, Math.PI * 2);
+          roundedRect(12, -4.1, 9, 8.2, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Eyepiece tube at rear
+          ctx.fillStyle = "#0c182e";
+          ctx.beginPath();
+          roundedRect(-19, -1.8, 6, 3.6, 1);
+          ctx.fill();
+
+          // Tiny finder scope on top
+          ctx.strokeStyle = "rgba(103, 232, 249, 0.55)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-4, -5.5);
+          ctx.lineTo(7, -5.5);
+          ctx.stroke();
+
+          // Glowing cyan objective lens glint (+ subtle pulse sparkle)
+          const glintRadius = 2.6 + scopeState.sparkle * 3.5;
+          const lensGlow = ctx.createRadialGradient(21, 0, 0.4, 21, 0, glintRadius * 3.2);
+          lensGlow.addColorStop(0, "rgba(165, 243, 252, 0.95)");
+          lensGlow.addColorStop(0.5, "rgba(56, 189, 248, 0.35)");
+          lensGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = lensGlow;
+          ctx.beginPath();
+          ctx.arc(21, 0, glintRadius * 3.2, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          // Curious Stargazer 1 (peering through / beside telescope)
-          ctx.fillStyle = "#091326";
-          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
-          ctx.lineWidth = 0.9;
-          // Legs & coat silhouette
+          // Helper for clean curved silhouettes with rim-light
+          const breath = reducedMotion ? 0 : Math.sin(time * 0.0022) * 0.6;
+          const scarfWave = reducedMotion ? 0 : Math.sin(time * 0.0036) * 2.5;
+
+          // Compute eyepiece world-to-local position so Observer 1 leans gently toward it
+          const eyepieceLocalX = pivotLocalX - Math.cos(scopeState.angle) * 18;
+          const eyepieceLocalY = pivotLocalY - Math.sin(scopeState.angle) * 18;
+          const leanAngle = Math.max(-0.24, Math.min(0.18, (eyepieceLocalY + 26) * 0.015));
+
+          // 6. Curious Stargazer 1 (Observer at the telescope eyepiece, on the right of the scope)
+          ctx.save();
+          ctx.translate(2, 2);
+          ctx.fillStyle = "#081224";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.42)";
+          ctx.lineWidth = 1;
+
+          // Legs
           ctx.beginPath();
-          ctx.moveTo(-7, 2);
-          ctx.lineTo(-5, -14);
-          ctx.lineTo(-2, -26);
-          ctx.lineTo(3, -24);
-          ctx.lineTo(1, -13);
-          ctx.lineTo(2, 2);
+          ctx.moveTo(-4, 2);
+          ctx.lineTo(-3, -15);
+          ctx.lineTo(3, -15);
+          ctx.lineTo(5, 2);
           ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          // Head tilted up toward eyepiece/sky
-          ctx.beginPath();
-          ctx.arc(0, -30, 4.3, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Curious Stargazer 2 (companion gazing & pointing upward at the stars)
+          // Leaning upper torso + arm reaching to adjust telescope
+          ctx.save();
+          ctx.translate(0, -14 + breath * 0.4);
+          ctx.rotate(leanAngle);
+
+          // Fluttering scarf tail in night breeze
           ctx.beginPath();
-          ctx.moveTo(-21, 3);
-          ctx.lineTo(-19, -11);
-          ctx.lineTo(-17, -21);
-          ctx.lineTo(-13, -21);
-          ctx.lineTo(-12, -11);
-          ctx.lineTo(-13, 3);
+          ctx.moveTo(2, -13);
+          ctx.quadraticCurveTo(9, -11 + scarfWave * 0.5, 13, -6 + scarfWave);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+          ctx.lineWidth = 2.1;
+          ctx.stroke();
+
+          // Torso coat
+          ctx.fillStyle = "#081224";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.42)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-4.5, 0);
+          ctx.quadraticCurveTo(-5.5, -10, -3.5, -15);
+          ctx.lineTo(3.5, -15);
+          ctx.quadraticCurveTo(5.5, -9, 4, 0);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
-          // Head tilted upward
+
+          // Reaching arm steadying the telescope tube
+          ctx.strokeStyle = "#081224";
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.arc(-15, -25.5, 3.8, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(-2, -12);
+          ctx.quadraticCurveTo(-9, -14, -13, -15);
           ctx.stroke();
-          // Raised arm pointing toward the galaxy & planets
-          const pointBob = reducedMotion ? 0 : Math.sin(time * 0.0016) * 1.2;
-          ctx.strokeStyle = "#091326";
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(-14, -18);
-          ctx.lineTo(-6, -26 + pointBob);
-          ctx.stroke();
-          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.4)";
           ctx.lineWidth = 0.8;
           ctx.stroke();
+
+          // Head tilted up toward eyepiece / sky
+          ctx.fillStyle = "#081224";
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(-1, -19.5, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          ctx.restore();
+
+          // 7. Curious Stargazer 2 (Companion standing beside lantern, pointing toward where the telescope/cursor looks!)
+          const lookAngleToTarget = Math.atan2(
+            scopeState.pointY - (sceneY - 28 * scale),
+            scopeState.pointX - (sceneX + 16 * scale)
+          );
+          const pointAngle = Math.max(-2.75, Math.min(-0.45, lookAngleToTarget));
+          const gentleWave = reducedMotion ? 0 : Math.sin(time * 0.002 + 1.1) * 0.06;
+
+          ctx.save();
+          ctx.translate(16, 2);
+          ctx.fillStyle = "#081224";
+          ctx.strokeStyle = "rgba(253, 224, 178, 0.35)";
+          ctx.lineWidth = 1;
+
+          // Standing silhouette
+          ctx.beginPath();
+          ctx.moveTo(-4, 2);
+          ctx.lineTo(-3.5, -13);
+          ctx.quadraticCurveTo(-4, -22, -2, -26 + breath * 0.5);
+          ctx.lineTo(3, -26 + breath * 0.5);
+          ctx.quadraticCurveTo(4.5, -21, 3.5, -13);
+          ctx.lineTo(4.5, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Head tilted toward sky target
+          ctx.beginPath();
+          ctx.arc(0, -30.5 + breath * 0.5, 4.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Pointing arm smoothly aiming toward sky / cursor
+          ctx.save();
+          ctx.translate(-1, -22 + breath * 0.5);
+          ctx.rotate(pointAngle + gentleWave);
+          ctx.strokeStyle = "#081224";
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(13, 0);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.42)";
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          ctx.restore();
+          ctx.restore();
+
+          // 8. Curious Stargazer 3 (Seated stargazer beside the lantern with glowing sky-map tablet)
+          ctx.save();
+          ctx.translate(42, 4);
+
+          // Soft cyan screen glow from sky-map tablet
+          const tabGlow = ctx.createRadialGradient(-4, -10, 1, -4, -10, 16);
+          tabGlow.addColorStop(0, "rgba(103, 232, 249, 0.42)");
+          tabGlow.addColorStop(1, "rgba(103, 232, 249, 0)");
+          ctx.fillStyle = tabGlow;
+          ctx.beginPath();
+          ctx.arc(-4, -10, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Seated body silhouette
+          ctx.fillStyle = "#081224";
+          ctx.strokeStyle = "rgba(253, 224, 178, 0.34)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-7, 2);
+          ctx.lineTo(-1, -3);
+          ctx.lineTo(1, -13 + breath * 0.4);
+          ctx.lineTo(6, -13 + breath * 0.4);
+          ctx.quadraticCurveTo(8, -5, 7, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Head glancing up curiously between tablet and sky
+          const headBob = reducedMotion ? 0 : Math.sin(time * 0.0014) * 0.8;
+          ctx.beginPath();
+          ctx.arc(3, -17.5 + breath * 0.4 + headBob * 0.3, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Glowing handheld sky-chart tablet
+          ctx.strokeStyle = "#67e8f9";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-5, -8);
+          ctx.lineTo(-1, -11);
+          ctx.stroke();
+          ctx.restore();
 
           ctx.restore();
         }
@@ -6230,7 +6595,7 @@
             drawAstronaut(astronauts[a], time);
           }
 
-          // Curious stargazers with telescope watching from bottom-left ridge
+          // Curious stargazers with telescope watching from bottom-right ridge
           drawStargazers(time);
 
           if (pointer.active) {
@@ -6360,6 +6725,7 @@
             maxRadius: 240,
             alpha: 0.48,
           });
+          scopeState.sparkle = 1;
         });
 
         if ("IntersectionObserver" in window) {
